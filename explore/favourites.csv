@@ -1,0 +1,249 @@
+Source line,Date,Home,Home goals,Away goals,Away,Favourite,Win probability,Draw probability,Outcome
+43452,2020-10-07,Denmark,4,0,Faroe Islands,Denmark,0.92376248,0.06647503,Win
+43456,2020-10-07,Italy,6,0,Moldova,Italy,0.95350586,0.04260842,Win
+43463,2020-10-07,Slovenia,4,0,San Marino,Slovenia,0.95355676,0.04256554,Win
+43492,2020-10-09,Brazil,5,0,Bolivia,Brazil,0.90449486,0.08078134,Win
+43581,2020-11-11,Italy,4,0,Estonia,Italy,0.91447405,0.07347729,Win
+43588,2020-11-11,Portugal,7,0,Andorra,Portugal,0.97677397,0.02219663,Win
+43732,2020-12-04,Qatar,5,0,Bangladesh,Qatar,0.92628998,0.06453433,Win
+43796,2021-03-25,England,5,0,San Marino,England,0.98837805,0.01135569,Win
+43834,2021-03-27,Netherlands,2,0,Latvia,Netherlands,0.94500311,0.04966914,Win
+43851,2021-03-28,Kazakhstan,0,2,France,France,0.90155150,0.08289391,Win
+43853,2021-03-28,Denmark,8,0,Moldova,Denmark,0.94703151,0.04800286,Win
+43854,2021-03-28,Austria,3,1,Faroe Islands,Austria,0.91065887,0.07629592,Win
+43857,2021-03-28,Poland,3,0,Andorra,Poland,0.95911857,0.03783544,Win
+43858,2021-03-28,San Marino,0,3,Hungary,Hungary,0.93964630,0.05401656,Win
+43895,2021-03-30,Belgium,8,0,Belarus,Belgium,0.92095673,0.06861149,Win
+43896,2021-03-30,Gibraltar,0,7,Netherlands,Netherlands,0.90660307,0.07925664,Win
+43898,2021-03-30,Turkey,3,3,Latvia,Turkey,0.91535872,0.07281899,Draw
+43900,2021-03-30,Croatia,3,0,Malta,Croatia,0.92426312,0.06609184,Win
+43903,2021-03-30,Japan,14,0,Mongolia,Japan,0.96352186,0.03402591,Win
+43909,2021-03-30,Senegal,1,1,Eswatini,Senegal,0.93083739,0.06100355,Draw
+43915,2021-03-31,Spain,3,1,Kosovo,Spain,0.91090423,0.07611564,Win
+43937,2021-05-28,Italy,7,0,San Marino,Italy,0.98934076,0.01043464,Win
+43938,2021-05-28,Japan,10,0,Myanmar,Japan,0.92943980,0.06209410,Win
+43940,2021-05-29,Iraq,6,2,Nepal,Iraq,0.93880639,0.05469134,Win
+43951,2021-06-01,Kosovo,4,1,San Marino,Kosovo,0.94119151,0.05277032,Win
+43973,2021-06-03,Switzerland,7,0,Liechtenstein,Switzerland,0.96095737,0.03625166,Win
+43979,2021-06-03,Iran,3,1,Hong Kong,Iran,0.92288885,0.06714227,Win
+43980,2021-06-03,Bahrain,8,0,Cambodia,Bahrain,0.94300665,0.05129833,Win
+44025,2021-06-05,Panama,13,0,Anguilla,Panama,0.94697172,0.04805214,Win
+44041,2021-06-07,Germany,7,1,Latvia,Germany,0.93942012,0.05419845,Win
+44048,2021-06-07,Australia,5,1,Taiwan,Australia,0.91477366,0.07325454,Win
+44049,2021-06-07,Iraq,4,1,Cambodia,Iraq,0.93734643,0.05585990,Win
+44061,2021-06-08,France,3,0,Bulgaria,France,0.91862093,0.07037595,Win
+44069,2021-06-08,Spain,4,0,Lithuania,Spain,0.94712432,0.04792636,Win
+44090,2021-06-09,South Korea,5,0,Sri Lanka,South Korea,0.97565751,0.02321517,Win
+44095,2021-06-11,Nepal,0,3,Australia,Australia,0.92372417,0.06650433,Win
+44097,2021-06-11,Cambodia,0,10,Iran,Iran,0.96440513,0.03325469,Win
+44327,2021-09-02,Algeria,8,0,Djibouti,Algeria,0.96613415,0.03173807,Win
+44341,2021-09-02,Italy,1,1,Bulgaria,Italy,0.91693571,0.07164106,Draw
+44349,2021-09-02,Liechtenstein,0,2,Germany,Germany,0.95234191,0.04358689,Win
+44397,2021-09-05,England,4,0,Andorra,England,0.98156159,0.01778105,Win
+44399,2021-09-05,San Marino,1,7,Poland,Poland,0.95312163,0.04293185,Win
+44402,2021-09-05,Romania,2,0,Liechtenstein,Romania,0.92353067,0.06665225,Win
+44446,2021-09-07,Norway,5,1,Gibraltar,Norway,0.91293252,0.07462012,Win
+44456,2021-09-08,Italy,5,0,Lithuania,Italy,0.95391339,0.04226492,Win
+44458,2021-09-08,Belarus,0,1,Belgium,Belgium,0.91079515,0.07619581,Win
+44459,2021-09-08,Albania,5,0,San Marino,Albania,0.95464729,0.04164514,Win
+44460,2021-09-08,Hungary,2,1,Andorra,Hungary,0.93617763,0.05679146,Win
+44472,2021-09-09,Argentina,3,0,Bolivia,Argentina,0.90790916,0.07830718,Win
+44524,2021-10-08,Algeria,6,1,Niger,Algeria,0.90206767,0.08252478,Win
+44540,2021-10-09,Moldova,0,4,Denmark,Denmark,0.90205464,0.08253411,Win
+44541,2021-10-09,Andorra,0,5,England,England,0.96182036,0.03550487,Win
+44543,2021-10-09,Poland,5,0,San Marino,Poland,0.97782945,0.02122989,Win
+44578,2021-10-11,Netherlands,6,0,Gibraltar,Netherlands,0.95965775,0.03737207,Win
+44599,2021-10-12,Portugal,5,0,Luxembourg,Portugal,0.93497307,0.05774785,Win
+44667,2021-11-11,Germany,9,0,Liechtenstein,Germany,0.96944570,0.02880733,Win
+44675,2021-11-12,Djibouti,0,4,Algeria,Algeria,0.95349934,0.04261391,Win
+44687,2021-11-12,Denmark,3,1,Faroe Islands,Denmark,0.94823348,0.04701019,Win
+44690,2021-11-12,Andorra,1,4,Poland,Poland,0.90520413,0.08026946,Win
+44691,2021-11-12,Hungary,4,0,San Marino,Hungary,0.97031866,0.02802898,Win
+44705,2021-11-13,France,8,0,Kazakhstan,France,0.95579341,0.04067414,Win
+44707,2021-11-13,Belgium,3,1,Estonia,Belgium,0.92829539,0.06298350,Win
+44709,2021-11-13,Turkey,6,0,Gibraltar,Turkey,0.91749950,0.07121855,Win
+44738,2021-11-15,Austria,4,1,Moldova,Austria,0.91088631,0.07612882,Win
+44740,2021-11-15,Albania,1,0,Andorra,Albania,0.90377668,0.08129853,Win
+44742,2021-11-15,San Marino,0,10,England,England,0.98203882,0.01733658,Win
+44801,2021-12-05,Timor-Leste,0,2,Thailand,Thailand,0.90316038,0.08174147,Win
+44893,2022-01-20,South Korea,4,0,Moldova,South Korea,0.91051949,0.07639828,Win
+44910,2022-01-27,Indonesia,4,1,Timor-Leste,Indonesia,0.91181049,0.07544857,Win
+44934,2022-01-30,Indonesia,3,0,Timor-Leste,Indonesia,0.91308440,0.07450776,Win
+45074,2022-03-28,Cape Verde,2,0,San Marino,Cape Verde,0.93806145,0.05528829,Win
+45109,2022-03-29,France,5,0,South Africa,France,0.90479392,0.08056564,Win
+45193,2022-06-02,Estonia,2,0,San Marino,Estonia,0.93253620,0.05967141,Win
+45258,2022-06-05,Argentina,5,0,Estonia,Argentina,0.93014742,0.06154254,Win
+45300,2022-06-08,Uzbekistan,3,0,Sri Lanka,Uzbekistan,0.95141457,0.04436371,Win
+45343,2022-06-09,San Marino,0,1,Iceland,Iceland,0.92255144,0.06739948,Win
+45345,2022-06-10,United States,5,0,Grenada,United States,0.93846270,0.05496693,Win
+45363,2022-06-11,Sri Lanka,0,2,Thailand,Thailand,0.90910584,0.07743394,Win
+45364,2022-06-11,Uzbekistan,4,0,Maldives,Uzbekistan,0.91074567,0.07623216,Win
+45479,2022-07-19,Japan,6,0,Hong Kong,Japan,0.91520167,0.07293598,Win
+45514,2022-09-23,Argentina,3,0,Honduras,Argentina,0.90307128,0.08180543,Win
+45642,2022-11-10,Iran,1,0,Nicaragua,Iran,0.91440201,0.07353082,Win
+45799,2022-12-20,Brunei,0,5,Thailand,Thailand,0.90387830,0.08122542,Win
+45878,2023-03-23,Algeria,2,1,Niger,Algeria,0.90269665,0.08207421,Win
+45885,2023-03-23,San Marino,0,2,Northern Ireland,Northern Ireland,0.91103429,0.07602002,Win
+45887,2023-03-23,Portugal,4,0,Liechtenstein,Portugal,0.97984979,0.01936885,Win
+45924,2023-03-24,Serbia,2,0,Lithuania,Serbia,0.93096956,0.06090017,Win
+45933,2023-03-25,Georgia,6,1,Mongolia,Georgia,0.93174963,0.06028910,Win
+45961,2023-03-26,Slovenia,2,0,San Marino,Slovenia,0.97314289,0.02549407,Win
+45983,2023-03-27,Netherlands,3,0,Gibraltar,Netherlands,0.97182046,0.02668424,Win
+45997,2023-03-28,Argentina,7,0,Curaçao,Argentina,0.95326655,0.04280990,Win
+46060,2023-06-13,Iran,6,1,Afghanistan,Iran,0.90224484,0.08239795,Win
+46067,2023-06-14,Uruguay,4,1,Nicaragua,Uruguay,0.92591098,0.06482632,Win
+46101,2023-06-16,Gibraltar,0,3,France,France,0.96533459,0.03244055,Win
+46109,2023-06-16,San Marino,0,3,Kazakhstan,Kazakhstan,0.90620594,0.07954460,Win
+46110,2023-06-16,Andorra,1,2,Switzerland,Switzerland,0.91817611,0.07071052,Win
+46117,2023-06-17,Brazil,4,1,Guinea,Brazil,0.91209437,0.07523923,Win
+46144,2023-06-18,Egypt,3,0,South Sudan,Egypt,0.91259123,0.07487242,Win
+46161,2023-06-19,Indonesia,0,2,Argentina,Argentina,0.91104302,0.07601360,Win
+46171,2023-06-19,Finland,6,0,San Marino,Finland,0.96941215,0.02883719,Win
+46191,2023-06-20,Uruguay,2,0,Cuba,Uruguay,0.90948070,0.07715974,Win
+46199,2023-06-20,Hungary,2,0,Lithuania,Hungary,0.90065607,0.08353290,Win
+46230,2023-06-28,United States,6,0,Saint Kitts and Nevis,United States,0.90636466,0.07942955,Win
+46347,2023-09-07,Austria,1,1,Moldova,Austria,0.90432257,0.08090552,Draw
+46367,2023-09-07,Denmark,4,0,San Marino,Denmark,0.98499071,0.01456948,Win
+46379,2023-09-08,Brazil,5,1,Bolivia,Brazil,0.90708630,0.07890580,Win
+46390,2023-09-08,Croatia,5,0,Latvia,Croatia,0.94038539,0.05342125,Win
+46392,2023-09-08,Bosnia and Herzegovina,2,1,Liechtenstein,Bosnia and Herzegovina,0.93002810,0.06163563,Win
+46426,2023-09-10,Greece,5,0,Gibraltar,Greece,0.91037548,0.07650398,Win
+46433,2023-09-10,San Marino,0,4,Slovenia,Slovenia,0.94505028,0.04963052,Win
+46449,2023-09-11,Portugal,9,0,Luxembourg,Portugal,0.90833312,0.07799817,Win
+46450,2023-09-11,Slovakia,3,0,Liechtenstein,Slovakia,0.93568656,0.05718180,Win
+46486,2023-09-12,Spain,6,0,Cyprus,Spain,0.94132471,0.05266259,Win
+46489,2023-09-12,Belgium,5,0,Estonia,Belgium,0.90914590,0.07740465,Win
+46491,2023-09-12,Switzerland,3,0,Andorra,Switzerland,0.95552589,0.04090112,Win
+46497,2023-10-11,Wales,4,0,Gibraltar,Wales,0.92069590,0.06880916,Win
+46516,2023-10-12,Indonesia,6,0,Brunei,Indonesia,0.92601507,0.06474616,Win
+46575,2023-10-14,Italy,4,0,Malta,Italy,0.94314798,0.05118335,Win
+46578,2023-10-14,Northern Ireland,3,0,San Marino,Northern Ireland,0.94383378,0.05062466,Win
+46597,2023-10-15,Romania,4,0,Andorra,Romania,0.90202953,0.08255207,Win
+46613,2023-10-16,Iceland,4,0,Liechtenstein,Iceland,0.90982345,0.07690876,Win
+46662,2023-10-17,Morocco,3,0,Liberia,Morocco,0.91381360,0.07396758,Win
+46669,2023-10-17,San Marino,1,2,Denmark,Denmark,0.97193592,0.02658056,Win
+46692,2023-11-16,Japan,5,0,Myanmar,Japan,0.96712541,0.03086441,Win
+46695,2023-11-16,South Korea,5,0,Singapore,South Korea,0.90705449,0.07892890,Win
+46696,2023-11-16,Oman,3,0,Taiwan,Oman,0.90329876,0.08164208,Win
+46698,2023-11-16,Iran,4,0,Hong Kong,Iran,0.95276926,0.04322808,Win
+46703,2023-11-16,Saudi Arabia,4,0,Pakistan,Saudi Arabia,0.92172087,0.06803148,Win
+46707,2023-11-16,Australia,7,0,Bangladesh,Australia,0.95203305,0.04384588,Win
+46708,2023-11-16,Egypt,6,0,Djibouti,Egypt,0.95497158,0.04137078,Win
+46715,2023-11-16,Algeria,3,1,Somalia,Algeria,0.97074893,0.02764445,Win
+46724,2023-11-16,Liechtenstein,0,2,Portugal,Portugal,0.96671300,0.03122826,Win
+46736,2023-11-17,Ivory Coast,9,0,Seychelles,Ivory Coast,0.94897919,0.04639232,Win
+46739,2023-11-17,Tunisia,4,0,São Tomé and Príncipe,Tunisia,0.93640443,0.05661097,Win
+46744,2023-11-17,England,2,0,Malta,England,0.95660730,0.03998230,Win
+46750,2023-11-17,Kazakhstan,3,1,San Marino,Kazakhstan,0.94849239,0.04679583,Win
+46756,2023-11-18,Senegal,4,0,South Sudan,Senegal,0.91111606,0.07595988,Win
+46760,2023-11-18,France,14,0,Gibraltar,France,0.97805940,0.02101877,Win
+46779,2023-11-19,Belgium,5,0,Azerbaijan,Belgium,0.90990297,0.07685050,Win
+46783,2023-11-19,Portugal,2,0,Iceland,Portugal,0.90067102,0.08352225,Win
+46804,2023-11-20,San Marino,1,2,Finland,Finland,0.93049130,0.06127406,Win
+46857,2023-11-21,Gibraltar,0,6,Netherlands,Netherlands,0.95618066,0.04034520,Win
+46957,2024-01-19,Hong Kong,0,1,Iran,Iran,0.93184791,0.06021201,Win
+47060,2024-03-21,Iran,5,0,Turkmenistan,Iran,0.92632487,0.06450744,Win
+47090,2024-03-22,Argentina,3,0,El Salvador,Argentina,0.93696121,0.05616732,Win
+47156,2024-03-26,Uzbekistan,3,0,Hong Kong,Uzbekistan,0.91586276,0.07244311,Win
+47161,2024-03-26,Jordan,7,0,Pakistan,Jordan,0.94452971,0.05005642,Win
+47172,2024-03-26,Denmark,2,0,Faroe Islands,Denmark,0.92159776,0.06812502,Win
+47212,2024-06-03,Gibraltar,0,2,Scotland,Scotland,0.90404326,0.08110668,Win
+47222,2024-06-05,France,3,0,Luxembourg,France,0.92202195,0.06780257,Win
+47225,2024-06-05,San Marino,0,4,Slovakia,Slovakia,0.95624624,0.04028945,Win
+47226,2024-06-05,Spain,5,0,Andorra,Spain,0.97446586,0.02429771,Win
+47238,2024-06-06,Gibraltar,0,0,Wales,Wales,0.90599251,0.07969921,Draw
+47251,2024-06-06,Myanmar,0,5,Japan,Japan,0.92831629,0.06296729,Win
+47258,2024-06-06,Hong Kong,2,4,Iran,Iran,0.90394237,0.08117931,Win
+47265,2024-06-06,Bangladesh,0,2,Australia,Australia,0.90675440,0.07914683,Win
+47282,2024-06-07,Romania,0,0,Liechtenstein,Romania,0.94487345,0.04977527,Draw
+47296,2024-06-08,Belgium,3,0,Luxembourg,Belgium,0.91480628,0.07323028,Win
+47394,2024-06-14,Argentina,4,1,Guatemala,Argentina,0.90617445,0.07956742,Win
+47616,2024-09-09,Morocco,1,0,Lesotho,Morocco,0.90435997,0.08087856,Win
+47640,2024-09-10,Moldova,1,0,San Marino,Moldova,0.91498691,0.07309587,Win
+47865,2024-10-15,Argentina,6,0,Bolivia,Argentina,0.91302787,0.07454959,Win
+47945,2024-11-15,Russia,11,0,Brunei,Russia,0.97490128,0.02390270,Win
+47982,2024-11-17,Thailand,1,1,Laos,Thailand,0.94070411,0.05316409,Draw
+48009,2024-11-18,Morocco,7,0,Lesotho,Morocco,0.90310219,0.08178325,Win
+48066,2024-12-08,Timor-Leste,0,10,Thailand,Thailand,0.91879294,0.07024645,Win
+48072,2024-12-11,Malaysia,3,2,Timor-Leste,Malaysia,0.92685574,0.06409781,Win
+48075,2024-12-12,Indonesia,3,3,Laos,Indonesia,0.92148597,0.06820993,Draw
+48090,2024-12-20,Thailand,3,2,Cambodia,Thailand,0.91238867,0.07502202,Win
+48142,2025-03-19,Russia,5,0,Grenada,Russia,0.93009325,0.06158481,Win
+48176,2025-03-20,Gabon,3,0,Seychelles,Gabon,0.91026359,0.07658609,Win
+48201,2025-03-21,Morocco,2,1,Niger,Morocco,0.90460365,0.08070290,Win
+48222,2025-03-22,Czech Republic,2,1,Faroe Islands,Czech Republic,0.90028847,0.08379474,Win
+48251,2025-03-24,San Marino,1,5,Romania,Romania,0.93087721,0.06097241,Win
+48252,2025-03-24,England,3,0,Latvia,England,0.94659720,0.04836058,Win
+48253,2025-03-24,Albania,3,0,Andorra,Albania,0.91196213,0.07533678,Win
+48254,2025-03-25,Tajikistan,1,0,Timor-Leste,Tajikistan,0.91130045,0.07582422,Win
+48261,2025-03-25,Thailand,1,0,Sri Lanka,Thailand,0.91105158,0.07600731,Win
+48264,2025-03-25,Vietnam,5,0,Laos,Vietnam,0.92189444,0.06789954,Win
+48313,2025-03-25,Gibraltar,0,4,Czech Republic,Czech Republic,0.91427937,0.07362192,Win
+48382,2025-06-06,Wales,3,0,Liechtenstein,Wales,0.96257759,0.03484776,Win
+48385,2025-06-06,Gibraltar,0,7,Croatia,Croatia,0.94729331,0.04778699,Win
+48399,2025-06-07,Bosnia and Herzegovina,1,0,San Marino,Bosnia and Herzegovina,0.94969054,0.04580149,Win
+48401,2025-06-07,Andorra,0,1,England,England,0.96548997,0.03230419,Win
+48407,2025-06-07,Bahamas,0,8,Costa Rica,Costa Rica,0.90763769,0.07850484,Win
+48420,2025-06-09,Liechtenstein,0,4,Scotland,Scotland,0.91212928,0.07521348,Win
+48424,2025-06-09,Italy,2,0,Moldova,Italy,0.92591882,0.06482028,Win
+48445,2025-06-10,Denmark,5,0,Lithuania,Denmark,0.92750771,0.06359380,Win
+48471,2025-06-10,Netherlands,8,0,Malta,Netherlands,0.94520318,0.04950528,Win
+48473,2025-06-10,San Marino,0,4,Austria,Austria,0.96320663,0.03430057,Win
+48475,2025-06-10,Serbia,3,0,Andorra,Serbia,0.96164131,0.03565999,Win
+48576,2025-09-04,Liechtenstein,0,6,Belgium,Belgium,0.95048209,0.04514239,Win
+48604,2025-09-05,Italy,5,0,Estonia,Italy,0.90805349,0.07820202,Win
+48619,2025-09-06,Austria,1,0,Cyprus,Austria,0.90407801,0.08108167,Win
+48622,2025-09-06,England,2,0,Andorra,England,0.97313889,0.02549769,Win
+48630,2025-09-07,North Macedonia,5,0,Liechtenstein,North Macedonia,0.93824204,0.05514371,Win
+48694,2025-09-09,Norway,11,1,Moldova,Norway,0.90411655,0.08105391,Win
+48708,2025-10-08,Djibouti,0,3,Egypt,Egypt,0.93220913,0.05992844,Win
+48725,2025-10-09,Algeria,3,0,Somalia,Algeria,0.96524653,0.03251780,Win
+48733,2025-10-09,Austria,10,0,San Marino,Austria,0.98307224,0.01637136,Win
+48769,2025-10-10,Seychelles,0,7,Ivory Coast,Ivory Coast,0.93179036,0.06025716,Win
+48770,2025-10-10,Tunisia,6,0,São Tomé and Príncipe,Tunisia,0.92840189,0.06290087,Win
+48776,2025-10-10,France,3,0,Azerbaijan,France,0.94390243,0.05056866,Win
+48810,2025-10-12,Croatia,3,0,Gibraltar,Croatia,0.96963585,0.02863800,Win
+48811,2025-10-13,Montenegro,2,1,Liechtenstein,Montenegro,0.90510332,0.08034228,Win
+48838,2025-10-14,Puerto Rico,0,6,Argentina,Argentina,0.95767846,0.03906883,Win
+48847,2025-10-14,Morocco,1,0,Congo,Morocco,0.93073672,0.06108226,Win
+48854,2025-10-14,Spain,4,0,Bulgaria,Spain,0.94896143,0.04640705,Win
+48891,2025-11-13,Czech Republic,1,0,San Marino,Czech Republic,0.97544964,0.02340434,Win
+48930,2025-11-14,Croatia,3,1,Faroe Islands,Croatia,0.92503921,0.06549664,Win
+48951,2025-11-15,Liechtenstein,0,1,Wales,Wales,0.91347751,0.07421670,Win
+48965,2025-11-16,Portugal,9,1,Armenia,Portugal,0.92267673,0.06730400,Win
+48976,2025-11-17,Bahrain,1,2,Somalia,Bahrain,0.91242868,0.07499249,Defeat
+48980,2025-11-17,Netherlands,4,0,Lithuania,Netherlands,0.94497605,0.04969129,Win
+48981,2025-11-17,Czech Republic,6,0,Gibraltar,Czech Republic,0.94433964,0.05021174,Win
+49024,2025-11-18,Romania,7,1,San Marino,Romania,0.96555519,0.03224693,Win
+49026,2025-11-18,Belgium,7,0,Liechtenstein,Belgium,0.97593329,0.02296396,Win
+49117,2026-01-04,Morocco,1,0,Tanzania,Morocco,0.91377568,0.07399570,Win
+49171,2026-03-27,Argentina,2,1,Mauritania,Argentina,0.95890188,0.03802141,Win
+49246,2026-03-31,Argentina,5,0,Zambia,Argentina,0.94319064,0.05114863,Win
+49294,2026-05-26,Morocco,5,0,Burundi,Morocco,0.91748885,0.07122653,Win
+49299,2026-05-29,Andorra,0,1,Iraq,Iraq,0.90512261,0.08032836,Win
+49412,2026-06-07,Kosovo,3,0,Andorra,Kosovo,0.92832901,0.06295742,Win
+49552,2026-07-24,Timor-Leste,0,7,Vietnam,Vietnam,0.91638570,0.07205254,Win
+49590,2026-09-24,China,3,0,Maldives,China,0.91025202,0.07659458,Win
+49662,2026-09-26,San Marino,0,7,Finland,Finland,0.90398264,0.08115032,Win
+49737,2026-09-29,San Marino,0,3,Albania,Albania,0.91927696,0.06988167,Win
+49742,2026-09-29,Lesotho,0,2,Morocco,Morocco,0.91110853,0.07596542,Win
+49746,2026-09-29,Somalia,0,2,Ivory Coast,Ivory Coast,0.94409299,0.05041316,Win
+49768,2026-09-30,Argentina,4,0,Bolivia,Argentina,0.92240162,0.06751360,Win
+49783,2026-10-01,Argentina,4,0,Bolivia,Argentina,0.92337515,0.06677108,Win
+49827,2026-10-03,Argentina,7,0,Burkina Faso,Argentina,0.92041358,0.06902292,Win
+49829,2026-10-03,India,0,4,Brazil,Brazil,0.93257876,0.05963794,Win
+49834,2026-10-03,Spain,3,1,Czech Republic,Spain,0.90559027,0.07999033,Win
+49838,2026-10-03,Belarus,4,0,San Marino,Belarus,0.93609978,0.05685338,Win
+49890,2026-10-06,Argentina,3,0,Benin,Argentina,0.94451849,0.05006559,Win
+49903,2026-10-06,Albania,2,1,San Marino,Albania,0.95877887,0.03812693,Win
+49936,2026-11-12,San Marino,0,2,Belarus,Belarus,0.91599369,0.07234538,Win
+49939,2026-11-12,Ghana,2,0,Somalia,Ghana,0.90378630,0.08129161,Win
+49973,2026-11-13,Morocco,5,1,Niger,Morocco,0.91402197,0.07381300,Win
+50006,2026-11-14,Thailand,6,0,Brunei,Thailand,0.93660744,0.05644930,Win
+50018,2026-11-15,Finland,7,2,San Marino,Finland,0.95139433,0.04438063,Win
+50037,2026-11-16,Ghana,1,0,Somalia,Ghana,0.90531617,0.08018851,Win
+50044,2026-11-17,Singapore,0,7,Brazil,Brazil,0.90470964,0.08062645,Win
+50054,2026-11-17,Argentina,7,0,Costa Rica,Argentina,0.90889168,0.07759045,Win
+50056,2026-11-17,Uruguay,5,0,Dominican Republic,Uruguay,0.90221666,0.08241813,Win
+50073,2026-11-17,Morocco,1,0,Niger,Morocco,0.91522965,0.07291514,Win
+50090,2026-11-17,Oman,7,0,Brunei,Oman,0.91808709,0.07077742,Win

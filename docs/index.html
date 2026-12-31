@@ -198,6 +198,7 @@ dialog .tiny{color:var(--blue)}
     <p><strong>Draws</strong> · Elo assigned a draw probability in every match. It correctly picked 0 of the 1,530 draws as the most likely outcome. The same model still had the lowest log loss in every test year.</p>
     <h3>Where the numbers come from</h3>
     <p>Python replays the matches one day at a time. SQL checks the records and compares Elo with two simpler models. Last ten uses each team’s recent form. Venue uses past outcomes on home or neutral grounds.</p>
+<p id="study" hidden><a href="results.html" style="color:inherit;font-weight:bold">Compare both forecasts for every game →</a></p>
 <h3>How to read the rankings</h3><p>Chance means the probability of the outcome (win, draw or loss), never the exact score. An upset is a win by the side with the lower win probability after the venue adjustment. Ranks reflect the current filters and sort order. Scores include extra time and exclude shootout goals.</p>
 <p>Historical reconstruction using ratings at the start of each match day. Both teams start at 1,500. The home bonus is 120 points outside neutral venues. Settings were selected on 2010–19, so earlier estimates are retrospective. Only 2020 onward belongs to the original test period. Early ratings, team identities and long gaps between games can affect rankings.</p>
 </dialog>
@@ -230,6 +231,7 @@ const presets=[
 ];
 let results=[],page=0,feature=0;
 $("guide").onclick=$("explain").onclick=()=>{
+ $("study").hidden=!location.pathname.endsWith("/index.html")&&!location.pathname.endsWith("/");
  $("method").showModal();
  $("method").scrollTop=0;
 };
@@ -289,7 +291,9 @@ function detail(m){
  return '<div class="detail"><strong>'+esc(m.city)+', '+esc(m.country)+' · '+venue+'</strong>'+
  '<div class="bars" aria-hidden="true">'+bar+'</div><div class="flex"><b>'+esc(m.home)+' '+pct(m.ph)+'</b><b>Draw '+pct(m.pd)+'</b><b>'+esc(m.away)+' '+pct(m.pa)+'</b></div>'+
  '<p>Pre-match Elo · '+esc(m.home)+' '+m.eh+' ('+m.nh+' prior games) &nbsp; / &nbsp; '+esc(m.away)+' '+m.ea+' ('+m.na+' prior games)</p>'+
- '<p class="tip">'+(Math.min(m.nh,m.na)<10?"Limited history · ":"")+(m.year<2020?"Retrospective estimate":"Original test period")+' · Source record '+m.line+'</p></div>';
+ '<p class="tip">'+(Math.min(m.nh,m.na)<10?"Limited history · ":"")+(m.year<2020?"Retrospective estimate":"Original test period")+' · Source record '+m.line+'</p>'+
+  (m.year>=2020 && (location.pathname.endsWith('/index.html')||location.pathname.endsWith('/'))?
+    '<a style="color:inherit" href="results.html#match-'+m.line+'">Compare this match with recent form →</a>':'')+'</div>';
 }
 function row(m,i){
  return '<details><summary class="row"><span class="rank">'+i+'</span><span class="date">'+m.date+'</span><span class="score"><span class="'+(m.hg>m.ag?"win":"")+'">'+esc(m.home)+'</span><span class="goals">'+m.hg+'–'+m.ag+'</span><span class="'+(m.ag>m.hg?"win":"")+'">'+esc(m.away)+'</span></span><span class="cup">'+esc(m.tournament)+'</span><span class="prob">'+pct(m.p)+'</span><span class="toggle"></span></summary>'+detail(m)+'</details>';

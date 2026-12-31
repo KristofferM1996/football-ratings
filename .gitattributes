@@ -3,3 +3,5 @@
 explore/*.csv text eol=lf
 docs/index.html text eol=lf linguist-generated=true
 football/archive.template linguist-language=HTML
+docs/results.html text eol=lf linguist-generated=true
+docs/dbt/index.html text eol=lf linguist-generated=true

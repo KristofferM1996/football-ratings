@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_results
+    description: "All input scores, including conflicting fixtures. A reason marks rows excluded from Elo."
+    columns:
+      - name: line
+        description: "Record number in the checksum-verified source, header counted as 1."
+        data_tests: [unique, not_null]
+      - name: neutral
+        description: "1 for neutral grounds, 0 for a home venue."
+      - name: reason
+        description: "First applicable failure in the same order as the SQLite checks."
+  - name: stg_goalscorers
+    description: "Linked goal events. Missing scorers or minutes do not affect Elo."
+    columns:
+      - name: match_line
+        description: "Accepted result record, if present."
+  - name: stg_shootouts
+    description: "Shootout anomalies are independent of the score after extra time."
+  - name: stg_former_names
+    description: "Historical aliases checked against teams and valid date intervals."
+  - name: int_matches
+    description: "Accepted fixtures. All Elo inputs come from this relation in date and line order."
+    columns:
+      - name: line
+        data_tests: [unique, not_null]
+      - name: neutral
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
+  - name: int_issues
+    description: "All exclusions and auxiliary warnings. Join back to the raw row by source and line."
+    columns:
+      - name: reason
+        data_tests: [not_null]

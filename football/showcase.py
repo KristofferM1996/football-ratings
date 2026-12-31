@@ -3,6 +3,7 @@
 import csv
 from html import escape
 
+from football.milan import programme
 from football.poster import art
 from football.profiles import team_sheet
 
@@ -46,6 +47,28 @@ def cover(db):
 
 def showcase(db, folder):
     folder.mkdir(exist_ok=True)
+    with (folder / "favourites.csv").open("w", newline="", encoding="utf8") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(
+            [
+                "Source line",
+                "Date",
+                "Home",
+                "Home goals",
+                "Away goals",
+                "Away",
+                "Favourite",
+                "Win probability",
+                "Draw probability",
+                "Outcome",
+            ]
+        )
+        for *fields, win, draw, result in db.execute("""
+            SELECT line,date,home,hg,ag,away,favourite,confidence,p_draw,
+                   CASE WHEN hit THEN 'Win' WHEN actual=1 THEN 'Draw' ELSE 'Defeat' END
+            FROM favourite_checks WHERE confidence>=0.9 ORDER BY date,line
+        """):
+            writer.writerow([*fields, f"{win:.8f}", f"{draw:.8f}", result])
     for name, (where, args) in TABLES.items():
         path = folder / f"{name}.csv"
         rows = db.execute(
@@ -64,5 +87,9 @@ def showcase(db, folder):
                 writer.writerow([*fields, f"{p:.2%}"])
         if path.stat().st_size > 500_000:
             raise ValueError(f"{path.name} exceeds the GitHub table preview budget")
-    for name, svg in [("cover", cover(db)), ("norway", team_sheet(db, "Norway"))]:
+    for name, svg in [
+        ("milan", programme(db)),
+        ("cover", cover(db)),
+        ("norway", team_sheet(db, "Norway")),
+    ]:
         (folder / f"{name}.svg").write_text(svg, encoding="utf-8", newline="\n")

@@ -1,0 +1,77 @@
+version: 2
+sources:
+  - name: python
+    schema: "{{ target.schema }}"
+    description: "Serverless Python task. ratings.select_and_replay reads int_matches in chronological order."
+    tables:
+      - name: elo_history
+        description: "One pre-match rating, signed change and shared closing rating per team and fixture."
+      - name: elo_validation
+        description: "Log loss on 2010–2019 for each of 18 settings."
+      - name: elo_forecasts
+        description: "Three out-of-sample model distributions per match from 2020."
+
+models:
+  - name: matches
+    description: "Retrospective archive, including training data. Use predictions for evaluation."
+    columns:
+      - name: line
+        data_tests: [unique, not_null]
+      - name: home_prior
+        description: "Fixtures strictly before this date, excluding all same-day results."
+      - name: tournament
+        data_tests:
+          - relationships:
+              arguments: {to: "ref('tournaments')", field: tournament}
+      - name: kind
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['Draw', 'Upset', 'Other win']}
+  - name: teams
+    description: "Last known rating and activity by historical team name."
+    columns:
+      - name: team
+        data_tests: [unique, not_null]
+  - name: tournaments
+    description: "One row per competition name across editions."
+    columns:
+      - name: tournament
+        data_tests: [unique, not_null]
+  - name: strength
+    description: "Two rows per fixture with ratings and optional holdout probabilities."
+    columns:
+      - name: before
+        description: "Rating at the start of the match date."
+        data_tests: [not_null]
+      - name: day_end
+        description: "Closing rating after all games on the same date."
+        data_tests: [not_null]
+      - name: team
+        data_tests:
+          - relationships:
+              arguments: {to: "ref('teams')", field: team}
+  - name: predictions
+    description: "Elo, Venue and Last ten scored against identical held-out matches."
+    columns:
+      - name: actual
+        description: "Home win 0, draw 1, away win 2."
+        data_tests:
+          - accepted_values:
+              arguments: {values: [0, 1, 2], quote: false}
+  - name: upsets
+    description: "Wins by the less likely side, ordered by observed probability, date and source line."
+    columns:
+      - name: observed_p
+        description: "Pre-game probability of the winning outcome."
+  - name: evaluation
+    description: "Accuracy, mean log loss and three-class Brier score by model and segment."
+  - name: paired
+    description: "Shared and exclusive correct predictions against each baseline."
+  - name: calibration
+    description: "Predicted versus observed frequency by outcome and probability bin."
+  - name: surprises
+    description: "Held-out Elo predictions with changes in home rating."
+  - name: audit
+    description: "Excluded results and auxiliary warnings with source values."
+  - name: completeness
+    description: "Missing fields in the auxiliary files."

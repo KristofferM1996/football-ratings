@@ -18,6 +18,21 @@
 
 [Explore the draw experiment](draws.svg) · [Review the SQL](sql/draws.sql) · [Inspect the tests](tests/test_draws.py)
 
+## Check the forecast probabilities
+
+[The comparison](docs/results.html) asks two questions. Did the most likely result happen? Across games with similar probabilities, how often did that result happen? A 90% forecast can lose a game. A large enough set of 90% forecasts should win about nine in ten.
+
+[SQLite](sql/confidence.sql) groups each match by its largest Elo probability, using the unrounded value before looking at the result. A forecast of exactly 0.90 goes into the highest band. For these settings a draw can never be the highest probability. Each row contributes once. This differs from the [dbt calibration model](dbt/models/marts/calibration.sql), which checks home, draw and away separately.
+
+For the [top band](explore/favourites.csv), compare the sum of predicted probabilities with the outcome counts. The forecasts imply 231.1 wins, 14.7 draws and 2.1 losses. The actual counts were 239, 8 and 1. This is an exploratory check on the same holdout. Team schedules overlap, the grouping was examined after evaluation and the sample contains few losses. I would test any proposed adjustment on later fixtures before adopting it.
+
+~~~sql
+SELECT lower_pct, games, wins, draws, defeats,
+       round(predicted * 100, 1) AS forecast_pct,
+       round(observed * 100, 1) AS won_pct
+FROM confidence_bands ORDER BY lower_pct
+~~~
+
 ## Try it
 
 Python 3.12+ with SQLite math functions. The pipeline uses only the standard library. From the project directory in PowerShell, run the following on a fresh checkout.
@@ -121,7 +136,7 @@ Inspect `output/draw_trials.csv`, `draw_replay.csv`, `draw_summary.csv` and `unc
 
 ## Tests
 
-Install development dependencies after creating the environment. The tests need the pinned files in `raw/` and run offline.
+Install development dependencies after creating the environment. The tests need the pinned files in `raw/` and run offline. The browser check opens a temporary copy of the report in headless Chrome or Chromium with an isolated profile. It skips automatically when neither browser is available. It checks exact team names, annual results against SQL, empty searches and match links.
 
 ~~~powershell
 .\.venv\Scripts\python -m pip install -r requirements-dev.txt

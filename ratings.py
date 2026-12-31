@@ -7,13 +7,6 @@ from itertools import groupby, product
 from shutil import copyfile
 from urllib.error import URLError
 
-from football.archive import build_archive
-from football.data import ROOT, load
-from football.profiles import draw_sheet, team_sheet
-from football.report import render
-from football.showcase import showcase
-from football.uncertainty import compare
-
 VALID = "2010-01-01"
 TEST = "2020-01-01"
 
@@ -81,7 +74,7 @@ def replay(days, settings, db=None):
         return sum(losses) / len(losses)
 
 
-def run(db):
+def select_and_replay(db):
     rows = db.execute("""SELECT date,line,home,away,neutral,
         CASE WHEN hg>ag THEN 0 WHEN hg=ag THEN 1 ELSE 2 END
         FROM matches ORDER BY date,line""")
@@ -95,13 +88,22 @@ def run(db):
         "INSERT INTO validation VALUES (?,?,?,?)", [(v, *s) for v, s in trials]
     )
     replay(days, trials[0][1], db)
+    return trials[0]
+
+
+def run(db):
+    from football.data import ROOT
+    from football.uncertainty import compare
+
+    best = select_and_replay(db)
     db.execute("""CREATE VIEW metrics AS SELECT model,count(*) games,
          avg(loss) log_loss,avg(hit) accuracy FROM scores GROUP BY model""")
     db.executescript((ROOT / "sql" / "analysis.sql").read_text(encoding="utf-8"))
+    db.executescript((ROOT / "sql" / "confidence.sql").read_text(encoding="utf-8"))
     db.executescript((ROOT / "sql" / "draws.sql").read_text(encoding="utf-8"))
     db.executescript((ROOT / "sql" / "archive.sql").read_text(encoding="utf-8"))
     compare(db)
-    return trials[0]
+    return best
 
 
 def export(rows, path):
@@ -112,6 +114,13 @@ def export(rows, path):
 
 
 def main():
+    from football.archive import build_archive
+    from football.comparison import comparison
+    from football.data import ROOT, load
+    from football.profiles import draw_sheet, team_sheet
+    from football.report import render
+    from football.showcase import showcase
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--download", action="store_true")
     parser.add_argument(
@@ -168,12 +177,17 @@ def main():
     (ROOT / "report.svg").write_text(render(db), encoding="utf-8", newline="\n")
     showcase(db, ROOT / "explore")
     build_archive(db, ROOT / "Upsets.html")
-    # Only the self-contained HTML belongs in the optional static hosting bundle.
+    # The static bundle includes the public catalogue when available.
     pages = out / "pages"
     pages.mkdir(exist_ok=True)
     demo = ROOT / "docs"
     demo.mkdir(exist_ok=True)
+    if (demo / "dbt/index.html").is_file():
+        (pages / "dbt").mkdir(exist_ok=True)
+        copyfile(demo / "dbt/index.html", pages / "dbt/index.html")
+    report = comparison(db)
     for folder in (pages, demo):
+        (folder / "results.html").write_text(report, encoding="utf8", newline="\n")
         copyfile(ROOT / "Upsets.html", folder / "index.html")
     print("Open Upsets.html for the all-time match archive.")
     print("Reports: report.svg, draws.svg   |   Data: output/")
@@ -187,6 +201,7 @@ def main():
         ("draw_trials", "prior"),
         ("uncertainty", "reference"),
         ("breakdown", "segment,log_loss"),
+        ("confidence_bands", "lower_pct"),
         ("calibration", "model,outcome,lower_pct"),
         ("upsets", "rank"),
         ("surprises", "observed_p,line"),

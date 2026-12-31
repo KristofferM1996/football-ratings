@@ -1,0 +1,14 @@
+version: 2
+sources:
+  - name: landing
+    schema: "{{ target.schema }}"
+    description: "Pinned CC0 CSV snapshot. Line 1 is the header. Source line numbers are assigned before parallel SQL processing."
+    tables:
+      - name: raw_results
+        description: "Match scores after extra time and before shootouts."
+      - name: raw_goalscorers
+        description: "Individual goal events, with incomplete player and assist coverage."
+      - name: raw_shootouts
+        description: "Shootout winners, stored separately from match scores."
+      - name: raw_former_names
+        description: "Historical names and their date ranges."

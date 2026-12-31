@@ -26,3 +26,29 @@ jobs:
       - run: python -m pytest -q
       - run: python ratings.py --team Norway
       - run: cmp Upsets.html docs/index.html
+      - run: cmp output/pages/results.html docs/results.html
+
+      - name: Verify the public favourite list
+        run: git diff --exit-code -- explore/favourites.csv
+
+  dbt-parse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-dbt.txt
+      - name: Parse dbt without a connection
+        env:
+          DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+          FOOTBALL_CATALOG: workspace
+          DBT_ENV_SECRET_FOOTBALL_HOST: offline.invalid
+          DBT_ENV_SECRET_FOOTBALL_HTTP_PATH: /offline
+          DBT_ENV_SECRET_FOOTBALL_OAUTH: unused
+        run: |
+          cp dbt/profiles.yml.example "$RUNNER_TEMP/profiles.yml"
+          dbt parse --project-dir dbt --profiles-dir "$RUNNER_TEMP" --no-partial-parse

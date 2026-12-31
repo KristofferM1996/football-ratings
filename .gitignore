@@ -9,3 +9,15 @@ notes/
 .databrickscfg
 
 Upsets.html
+
+# Local tooling, OAuth state and dbt artifacts
+.private/
+.venv-dbt/
+profiles.yml
+.dbt/
+.databricks/
+target/
+logs/
+dbt_packages/
+.user.yml
+*.log

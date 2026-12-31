@@ -1,0 +1,19 @@
+name: football_ratings
+version: "1.0.0"
+config-version: 2
+profile: football_ratings
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+models:
+  football_ratings:
+    staging:
+      +materialized: table
+      +tags: ["clean"]
+    intermediate:
+      +materialized: view
+      +tags: ["clean"]
+    marts:
+      +materialized: table
+      +tags: ["publish"]
