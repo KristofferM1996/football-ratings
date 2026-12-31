@@ -91,6 +91,13 @@ python ratings.py --download --team Norway
 
 Open `Upsets.html` in a browser. Pick **Surprise me** to draw a match from the current list, or use **Search** to find a team, opponent, competition or year. For later offline runs, omit `--download`. The pipeline uses the Python standard library. [Continuous integration](.github/workflows/checks.yml) defines a clean rebuild and test run. [Test commands](METHOD.md#tests) use pytest and Ruff.
 
-**Scope** · 337 teams from 1872 to November 2026. Settings were selected on 2010–19. Earlier estimates are historical reconstructions. The original test covers 2020 onward. Scores include extra time and exclude shootout goals.
+## Limits
+
+- Elo never picks a draw as the most likely result, so it missed all 1,530 of them.
+- The model does not adjust for tournament importance, or for teams that have not played for a long time.
+- The settings were chosen on matches from 2010–19. Estimates for earlier matches are historical reconstructions.
+- The data covers 337 teams from 1872 to November 2026. Scores include extra time, but not shootout goals.
+
+[More about the method and its limits](METHOD.md#limitations)
 
 [Data by martj42, CC0](https://github.com/martj42/international_results/tree/ca84241bb3eed854a1956a2fab442fe4daad40dd) · Code created with AI agents.
