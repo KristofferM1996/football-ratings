@@ -157,7 +157,8 @@ def draw_sheet(db):
     t(1145, 294, "Positive values favour the adjustment", 19, MUTED, 400, "end")
     for i, (year, delta) in enumerate(points):
         x = 138 + 153 * i
-        dy = delta * 18200
+        # Round only the SVG geometry to avoid platform-specific float noise.
+        dy = round(delta * 18200, 2)
         r(x - 43, 472 - max(0, dy), 86, abs(dy), BLUE if dy >= 0 else RUST)
         t(
             x,

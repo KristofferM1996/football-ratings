@@ -9,26 +9,26 @@
 <text x="54" y="190" fill="#ffda55" font-size="23" font-weight="400" text-anchor="start">6,717 matches    /    9 draws picked    /    3 correct draws    /    +2 correct outcomes overall</text>
 <text x="54" y="294" fill="#2043ae" font-size="17" font-weight="700" text-anchor="start">01    /    CHANGE IN LOG LOSS BY YEAR</text>
 <text x="1145" y="294" fill="#505770" font-size="19" font-weight="400" text-anchor="end">Positive values favour the adjustment</text>
-<rect x="95" y="472" width="86" height="91.44424874539672" fill="#c83016"/>
-<text x="138" y="591.4442487453967" fill="#c83016" font-size="19" font-weight="700" text-anchor="middle">-0.0050</text>
+<rect x="95" y="472" width="86" height="91.44" fill="#c83016"/>
+<text x="138" y="591.44" fill="#c83016" font-size="19" font-weight="700" text-anchor="middle">-0.0050</text>
 <text x="138" y="644" fill="#121e47" font-size="20" font-weight="600" text-anchor="middle">2020</text>
-<rect x="248" y="444.34695756768787" width="86" height="27.653042432312148" fill="#2043ae"/>
-<text x="291" y="430.34695756768787" fill="#2043ae" font-size="19" font-weight="700" text-anchor="middle">+0.0015</text>
+<rect x="248" y="444.35" width="86" height="27.65" fill="#2043ae"/>
+<text x="291" y="430.35" fill="#2043ae" font-size="19" font-weight="700" text-anchor="middle">+0.0015</text>
 <text x="291" y="644" fill="#121e47" font-size="20" font-weight="600" text-anchor="middle">2021</text>
-<rect x="401" y="469.5126415390783" width="86" height="2.487358460921696" fill="#2043ae"/>
-<text x="444" y="455.5126415390783" fill="#2043ae" font-size="19" font-weight="700" text-anchor="middle">+0.0001</text>
+<rect x="401" y="469.51" width="86" height="2.49" fill="#2043ae"/>
+<text x="444" y="455.51" fill="#2043ae" font-size="19" font-weight="700" text-anchor="middle">+0.0001</text>
 <text x="444" y="644" fill="#121e47" font-size="20" font-weight="600" text-anchor="middle">2022</text>
-<rect x="554" y="443.83086693323753" width="86" height="28.169133066762477" fill="#2043ae"/>
-<text x="597" y="429.83086693323753" fill="#2043ae" font-size="19" font-weight="700" text-anchor="middle">+0.0015</text>
+<rect x="554" y="443.83" width="86" height="28.17" fill="#2043ae"/>
+<text x="597" y="429.83" fill="#2043ae" font-size="19" font-weight="700" text-anchor="middle">+0.0015</text>
 <text x="597" y="644" fill="#121e47" font-size="20" font-weight="600" text-anchor="middle">2023</text>
-<rect x="707" y="411.05324463875246" width="86" height="60.94675536124754" fill="#2043ae"/>
-<text x="750" y="397.05324463875246" fill="#2043ae" font-size="19" font-weight="700" text-anchor="middle">+0.0033</text>
+<rect x="707" y="411.05" width="86" height="60.95" fill="#2043ae"/>
+<text x="750" y="397.05" fill="#2043ae" font-size="19" font-weight="700" text-anchor="middle">+0.0033</text>
 <text x="750" y="644" fill="#121e47" font-size="20" font-weight="600" text-anchor="middle">2024</text>
-<rect x="860" y="424.4029124189132" width="86" height="47.59708758108676" fill="#2043ae"/>
-<text x="903" y="410.4029124189132" fill="#2043ae" font-size="19" font-weight="700" text-anchor="middle">+0.0026</text>
+<rect x="860" y="424.4" width="86" height="47.6" fill="#2043ae"/>
+<text x="903" y="410.4" fill="#2043ae" font-size="19" font-weight="700" text-anchor="middle">+0.0026</text>
 <text x="903" y="644" fill="#121e47" font-size="20" font-weight="600" text-anchor="middle">2025</text>
-<rect x="1013" y="361.335503207269" width="86" height="110.66449679273099" fill="#2043ae"/>
-<text x="1056" y="347.335503207269" fill="#2043ae" font-size="19" font-weight="700" text-anchor="middle">+0.0061</text>
+<rect x="1013" y="361.34000000000003" width="86" height="110.66" fill="#2043ae"/>
+<text x="1056" y="347.34000000000003" fill="#2043ae" font-size="19" font-weight="700" text-anchor="middle">+0.0061</text>
 <text x="1056" y="644" fill="#121e47" font-size="20" font-weight="600" text-anchor="middle">2026</text>
 <rect x="54" y="471" width="1090" height="2" fill="#505770"/>
 <text x="54" y="703" fill="#121e47" font-size="23" font-weight="700" text-anchor="start">Mean reduction   0.00214      /      95% interval   0.00018 to 0.00409</text>
