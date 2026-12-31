@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Football Ratings · The upset archive</title>
+<style>/*STYLE*/</style>
+<header>
+<div class="mast"><div class="brand"><i class="mark"></i>Football Ratings</div><span id="total"></span><button id="guide" aria-haspopup="dialog">Model results ↗</button></div>
+<div class="poster"><!--ART--><h1>The <span>Upset</span><br>Archive</h1>
+<p>Men’s international football, 1872–2026</p></div>
+</header>
+<main>
+<nav id="presets" aria-label="Quick lists"></nav>
+<div class="strip" id="results"><strong id="count" aria-live="polite"></strong>
+<div class="buttons">
+<button id="expand" title="Search by team, competition or year" aria-controls="tools" aria-expanded="false">Search +</button>
+<select aria-label="Sort results" id="sort"><option value="p">Least likely first</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="margin">Largest goal margin</option></select>
+<button id="shuffle">Surprise me</button></div></div>
+<div id="tools" hidden><div class="filters">
+<label>Result<select id="kind"><option value="Wins">All wins</option><option value="Upset">Underdog wins</option><option value="Draw">Draws</option><option value="">All results</option></select></label>
+<label>Team<input type="search" id="team" list="teams" placeholder="Any team" autocomplete="off"></label><datalist id="teams"></datalist>
+<label>Opponent<input type="search" id="opponent" list="teams" placeholder="Any opponent" autocomplete="off"></label>
+<label>Competition<select id="cup"><option value="">All competitions</option></select></label>
+<label>From<input type="number" id="start" min="1872" max="2026" value="1872"></label>
+<label>To<input type="number" id="end" min="1872" max="2026" value="2026"></label>
+<button id="reset">Reset</button>
+</div>
+<div class="flex options">
+<label><input id="winner" type="checkbox">Selected team won</label>
+<label><input id="official" type="checkbox">Exclude friendlies</label>
+<label><input id="experienced" type="checkbox">Both teams had 10+ prior matches</label>
+</div>
+</div>
+
+<section id="hero" aria-live="polite"></section>
+<div class="head"><span>#</span><span>Date</span><span style="text-align:center">Match</span><span class="cup" style="font:inherit">Competition</span><span style="text-align:right">Chance</span><span></span></div>
+<div id="list"></div>
+<div class="flex pages"><button id="back">← Previous</button><span id="page"></span><button id="next">Next →</button></div>
+<dialog id="method" aria-labelledby="model-title">
+<form method="dialog"><button id="close" autofocus>Close ×</button></form>
+<!--RESULTS-->
+<h3>How to read the rankings</h3><p>Chance means the probability of the outcome (win, draw or loss), never the exact score. An upset is a win by the side with the lower win probability after the venue adjustment. Ranks reflect the current filters and sort order. Scores include extra time and exclude shootout goals.</p>
+<p>Historical reconstruction using ratings at the start of each match day. Both teams start at 1,500. The home bonus is 120 points outside neutral venues. Settings were selected on 2010–19, so earlier estimates are retrospective. Only 2020 onward belongs to the original test period. Early ratings, team identities and long gaps between games can affect rankings.</p>
+</dialog>
+<footer><button id="explain" aria-haspopup="dialog">How do the ratings work?</button>
+<p>Source · martj42/international_results · CC0 &nbsp; / &nbsp; Calculated locally with Football Ratings</p></footer>
+</main>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString("en-US");
+const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const pct=p=>(p*100).toFixed(2)+"%";
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+const [cols,data]=JSON.parse($("data").textContent);
+const matches=data.map(row=>{
+ const m=Object.fromEntries(cols.map((c,i)=>[c,row[i]]));
+ m.p=m.hg>m.ag?m.ph:m.hg<m.ag?m.pa:m.pd;
+ m.year=Number(m.date.slice(0,4));
+ m.h=norm(m.home);m.a=norm(m.away);
+ return m;
+});
+const names=[...new Set(matches.flatMap(m=>[m.home,m.away]))].sort();
+const exact=new Set(names.map(norm));
+$("teams").replaceChildren(...names.map(s=>new Option(s,s)));
+for(const cup of [...new Set(matches.map(m=>m.tournament))].sort()) $("cup").add(new Option(cup,cup));
+$("total").textContent=fmt(matches.length)+" matches  ·  "+names.length+" teams";
+const presets=[
+ ["All-time upsets",{}],["World Cup",{cup:"FIFA World Cup"}],["World Cup 2026",{cup:"FIFA World Cup",start:2026}],
+ ["EURO",{cup:"UEFA Euro"}],["Norway upsets",{team:"Norway",winner:true}],["Shock draws",{kind:"Draw"}],["Biggest wins",{kind:"Wins",sort:"margin"}],["All matches",{kind:""}]
+];
+let results=[],page=0,feature=0;
+$("guide").onclick=$("explain").onclick=()=>{
+ $("method").showModal();
+ $("method").scrollTop=0;
+};
+$("shuffle").onclick=()=>{
+ feature=(feature+1+Math.floor(Math.random()*(results.length-1)))%results.length;
+ ticket();
+ $("hero").querySelector(".ticket").classList.add("deal");
+};
+const size=20;
+$("tools").onkeydown=e=>{
+ if(e.key==="Escape"){$("expand").click();$("expand").focus()}
+};
+$("expand").onclick=()=>{
+ const open=$("expand").getAttribute("aria-expanded")==="true";
+ $("expand").setAttribute("aria-expanded",String(!open));
+ $("tools").hidden=open;
+ if(!open) $("kind").focus();
+ $("expand").textContent=open?(document.querySelector("nav .active")?"Search +":"Filters •"):"Close filters −";
+};
+function preset(index){
+ if($("tools").hidden) $("expand").textContent="Search +";
+ const config={kind:"Upset",team:"",opponent:"",winner:false,cup:"",start:1872,end:2026,experienced:false,official:false,sort:"p",...presets[index][1]};
+ for(const [key,v] of Object.entries(config)){
+  if(typeof v==="boolean") $(key).checked=v;
+  else $(key).value=v;
+ }
+ filter(index);
+}
+presets.forEach(([title],i)=>{
+ const b=document.createElement("button");b.textContent=title;b.onclick=()=>chooseShortcut(i);$("presets").append(b);
+});
+function filter(index=-1){
+ if (index===-1) $("expand").textContent=$("tools").hidden?"Filters •":"Close filters −";
+ [...$("presets").children].forEach((b,i)=>{b.classList.toggle("active",i===index);b.setAttribute("aria-pressed",i===index)});
+ const q=norm($("team").value),kind=$("kind").value,cup=$("cup").value;
+ const start=Number($("start").value||1872),end=Number($("end").value||2026);
+ const experienced=$("experienced").checked,official=$("official").checked;
+ $("winner").disabled=kind==="Draw"||!q;
+ if($("winner").disabled) $("winner").checked=false;
+ const win=$("winner").checked;
+ const other=norm($("opponent").value);
+ const matcher=value=>exact.has(value)?s=>s===value:s=>s.includes(value);
+ const accepts=matcher(q),opposes=matcher(other);
+ results=matches.filter(m=>(!kind||m.kind===kind||(kind==="Wins"&&m.hg!==m.ag))&&(!cup||m.tournament===cup)&&
+  m.year>=start&&m.year<=end&&(!official||m.tournament!=="Friendly")&&
+  (!experienced||Math.min(m.nh,m.na)>=10)&&
+  ((accepts(m.h)&&opposes(m.a)&&(!win||m.hg>m.ag)) || (accepts(m.a)&&opposes(m.h)&&(!win||m.ag>m.hg))));
+ const order=$("sort").value;
+ if(order==="new") results.sort((a,b)=>b.date.localeCompare(a.date));
+ if(order==="old") results.sort((a,b)=>a.date.localeCompare(b.date));
+ if(order==="margin") results.sort((a,b)=>Math.abs(b.hg-b.ag)-Math.abs(a.hg-a.ag));
+ page=0;feature=0;render();
+}
+function detail(m){
+ const venue=m.neutral?"Neutral venue":"Home bonus +"+m.bonus;
+ const bar=[m.ph,m.pd,m.pa].map(p=>'<i style="width:'+p*100+'%"></i>').join("");
+ return '<div class="detail"><strong>'+esc(m.city)+', '+esc(m.country)+' · '+venue+'</strong>'+
+ '<div class="bars" aria-hidden="true">'+bar+'</div><div class="flex"><b>'+esc(m.home)+' '+pct(m.ph)+'</b><b>Draw '+pct(m.pd)+'</b><b>'+esc(m.away)+' '+pct(m.pa)+'</b></div>'+
+ '<p>Pre-match Elo · '+esc(m.home)+' '+m.eh+' ('+m.nh+' prior games) &nbsp; / &nbsp; '+esc(m.away)+' '+m.ea+' ('+m.na+' prior games)</p>'+
+ '<p class="tip">'+(Math.min(m.nh,m.na)<10?"Limited history · ":"")+(m.year<2020?"Retrospective estimate":"Original test period")+' · Source record '+m.line+'</p></div>';
+}
+function row(m,i){
+ return '<details><summary class="row"><span class="rank">'+i+'</span><span class="date">'+m.date+'</span><span class="score"><span class="'+(m.hg>m.ag?"win":"")+'">'+esc(m.home)+'</span><span class="goals">'+m.hg+'–'+m.ag+'</span><span class="'+(m.ag>m.hg?"win":"")+'">'+esc(m.away)+'</span></span><span class="cup">'+esc(m.tournament)+'</span><span class="prob">'+pct(m.p)+'</span><span class="toggle"></span></summary>'+detail(m)+'</details>';
+}
+function ticket(){
+ const m=results[feature];
+ $("shuffle").disabled=results.length<2;
+ if(!m){
+  $("hero").innerHTML='<div class="empty"><strong>No matches found.</strong> <button id="clear">Clear all filters</button></div>';
+  if(Number($("start").value)>Number($("end").value||2026)) $("hero").querySelector("strong").textContent="Start year must be earlier than or equal to end year.";
+  $("clear").onclick=()=>{chooseShortcut(0);$("expand").focus()};
+  return;
+ }
+ const label=m.hg===m.ag?"Draw":(m.hg>m.ag?m.home:m.away)+" win";
+ const date=new Date(m.date+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+ $("hero").innerHTML=`<details><summary class="ticket">
+ <div class="stub"><span class="tiny">Position</span><b>${String(feature+1).padStart(3,"0")}</b><div aria-hidden="true" class="barcode"></div></div>
+ <div class="ticketmain"><div class="tiny">${date} &nbsp; · &nbsp; ${esc(m.tournament)}</div>
+ <div class="score"><span>${esc(m.home)}</span><span class="goals">${m.hg}–${m.ag}</span><span>${esc(m.away)}</span></div>
+ <div class="venue">${esc(m.city)}, ${esc(m.country)} &nbsp; · &nbsp; Match details <span class="toggle"></span></div></div>
+ <div class="stamp"><b>${pct(m.p)}</b><span class="tiny">${esc(label)}</span></div></summary>${detail(m)}</details>`;
+}
+function render(){
+ const n=results.length,offset=page*size;
+ const noun={Upset:"underdog win",Draw:"draw",Wins:"win"}[$("kind").value]||"match";
+ $("count").textContent=fmt(n)+" "+noun+(n===1?"":noun==="match"?"es":"s");
+ ticket();
+ $("list").innerHTML=results.slice(offset,offset+size).map((m,i)=>row(m,offset+i+1)).join("");
+ $("page").textContent=n?fmt(offset+1)+"–"+fmt(Math.min(n,offset+size))+" of "+fmt(n):"0 matches";
+ $("back").disabled=!page;$("next").disabled=offset+size>=n;
+}
+for(const id of ["kind","team","opponent","start","end","cup","winner","experienced","official","sort"]) $(id).oninput=()=>filter();
+$("reset").onclick=()=>chooseShortcut(0);
+for(const [id,step] of [["next",1],["back",-1]]) $(id).onclick=()=>{page+=step;feature=page*size;render();$("hero").querySelector("summary").focus({preventScroll:true});$("results").scrollIntoView()};
+const shortcuts=["all","world-cup","world-cup-2026","euro","norway","draws","biggest","matches"];
+function chooseShortcut(i){
+ preset(i);
+ if(location.hash!=="#"+shortcuts[i]) location.hash=shortcuts[i];
+}
+function openShortcut(){
+ const i=Math.max(0,shortcuts.indexOf(location.hash.slice(1)));
+ if(!$("presets").children[i].classList.contains("active")) preset(i);
+}
+window.addEventListener("hashchange",openShortcut);
+openShortcut();
+</script>
+</html>

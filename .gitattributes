@@ -1,0 +1,5 @@
+* text=auto
+*.svg text eol=lf
+explore/*.csv text eol=lf
+docs/index.html text eol=lf linguist-generated=true
+football/archive.template linguist-language=HTML

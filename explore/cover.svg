@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="387" viewBox="0 0 1200 387" role="img" aria-labelledby="title">
+<title id="title">Switzerland 1–2 Luxembourg. Luxembourg had a 0.45% chance of winning.</title>
+<rect width="1200" height="387" fill="#faf4e4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 290" width="1200" height="290" fill="#121e47" aria-hidden="true">
+<defs>
+ <pattern id="inkdots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><circle cx="2" cy="2" r="1.65" fill="#121e47"/></pattern>
+ <pattern id="sky" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3" cy="3" r="1.2" fill="#152553"/></pattern>
+ <clipPath id="net"><path d="M775 0H1200V290H605Z"/></clipPath>
+ <path id="star" d="M0 -28 Q3 -3 24 0 Q3 3 0 28 Q-3 3 -24 0 Q-3 -3 0 -28" fill="#ffdc54"/>
+</defs>
+<g clip-path="url(#net)">
+ <path fill="#2043ae" d="M600 0H1200V290H600Z"/>
+ <path fill="url(#sky)" d="M615 0H1200V145L610 280Z"/>
+ <path d="M630 -10 q-130 170 -40 320 M664 -10 q-130 170 -40 320 M698 -10 q-130 170 -40 320 M732 -10 q-130 170 -40 320 M766 -10 q-130 170 -40 320 M800 -10 q-130 170 -40 320 M834 -10 q-130 170 -40 320 M868 -10 q-130 170 -40 320 M902 -10 q-130 170 -40 320 M936 -10 q-130 170 -40 320 M970 -10 q-130 170 -40 320 M1004 -10 q-130 170 -40 320 M1038 -10 q-130 170 -40 320 M1072 -10 q-130 170 -40 320 M1106 -10 q-130 170 -40 320 M1140 -10 q-130 170 -40 320 M1174 -10 q-130 170 -40 320 M1208 -10 q-130 170 -40 320 M1242 -10 q-130 170 -40 320 M1276 -10 q-130 170 -40 320 M1310 -10 q-130 170 -40 320 M1344 -10 q-130 170 -40 320 M1378 -10 q-130 170 -40 320 M520 -20 Q885 -170 1240 -60 M520 9 Q885 -141 1240 -31 M520 38 Q885 -112 1240 -2 M520 67 Q885 -83 1240 27 M520 96 Q885 -54 1240 56 M520 125 Q885 -25 1240 85 M520 154 Q885 4 1240 114 M520 183 Q885 33 1240 143 M520 212 Q885 62 1240 172 M520 241 Q885 91 1240 201 M520 270 Q885 120 1240 230 M520 299 Q885 149 1240 259 M520 328 Q885 178 1240 288 M520 357 Q885 207 1240 317 M520 386 Q885 236 1240 346 M520 415 Q885 265 1240 375 M520 444 Q885 294 1240 404" stroke="#849ad9" stroke-width="1.4" opacity=".62" fill="none"/>
+</g>
+<g class="trails"><path d="M545 290L932 34 1002 221 804 290Z" fill="#121e47"/>
+<path d="M534 290L890 53 917 93 590 290Z" fill="#ef4326"/>
+<path d="M618 290L919 110 934 148 682 290Z" fill="#ffcf39"/>
+<path d="M710 290L942 158 969 197 779 290Z" fill="#ef4326"/>
+<path d="M592 220L812 79 M560 222L707 125 M821 293L1024 201" fill="none" stroke="#121e47" stroke-width="4"/>
+</g><g class="strike"><circle cx="953" cy="136" r="117" fill="#121e47"/>
+<g transform="translate(944 125) rotate(-22)"><circle r="112" fill="#fff5d8" stroke="#121e47" stroke-width="5"/><path d="M1.4 -48.6L30.0 -12.7L4.6 25.5L-39.5 13.3L-41.5 -32.5Z"/><path d="M1.4 -48.6L21.1 -76.1" stroke="#121e47" stroke-width="3.5"/><path d="M21.1 -76.1 L-6.6 -94.8 L6.8 -111.8 Q31.0 -111.8 51.8 -99.3 L54.5 -77.8 Z"/><path d="M54.5 -77.8 L88.1 -35.5 M73.6 -58.5 L87.6 -69.7" fill="none" stroke="#121e47" stroke-width="3"/><path d="M30.0 -12.7L78.9 -3.4" stroke="#121e47" stroke-width="3.5"/><path d="M78.9 -3.4 L88.1 -35.5 L108.4 -28.1 Q115.9 -5.0 110.4 18.6 L90.9 27.8 Z"/><path d="M90.9 27.8 L61.0 72.8 M78.4 51.9 L93.4 61.8" fill="none" stroke="#121e47" stroke-width="3"/><path d="M4.6 25.5L27.6 74.0" stroke="#121e47" stroke-width="3.5"/><path d="M27.6 74.0 L61.0 72.8 L60.2 94.4 Q40.6 108.7 16.5 110.8 L1.7 95.0 Z"/><path d="M1.7 95.0 L-50.4 80.5 M-25.1 90.6 L-29.9 107.9" fill="none" stroke="#121e47" stroke-width="3"/><path d="M-39.5 13.3L-61.8 49.2" stroke="#121e47" stroke-width="3.5"/><path d="M-61.8 49.2 L-50.4 80.5 L-71.2 86.4 Q-90.8 72.2 -100.3 49.9 L-89.8 30.9 Z"/><path d="M-89.8 30.9 L-92.2 -23.0 M-93.9 4.1 L-111.9 4.9" fill="none" stroke="#121e47" stroke-width="3"/><path d="M-41.5 -32.5L-65.9 -43.6" stroke="#121e47" stroke-width="3.5"/><path d="M-65.9 -43.6 L-92.2 -23.0 L-104.2 -41.0 Q-96.7 -64.1 -78.4 -79.9 L-57.2 -75.9 Z"/><path d="M-57.2 -75.9 L-6.6 -94.8 M-32.9 -88.0 L-39.2 -104.9" fill="none" stroke="#121e47" stroke-width="3"/><path d="M-105 37 Q43 127 94 -60 A111 111 0 0 1 -105 37" fill="url(#inkdots)"/></g>
+<use href="#star" transform="translate(1100 184) scale(1.25)"/>
+<use href="#star" transform="translate(1134 142) scale(.54)"/>
+<use href="#star" transform="translate(781 52) scale(.64)"/>
+<path d="M1093 77L1142 40 M1102 95L1173 84 M1080 61L1095 22" fill="none" stroke="#fff5d8" stroke-width="5"/></g>
+</svg>
+<g fill="#121e47" font-family="Arial, sans-serif" font-weight="700">
+<g font-family="Impact,Arial Black,Arial,sans-serif" transform="skewX(-8)" font-size="78">
+<text x="52" y="99" textLength="459" lengthAdjust="spacingAndGlyphs">THE <tspan fill="#d93318">UPSET</tspan></text>
+<text x="52" y="182" textLength="392" lengthAdjust="spacingAndGlyphs">ARCHIVE</text></g>
+<rect x="33" y="211" width="349" height="56"/>
+<rect x="29" y="207" width="349" height="56" fill="#ffda55" stroke="#121e47" stroke-width="2"/>
+<text x="48" y="243" font-size="23">Browse all 9,678 upsets</text>
+<path d="M319 235H352 M340 224L352 235L340 246" fill="none" stroke="#121e47" stroke-width="3"/>
+<rect y="290" width="1200" height="97"/>
+<g fill="#faf4e4">
+<text x="31" y="327" font-family="Courier New,monospace" font-size="18">#001    /    2008-09-10</text>
+<text x="31" y="358" font-family="Georgia,serif" font-style="italic" font-size="19">FIFA World Cup qualification</text>
+<text x="626" y="350" text-anchor="middle" font-size="32">Switzerland  1–2  Luxembourg</text>
+<text x="1060" y="341" text-anchor="middle" font-size="38" fill="#ffda55">0.45%</text>
+<text x="1060" y="367" text-anchor="middle" font-size="17">Luxembourg win</text></g></g></svg>

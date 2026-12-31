@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1240" viewBox="0 0 1200 1240" role="img" aria-labelledby="title desc">
+<title id="title">Football Ratings | Draws</title>
+<desc id="desc">A paired retrospective comparison using the original Elo and an adaptive draw probability.</desc>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="1240" fill="#faf4e4"/>
+<rect x="0" y="0" width="1200" height="228" fill="#121e47"/>
+<text x="54" y="52" fill="#ffda55" font-size="18" font-weight="700" text-anchor="start">FOOTBALL RATINGS     /     MODEL REVIEW     /     2020–2026</text>
+<text x="51" y="132" fill="#faf4e4" font-size="51" font-weight="700" text-anchor="start">What changes when draws can win?</text>
+<text x="54" y="190" fill="#ffda55" font-size="23" font-weight="400" text-anchor="start">6,717 matches    /    9 draws picked    /    3 correct draws    /    +2 correct outcomes overall</text>
+<text x="54" y="294" fill="#2043ae" font-size="17" font-weight="700" text-anchor="start">01    /    CHANGE IN LOG LOSS BY YEAR</text>
+<text x="1145" y="294" fill="#505770" font-size="19" font-weight="400" text-anchor="end">Positive values favour the adjustment</text>
+<rect x="95" y="472" width="86" height="91.44424874539672" fill="#c83016"/>
+<text x="138" y="591.4442487453967" fill="#c83016" font-size="19" font-weight="700" text-anchor="middle">-0.0050</text>
+<text x="138" y="644" fill="#121e47" font-size="20" font-weight="600" text-anchor="middle">2020</text>
+<rect x="248" y="444.34695756768787" width="86" height="27.653042432312148" fill="#2043ae"/>
+<text x="291" y="430.34695756768787" fill="#2043ae" font-size="19" font-weight="700" text-anchor="middle">+0.0015</text>
+<text x="291" y="644" fill="#121e47" font-size="20" font-weight="600" text-anchor="middle">2021</text>
+<rect x="401" y="469.5126415390783" width="86" height="2.487358460921696" fill="#2043ae"/>
+<text x="444" y="455.5126415390783" fill="#2043ae" font-size="19" font-weight="700" text-anchor="middle">+0.0001</text>
+<text x="444" y="644" fill="#121e47" font-size="20" font-weight="600" text-anchor="middle">2022</text>
+<rect x="554" y="443.83086693323753" width="86" height="28.169133066762477" fill="#2043ae"/>
+<text x="597" y="429.83086693323753" fill="#2043ae" font-size="19" font-weight="700" text-anchor="middle">+0.0015</text>
+<text x="597" y="644" fill="#121e47" font-size="20" font-weight="600" text-anchor="middle">2023</text>
+<rect x="707" y="411.05324463875246" width="86" height="60.94675536124754" fill="#2043ae"/>
+<text x="750" y="397.05324463875246" fill="#2043ae" font-size="19" font-weight="700" text-anchor="middle">+0.0033</text>
+<text x="750" y="644" fill="#121e47" font-size="20" font-weight="600" text-anchor="middle">2024</text>
+<rect x="860" y="424.4029124189132" width="86" height="47.59708758108676" fill="#2043ae"/>
+<text x="903" y="410.4029124189132" fill="#2043ae" font-size="19" font-weight="700" text-anchor="middle">+0.0026</text>
+<text x="903" y="644" fill="#121e47" font-size="20" font-weight="600" text-anchor="middle">2025</text>
+<rect x="1013" y="361.335503207269" width="86" height="110.66449679273099" fill="#2043ae"/>
+<text x="1056" y="347.335503207269" fill="#2043ae" font-size="19" font-weight="700" text-anchor="middle">+0.0061</text>
+<text x="1056" y="644" fill="#121e47" font-size="20" font-weight="600" text-anchor="middle">2026</text>
+<rect x="54" y="471" width="1090" height="2" fill="#505770"/>
+<text x="54" y="703" fill="#121e47" font-size="23" font-weight="700" text-anchor="start">Mean reduction   0.00214      /      95% interval   0.00018 to 0.00409</text>
+<text x="54" y="742" fill="#505770" font-size="20" font-weight="400" text-anchor="start">5,000 paired monthly resamples. This period was already examined during development.</text>
+<rect x="54" y="783" width="1090" height="1" fill="#c9c6b8"/>
+<text x="54" y="837" fill="#2043ae" font-size="17" font-weight="700" text-anchor="start">02    /    A CLOSE CALL     ·     FINLAND  0 – 0  WALES     /     1 SEP 2021</text>
+<text x="476" y="904" fill="#505770" font-size="21" font-weight="600" text-anchor="middle">Finland</text>
+<text x="721" y="904" fill="#505770" font-size="21" font-weight="600" text-anchor="middle">Draw</text>
+<text x="966" y="904" fill="#505770" font-size="21" font-weight="600" text-anchor="middle">Wales</text>
+<text x="54" y="959" fill="#121e47" font-size="24" font-weight="600" text-anchor="start">Original Elo</text>
+<text x="476" y="959" fill="#121e47" font-size="25" font-weight="700" text-anchor="middle">35.49%</text>
+<text x="721" y="959" fill="#121e47" font-size="25" font-weight="700" text-anchor="middle">25.91%</text>
+<rect x="874" y="925" width="184" height="48" fill="#ffda55"/>
+<text x="966" y="959" fill="#121e47" font-size="25" font-weight="700" text-anchor="middle">38.60%</text>
+<text x="54" y="1022" fill="#121e47" font-size="24" font-weight="600" text-anchor="start">Adjusted Elo</text>
+<text x="476" y="1022" fill="#121e47" font-size="25" font-weight="700" text-anchor="middle">31.45%</text>
+<rect x="629" y="988" width="184" height="48" fill="#ffda55"/>
+<text x="721" y="1022" fill="#121e47" font-size="25" font-weight="700" text-anchor="middle">34.33%</text>
+<text x="966" y="1022" fill="#121e47" font-size="25" font-weight="700" text-anchor="middle">34.21%</text>
+<text x="54" y="1095" fill="#505770" font-size="20" font-weight="400" text-anchor="start">180 of 512 comparable matches had ended level. That history tipped the forecast toward a draw.</text>
+<rect x="0" y="1149" width="1200" height="91" fill="#121e47"/>
+<text x="54" y="1202" fill="#ffda55" font-size="17" font-weight="400" text-anchor="start">Source   /   martj42/international_results   ·   CC0</text>
+<text x="1145" y="1202" fill="#faf4e4" font-size="18" font-weight="600" text-anchor="end">Exploratory comparison   /   Original Elo retained</text>
+</g></svg>

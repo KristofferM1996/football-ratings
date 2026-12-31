@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1240" viewBox="0 0 1200 1240" role="img" aria-labelledby="title desc">
+<title id="title">Football Ratings | Out-of-sample evaluation</title>
+<desc id="desc">Elo predicted 4069 of 6717 outcomes correctly. Annual log loss, Norway ratings and World Cup surprises.</desc>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="1240" fill="#faf4e4"/>
+<rect x="0" y="0" width="1200" height="230" fill="#121e47"/>
+<rect x="0" y="0" width="12" height="230" fill="#ffda55"/>
+<text x="54" y="48" fill="#ffda55" font-size="18" font-weight="700" text-anchor="start">FOOTBALL RATINGS     /     MEN’S INTERNATIONALS</text>
+<text x="50" y="127" fill="#faf4e4" font-size="53" font-weight="700" text-anchor="start">Can Elo beat recent form?</text>
+<text x="54" y="187" fill="#faf4e4" font-size="22" font-weight="400" text-anchor="start">50,091 matches    /    1872–2026    /    Tested on 6,717 matches since 2020</text>
+<rect x="828" y="40" width="2" height="150" fill="#536086"/>
+<text x="1138" y="123" fill="#ffda55" font-size="74" font-weight="700" text-anchor="end">60.58%</text>
+<text x="1135" y="170" fill="#faf4e4" font-size="22" font-weight="400" text-anchor="end">4,069 correct outcomes</text>
+<text x="54" y="280" fill="#2043ae" font-size="17" font-weight="700" text-anchor="start">01    /    LOG LOSS BY YEAR     ·     LOWER IS BETTER</text>
+<text x="797" y="280" fill="#2043ae" font-size="17" font-weight="700" text-anchor="start">ALL TEST MATCHES</text>
+<text x="54" y="576.0" fill="#505770" font-size="17" font-weight="400" text-anchor="start">0.80</text>
+<rect x="112" y="570.0" width="606" height="1" fill="#c9c6b8"/>
+<text x="54" y="501.0" fill="#505770" font-size="17" font-weight="400" text-anchor="start">0.90</text>
+<rect x="112" y="495.0" width="606" height="1" fill="#c9c6b8"/>
+<text x="54" y="426.0" fill="#505770" font-size="17" font-weight="400" text-anchor="start">1.00</text>
+<rect x="112" y="420.0" width="606" height="1" fill="#c9c6b8"/>
+<text x="54" y="351.0" fill="#505770" font-size="17" font-weight="400" text-anchor="start">1.10</text>
+<rect x="112" y="345.0" width="606" height="1" fill="#c9c6b8"/>
+<text x="115" y="608" fill="#505770" font-size="17" font-weight="600" text-anchor="middle">2020</text>
+<text x="215" y="608" fill="#505770" font-size="17" font-weight="600" text-anchor="middle">2021</text>
+<text x="315" y="608" fill="#505770" font-size="17" font-weight="600" text-anchor="middle">2022</text>
+<text x="415" y="608" fill="#505770" font-size="17" font-weight="600" text-anchor="middle">2023</text>
+<text x="515" y="608" fill="#505770" font-size="17" font-weight="600" text-anchor="middle">2024</text>
+<text x="615" y="608" fill="#505770" font-size="17" font-weight="600" text-anchor="middle">2025</text>
+<text x="715" y="608" fill="#505770" font-size="17" font-weight="600" text-anchor="middle">2026</text>
+<polyline points="115.00,437.39 215.00,563.63 315.00,486.59 415.00,519.51 515.00,490.42 615.00,546.83 715.00,520.01" fill="none" stroke="#2043ae" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="115" cy="437.39275251009246" r="6" fill="#2043ae"/>
+<circle cx="215" cy="563.6308428520028" r="6" fill="#2043ae"/>
+<circle cx="315" cy="486.5925377936142" r="6" fill="#2043ae"/>
+<circle cx="415" cy="519.5090560319869" r="6" fill="#2043ae"/>
+<circle cx="515" cy="490.422654950194" r="6" fill="#2043ae"/>
+<circle cx="615" cy="546.8276388037496" r="6" fill="#2043ae"/>
+<circle cx="715" cy="520.0127057745851" r="6" fill="#2043ae"/>
+<rect x="797" y="332" width="11" height="20" fill="#2043ae"/>
+<text x="821" y="350" fill="#2043ae" font-size="23" font-weight="700" text-anchor="start">Elo</text>
+<text x="1144" y="350" fill="#121e47" font-size="25" font-weight="700" text-anchor="end">0.8713</text>
+<text x="821" y="382" fill="#505770" font-size="19" font-weight="400" text-anchor="start">4,069 correct   /   60.58%</text>
+<polyline points="115.00,385.18 215.00,433.93 315.00,396.49 415.00,416.25 515.00,394.38 615.00,425.87 715.00,426.15" fill="none" stroke="#c83016" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="115" cy="385.1769840456385" r="6" fill="#c83016"/>
+<circle cx="215" cy="433.9272139971017" r="6" fill="#c83016"/>
+<circle cx="315" cy="396.48986656214026" r="6" fill="#c83016"/>
+<circle cx="415" cy="416.25004030094954" r="6" fill="#c83016"/>
+<circle cx="515" cy="394.3750091752111" r="6" fill="#c83016"/>
+<circle cx="615" cy="425.8666067164464" r="6" fill="#c83016"/>
+<circle cx="715" cy="426.1496984742049" r="6" fill="#c83016"/>
+<rect x="797" y="423" width="11" height="20" fill="#c83016"/>
+<text x="821" y="441" fill="#c83016" font-size="23" font-weight="700" text-anchor="start">Last ten</text>
+<text x="1144" y="441" fill="#121e47" font-size="25" font-weight="700" text-anchor="end">1.0086</text>
+<text x="821" y="473" fill="#505770" font-size="19" font-weight="400" text-anchor="start">3,563 correct   /   53.04%</text>
+<polyline points="115.00,358.20 215.00,392.22 315.00,392.09 415.00,385.23 515.00,375.12 615.00,386.74 715.00,391.52" fill="none" stroke="#505770" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="115" cy="358.1983966578173" r="6" fill="#505770"/>
+<circle cx="215" cy="392.22327201546193" r="6" fill="#505770"/>
+<circle cx="315" cy="392.0943866936827" r="6" fill="#505770"/>
+<circle cx="415" cy="385.23297922073516" r="6" fill="#505770"/>
+<circle cx="515" cy="375.1151037575906" r="6" fill="#505770"/>
+<circle cx="615" cy="386.74226513139524" r="6" fill="#505770"/>
+<circle cx="715" cy="391.5160337570121" r="6" fill="#505770"/>
+<rect x="797" y="514" width="11" height="20" fill="#505770"/>
+<text x="821" y="532" fill="#505770" font-size="23" font-weight="700" text-anchor="start">Venue</text>
+<text x="1144" y="532" fill="#121e47" font-size="25" font-weight="700" text-anchor="end">1.0463</text>
+<text x="821" y="564" fill="#505770" font-size="19" font-weight="400" text-anchor="start">3,207 correct   /   47.74%</text>
+<text x="797" y="610" fill="#2043ae" font-size="23" font-weight="700" text-anchor="start">+506 correct vs. last ten</text>
+<rect x="54" y="650" width="1090" height="1" fill="#c9c6b8"/>
+<text x="54" y="696" fill="#2043ae" font-size="17" font-weight="700" text-anchor="start">02    /    NORWAY     ·     END-OF-DAY ELO</text>
+<text x="54" y="906.0" fill="#505770" font-size="17" font-weight="400" text-anchor="start">1700</text>
+<rect x="117" y="900.0" width="602" height="1" fill="#c9c6b8"/>
+<text x="54" y="867.25" fill="#505770" font-size="17" font-weight="400" text-anchor="start">1800</text>
+<rect x="117" y="861.25" width="602" height="1" fill="#c9c6b8"/>
+<text x="54" y="828.5" fill="#505770" font-size="17" font-weight="400" text-anchor="start">1900</text>
+<rect x="117" y="822.5" width="602" height="1" fill="#c9c6b8"/>
+<text x="54" y="789.75" fill="#505770" font-size="17" font-weight="400" text-anchor="start">2000</text>
+<rect x="117" y="783.75" width="602" height="1" fill="#c9c6b8"/>
+<text x="54" y="751.0" fill="#505770" font-size="17" font-weight="400" text-anchor="start">2100</text>
+<rect x="117" y="745.0" width="602" height="1" fill="#c9c6b8"/>
+<text x="117.0" y="933" fill="#505770" font-size="17" font-weight="600" text-anchor="middle">2020</text>
+<text x="289.1008994915917" y="933" fill="#505770" font-size="17" font-weight="600" text-anchor="middle">2022</text>
+<text x="460.9663668361361" y="933" fill="#505770" font-size="17" font-weight="600" text-anchor="middle">2024</text>
+<text x="633.0672663277278" y="933" fill="#505770" font-size="17" font-weight="600" text-anchor="middle">2026</text>
+<polyline points="175.15,868.62 175.86,856.72 183.16,866.88 183.86,859.17 184.57,853.23 192.10,860.83 192.81,856.52 222.47,854.13 223.18,861.98 223.89,854.10 238.95,851.03 239.90,861.81 260.38,859.35 261.08,855.99 261.79,855.07 269.09,852.79 269.80,849.47 277.56,857.42 278.27,860.89 308.64,854.98 309.58,851.35 324.89,837.52 325.59,824.36 326.53,830.22 327.24,823.12 351.73,834.27 352.43,844.05 364.44,834.19 365.15,838.86 394.57,841.74 395.28,841.86 414.35,853.03 415.06,851.14 433.66,845.92 434.83,840.99 441.90,837.37 442.60,843.27 450.14,842.17 450.84,839.20 480.04,850.92 480.98,855.05 497.69,851.66 498.40,856.18 519.59,859.71 520.30,849.08 527.59,841.10 528.30,846.11 535.83,833.82 536.54,831.76 565.97,828.29 566.68,822.79 583.86,812.50 584.57,809.12 605.05,806.37 606.23,805.34 613.76,801.81 614.47,807.68 621.53,806.43 622.24,792.63 653.08,797.78 654.02,799.64 668.62,794.43 670.03,792.52 672.15,786.83 673.56,778.16 674.50,783.77 675.45,776.04 676.62,763.48 678.03,770.73 695.69,764.40 696.40,774.05 697.34,786.61 698.05,790.40 707.70,787.00 708.41,774.72" fill="none" stroke="#2043ae" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="708.4055533828706" cy="774.716913687614" r="7" fill="#c83016"/>
+<text x="797" y="696" fill="#2043ae" font-size="17" font-weight="700" text-anchor="start">THE DRAW BLIND SPOT</text>
+<text x="797" y="754" fill="#121e47" font-size="19" font-weight="400" text-anchor="start">Average forecast</text>
+<text x="1144" y="754" fill="#121e47" font-size="21" font-weight="700" text-anchor="end">20.6%</text>
+<rect x="797" y="768" width="347" height="11" fill="#c9c6b8"/>
+<rect x="797" y="768" width="238.54374711937118" height="11" fill="#2043ae"/>
+<text x="797" y="828" fill="#121e47" font-size="19" font-weight="400" text-anchor="start">Actual draw rate</text>
+<text x="1144" y="828" fill="#121e47" font-size="21" font-weight="700" text-anchor="end">22.8%</text>
+<rect x="797" y="842" width="347" height="11" fill="#c9c6b8"/>
+<rect x="797" y="842" width="263.4658329611434" height="11" fill="#c83016"/>
+<text x="797" y="903" fill="#121e47" font-size="19" font-weight="600" text-anchor="start">Draws ranked first in 0 matches.</text>
+<text x="797" y="933" fill="#505770" font-size="17" font-weight="400" text-anchor="start">Bars use a 0–30% scale.</text>
+<rect x="0" y="978" width="1200" height="262" fill="#121e47"/>
+<text x="54" y="1024" fill="#ffda55" font-size="17" font-weight="700" text-anchor="start">03    /    WORLD CUP 2026     ·     LEAST LIKELY OUTCOMES</text>
+<text x="1145" y="1024" fill="#ffda55" font-size="17" font-weight="700" text-anchor="end">PRE-MATCH PROBABILITY</text>
+<text x="54" y="1075" fill="#faf4e4" font-size="19" font-weight="400" text-anchor="start">2026-06-24</text>
+<text x="248" y="1075" fill="#faf4e4" font-size="22" font-weight="600" text-anchor="start">South Africa</text>
+<text x="500" y="1075" fill="#ffda55" font-size="22" font-weight="700" text-anchor="middle">1 – 0</text>
+<text x="588" y="1075" fill="#faf4e4" font-size="22" font-weight="600" text-anchor="start">South Korea</text>
+<text x="1145" y="1075" fill="#faf4e4" font-size="22" font-weight="700" text-anchor="end">12.28%</text>
+<text x="54" y="1119" fill="#faf4e4" font-size="19" font-weight="400" text-anchor="start">2026-06-15</text>
+<text x="248" y="1119" fill="#faf4e4" font-size="22" font-weight="600" text-anchor="start">Spain</text>
+<text x="500" y="1119" fill="#ffda55" font-size="22" font-weight="700" text-anchor="middle">0 – 0</text>
+<text x="588" y="1119" fill="#faf4e4" font-size="22" font-weight="600" text-anchor="start">Cape Verde</text>
+<text x="1145" y="1119" fill="#faf4e4" font-size="22" font-weight="700" text-anchor="end">12.31%</text>
+<text x="54" y="1163" fill="#faf4e4" font-size="19" font-weight="400" text-anchor="start">2026-06-20</text>
+<text x="248" y="1163" fill="#faf4e4" font-size="22" font-weight="600" text-anchor="start">Ecuador</text>
+<text x="500" y="1163" fill="#ffda55" font-size="22" font-weight="700" text-anchor="middle">0 – 0</text>
+<text x="588" y="1163" fill="#faf4e4" font-size="22" font-weight="600" text-anchor="start">Curaçao</text>
+<text x="1145" y="1163" fill="#faf4e4" font-size="22" font-weight="700" text-anchor="end">12.51%</text>
+<text x="54" y="1211" fill="#ffda55" font-size="17" font-weight="400" text-anchor="start">Source   /   martj42/international_results   ·   CC0</text>
+<text x="1145" y="1211" fill="#faf4e4" font-size="17" font-weight="400" text-anchor="end">Win, draw or loss after extra time   /   Shootouts excluded</text>
+</g></svg>
