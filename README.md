@@ -93,4 +93,4 @@ They need the downloaded data, but no accounts. GitHub Actions also builds the p
 
 [More about the limits](METHOD.md#limitations)
 
-The code was written with AI coding agents. The data is [collected by martj42](https://github.com/martj42/international_results/tree/ca84241bb3eed854a1956a2fab442fe4daad40dd) and free to use (CC0).
+The code was written with AI coding agents. [MIT licence](LICENSE). The data is [collected by martj42](https://github.com/martj42/international_results/tree/ca84241bb3eed854a1956a2fab442fe4daad40dd) and free to use (CC0).
