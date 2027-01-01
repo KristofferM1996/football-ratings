@@ -39,6 +39,19 @@ def test_published_bands(db):
         assert (won > forecast) == (lower >= 80)
 
 
+def test_certain_forecast_stays_in_the_top_band():
+    with closing(sqlite3.connect(":memory:")) as con:
+        con.executescript(
+            """create table predictions(line,date,home,away,hg,ag,actual,observed_p,
+            p_home,p_draw,p_away,hit,model);
+            insert into predictions values(1,'2026-01-01','A','B',1,0,0,1,1,0,0,1,'Elo');"""
+            + (ROOT / "sql/confidence.sql").read_text(encoding="utf8")
+        )
+        assert con.execute("select lower_pct from confidence_bands").fetchall() == [
+            (90,)
+        ]
+
+
 def test_favourite_csv(db):
     with (ROOT / "explore/favourites.csv").open(encoding="utf8") as f:
         rows = list(csv.DictReader(f))

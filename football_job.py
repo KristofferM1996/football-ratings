@@ -1,44 +1,79 @@
 """Deploy only the job's source files. No remote Git integration or scheduled refresh."""
 
+import hashlib
 import time
 
 from databricks.sdk.service import jobs, workspace
 
-from warehouse import ROOT, SCHEMA, select_warehouse
+from warehouse import ROOT, SCHEMA, LocalError, select_warehouse
+
+PYTHON = {"compute.py": "databricks/compute.py", "ratings.py": "ratings.py"}
+
+TAGS = {"project": "football-ratings"}
+ENDED = {"TERMINATED", "SKIPPED", "INTERNAL_ERROR"}
 
 
-def deploy(client, paused=False):
-    base = f"/Workspace/Users/{client.current_user.me().user_name}/football-ratings/{SCHEMA}"
-    files = {
-        "compute.py": ROOT / "databricks/compute.py",
-        "ratings.py": ROOT / "ratings.py",
+def source_files():
+    files = {name: ROOT / path for name, path in PYTHON.items()}
+    for folder in ("models", "macros", "tests"):
+        for path in (ROOT / "dbt" / folder).rglob("*"):
+            if path.suffix in {".yml", ".sql"} and not path.is_symlink():
+                files[path.relative_to(ROOT).as_posix()] = path
+    files["dbt/dbt_project.yml"] = ROOT / "dbt/dbt_project.yml"
+    # The same text on Windows and Linux, so the version is the same too.
+    return {
+        name: path.read_bytes().replace(b"\r\n", b"\n")
+        for name, path in sorted(files.items())
     }
-    for path in (ROOT / "dbt").rglob("*"):
-        rel = path.relative_to(ROOT)
-        if (
-            path.name != "profiles.yml"
-            and not path.is_symlink()
-            and (
-                rel.as_posix() == "dbt/dbt_project.yml"
-                or (
-                    rel.parts[1] in {"models", "macros", "tests"}
-                    and path.suffix in {".yml", ".sql"}
-                )
-            )
-        ):
-            files[rel.as_posix()] = path
-    for directory in sorted(
-        {str((ROOT / name).parent.relative_to(ROOT).as_posix()) for name in files}
-    ):
-        if directory != ".":
-            client.workspace.mkdirs(f"{base}/{directory}")
-    for name, path in files.items():
+
+
+def version(files):
+    digest = hashlib.sha256()
+    for name, content in files.items():
+        digest.update(f"{name}\0{len(content)}\0".encode() + content)
+    return digest.hexdigest()[:12]
+
+
+def own_job(client):
+    """Find the job, and stop before any upload if the name belongs to another one."""
+    matches = list(client.jobs.list(name=f"Football Ratings | {SCHEMA}"))
+    if not matches:
+        return None
+    if len(matches) != 1 or matches[0].settings.tags != TAGS:
+        raise LocalError(
+            "A job with this name exists, but this project did not make it"
+        )
+    return matches[0].job_id
+
+
+def upload_source(client, base, files):
+    for directory in sorted({f"{base}/{name}".rpartition("/")[0] for name in files}):
+        client.workspace.mkdirs(directory)
+    for name, content in files.items():
         client.workspace.upload(
             f"{base}/{name}",
-            path.read_bytes(),
+            content,
             format=workspace.ImportFormat.RAW,
             overwrite=True,
         )
+    # dbt would also run a model that should not be there.
+    extra = {
+        item.path.removeprefix(base + "/")
+        for folder in ("models", "macros", "tests")
+        for item in client.workspace.list(f"{base}/dbt/{folder}", recursive=True)
+        if item.object_type != workspace.ObjectType.DIRECTORY
+    } - set(files)
+    if extra:
+        raise LocalError(f"Unexpected files in the job folder: {sorted(extra)}")
+
+
+def deploy(client):
+    job_id = own_job(client)
+    files = source_files()
+    # A folder per version. A deleted or renamed model cannot be left behind.
+    home = f"/Workspace/Users/{client.current_user.me().user_name}/football-ratings"
+    base = f"{home}/{SCHEMA}/{version(files)}"
+    upload_source(client, base, files)
     wh = select_warehouse(client)
 
     def dbt(*commands):
@@ -90,31 +125,13 @@ def deploy(client, paused=False):
             ),
         ],
     )
-    if paused:
-        spec["schedule"] = dict(
-            quartz_cron_expression="0 0 0 1 1 ?",
-            timezone_id="UTC",
-            pause_status="PAUSED",
-        )
-    matches = list(client.jobs.list(name=spec["name"]))
-    if matches:
-        if len(matches) != 1 or matches[0].settings.tags != {
-            "project": "football-ratings"
-        }:
-            raise ValueError("Unmanaged job")
-        job_id = matches[0].job_id
-        client.jobs.reset(
-            job_id,
-            jobs.JobSettings.from_dict(
-                {**spec, "tags": {"project": "football-ratings"}}
-            ),
-        )
+    spec["tags"] = TAGS
+    if job_id:
+        client.jobs.reset(job_id, jobs.JobSettings.from_dict(spec))
     else:
-        job_id = client.api_client.do(
-            "POST",
-            "/api/2.2/jobs/create",
-            body={**spec, "tags": {"project": "football-ratings"}},
-        )["job_id"]
+        job_id = client.api_client.do("POST", "/api/2.2/jobs/create", body=spec)[
+            "job_id"
+        ]
     print(
         "Job deployed. Schedule present:",
         bool(client.jobs.get(job_id).settings.schedule),
@@ -122,25 +139,34 @@ def deploy(client, paused=False):
     return job_id
 
 
-def run_job(client):
+def run_job(client, minutes=60):
     job_id = deploy(client)
     run_id = client.jobs.run_now(job_id).run_id
+    deadline = time.monotonic() + minutes * 60
     previous = None
     while True:
         run = client.jobs.get_run(run_id)
         status = [
             (
                 t.task_key,
-                t.state.life_cycle_state.value,
-                t.state.result_state.value if t.state.result_state else "",
+                t.state.life_cycle_state.value if t.state else "PENDING",
+                t.state.result_state.value if t.state and t.state.result_state else "",
             )
-            for t in run.tasks
+            for t in run.tasks or []
         ]
         if status != previous:
             print(status, flush=True)
             previous = status
-        if run.state.result_state:
-            if run.state.result_state.value != "SUCCESS":
-                raise RuntimeError("Check the run in Jobs & Pipelines")
+        state = run.state.life_cycle_state.value if run.state else "PENDING"
+        result = run.state.result_state if run.state else None
+        # A skipped or broken run can end without a result.
+        if result or state in ENDED:
+            outcome = result.value if result else state
+            if outcome != "SUCCESS":
+                raise LocalError(f"The job ended with {outcome}. See Jobs & Pipelines")
             return
+        if time.monotonic() > deadline:
+            raise LocalError(
+                f"Still running after {minutes} minutes. See Jobs & Pipelines"
+            )
         time.sleep(15)

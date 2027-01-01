@@ -70,7 +70,8 @@ def programme(db):
 
 
 def feature(db):
-    from ratings import probabilities
+    from football.comparison import word
+    from ratings import PRIOR_GAMES, probabilities
 
     home, away, bonus, home_p, draw_p, away_p = db.execute(
         "select home_elo,away_elo,home_bonus,p_home,p_draw,p_away from archive where line=?",
@@ -87,6 +88,24 @@ def feature(db):
     prior = db.execute(
         "select p_away from forecasts where line=? and model='Venue'", (LINE,)
     ).fetchone()[0]
+
+    def record(team, won):
+        rows = db.execute(
+            """select goals_for>goals_against,goals_for<goals_against from team_history
+            where team=? and date<(select date from matches where line=?)
+            order by date desc,line desc limit 10""",
+            (team, LINE),
+        ).fetchall()
+        return sum(row[0 if won else 1] for row in rows)
+
+    wins, defeats = record("Norway", True), record("Italy", False)
+    total = wins + defeats
+    earlier = db.execute(
+        """select goals_for,goals_against from team_history
+        where team='Norway' and opponent='Italy' and date<(select date from matches where line=?)
+        order by date desc limit 1""",
+        (LINE,),
+    ).fetchone()
 
     def strip(label, ps):
         parts = "".join(f'<span style="width:{p:.6%}">{p:.1%}</span>' for p in ps)
@@ -117,7 +136,7 @@ def feature(db):
     <div class="story">
     <div><small>Milan &nbsp; / &nbsp; 16 Nov 2025</small>
     <h1>Why was Italy the favourite?</h1>
-    <p>Norway had won nine of their last ten games, including a 3–0 win over Italy. Recent form put Norway ahead. Elo still favoured Italy by {home - away:.0f} rating points before adding {bonus} for playing at home.</p>
+    <p>Norway had won {word(wins)} of their last ten games, including a {earlier[0]}–{earlier[1]} win over Italy. Recent form put Norway ahead. Elo still favoured Italy by {home - away:.0f} rating points before adding {bonus} for playing at home.</p>
     </div>
     <div class="forecast">
     <div class="keyline"><b>Italy</b><b>Draw</b><b>Norway</b></div>
@@ -131,6 +150,6 @@ def feature(db):
     <details class="prior"><summary>See each team’s last ten games</summary>
     <p>Oldest first, with the listed team’s goals first. The June meeting counts once for each side.</p>
     <div class="history">{form("Italy")}{form("Norway")}</div>
-    <p>Nine Norway wins and three Italy losses give 12 results in Norway’s favour. The model adds five games of prior weight using the historical away win rate on non-neutral grounds. Norway’s forecast is (12 + 5 &times; {prior:.2%}) ÷ 25 = {recent[2]:.2%}.</p>
+    <p>{word(wins).capitalize()} Norway wins and {word(defeats)} Italy losses give {total} results in Norway’s favour. The model adds {word(PRIOR_GAMES)} games of prior weight using the historical away win rate on non-neutral grounds. Norway’s forecast is ({total} + {PRIOR_GAMES} &times; {prior:.2%}) ÷ {20 + PRIOR_GAMES} = {recent[2]:.2%}.</p>
     <a href="#match-{LINE}">Inspect both forecasts and the source line ↓</a></details>
     </section>"""

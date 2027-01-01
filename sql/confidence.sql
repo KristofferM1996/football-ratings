@@ -8,7 +8,7 @@ WITH picks AS (
            p_draw, hit
     FROM predictions WHERE model = 'Elo'
 )
-SELECT *, cast(confidence * 10 AS INTEGER) * 10 AS lower_pct
+SELECT *, min(9, cast(confidence * 10 AS INTEGER)) * 10 AS lower_pct
 FROM picks;
 
 CREATE VIEW confidence_bands AS

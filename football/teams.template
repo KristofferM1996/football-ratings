@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Football Ratings · Team histories</title>
+<meta name="description" content="Choose one of {{teams}} national teams, and see its Elo rating, its peak and its biggest upsets.">
+<meta property="og:title" content="Football Ratings · Team histories">
+<meta property="og:description" content="Choose one of {{teams}} national teams, and see its Elo rating, its peak and its biggest upsets.">
+<meta property="og:image" content="https://kristofferm1996.github.io/football-ratings/preview.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121e47'/%3E%3Cpath d='M7 23h5v-7H7zm7 0h5V9h-5zm7 0h5V5h-5z' fill='%23ffdb57'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#121e47;--paper:#faf4e4;--blue:#2043ae;--red:#ba301b;--rule:#c9c6b8;--muted:#54586a}
+body{background:var(--paper);color:var(--ink);margin:0;font:17px/1.45 Arial,sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(1150px,92%);margin:auto}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:16px 0;border-bottom:4px solid;font-weight:bold;font-size:15px}
+nav a:first-child{font:900 22px Georgia;text-decoration:none;letter-spacing:-1px;margin-right:auto}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--blue)}
+h1{font:bold clamp(30px,4.4vw,54px)/1.08 Georgia;letter-spacing:-.04em;margin:26px 0 8px}
+h2{font:bold 25px/1.15 Georgia;letter-spacing:-.03em;margin:0 0 8px}
+p{margin:8px 0}.note{font-size:15px;color:var(--muted)}
+input,select,button{font:inherit;color:inherit;border:1px solid var(--ink);padding:9px;background:#fffdf4;border-radius:0;width:100%}
+:focus-visible{outline:3px solid #b35f00;outline-offset:2px}
+.filters{display:grid;grid-template-columns:1fr 1fr 180px;gap:14px;margin:18px 0}
+.filters label{font-weight:bold;font-size:15px;display:grid;gap:5px}
+.key{display:flex;flex-wrap:wrap;gap:6px 24px;font-weight:bold}
+.key span:before{content:"";display:inline-block;width:20px;height:4px;background:var(--c);margin:0 8px 4px 0}
+.chart{position:relative;margin:8px 0 4px}
+#chart{display:block;width:100%;touch-action:pan-y}
+#chart text{font:14px Arial;fill:var(--muted)}#chart .name{font-weight:bold;fill:var(--ink)}
+#chart .rule{stroke:var(--rule)}#chart .line{fill:none;stroke-width:2;stroke-linejoin:round}#chart .cross{stroke:var(--ink);stroke-dasharray:3 3}
+#chart .dot{stroke:var(--paper);stroke-width:2}
+#tip{position:absolute;top:6px;pointer-events:none;background:var(--ink);color:var(--paper);padding:8px 11px;font-size:14px;line-height:1.4;white-space:nowrap}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:26px 5%;margin:26px 0;border-top:2px solid;padding-top:20px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
+.facts div{border-top:4px solid var(--c);padding-top:7px}.facts dt{font-size:14px;color:var(--muted)}.facts dd{margin:0;font-weight:bold;font-size:21px}.facts small{display:block;font-weight:normal;font-size:13px}
+h3{font-size:16px;margin:16px 0 4px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:6px 4px;border-bottom:1px solid var(--rule);text-align:left}td:last-child,th:last-child{text-align:right;white-space:nowrap}td:first-child{white-space:nowrap}
+#years td:not(:first-child),#years th:not(:first-child){text-align:right}
+details{margin:14px 0}summary{cursor:pointer;font-weight:bold}
+footer{border-top:4px double;padding:18px 0 44px;font-size:15px}
+[hidden]{display:none!important}
+@media(max-width:640px){body{font-size:16px}.filters{grid-template-columns:1fr 1fr;gap:10px}.filters label:last-child{grid-column:1/-1}.facts dd{font-size:17px}.facts small{font-size:12px}table{font-size:14px}}
+</style>
+<nav aria-label="Pages"><a href="index.html">← Football Ratings</a><a href="results.html">Elo vs. recent form</a><a href="dbt/index.html">Databricks &amp; dbt</a></nav>
+<main>
+<h1>How strong was your team?</h1>
+<p>Choose a national team to see its Elo rating after every match day. Add another to compare them.</p>
+<div class="filters">
+<label>Team<input id="team" type="search" list="names" autocomplete="off"></label>
+<label>Compare with<input id="other" type="search" list="names" autocomplete="off" placeholder="Optional"></label>
+<label>Period<select id="since"><option value="1872">All years</option><option value="1950">Since 1950</option><option value="1990">Since 1990</option><option value="2010">Since 2010</option><option value="2020">Since 2020</option></select></label>
+</div><datalist id="names"></datalist>
+<p id="message" role="status" hidden></p>
+<div id="result">
+<div class="key" id="key"></div>
+<div class="chart"><svg id="chart" tabindex="0" role="img"></svg><div id="tip" hidden></div></div>
+<p class="note">Every team starts at 1,500. Point at the chart, or use the arrow keys, to read a date.</p>
+<details><summary>Show the ratings as a table</summary><table id="years"></table></details>
+<div class="teams" id="teams"></div>
+</div>
+<p class="note">Settings were chosen on matches from 2010–19, so older ratings are estimates made afterwards. A team that stops playing keeps its last rating. Scores include extra time, but not shootouts.</p>
+<footer>Source: martj42/international_results, CC0. <a href="https://github.com/KristofferM1996/football-ratings">See the code on GitHub</a></footer>
+</main>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),{first,teams}=JSON.parse($("data").textContent);
+const names=Object.keys(teams),start=Date.parse(first),DAY=864e5,COLOURS=["var(--blue)","var(--red)"];
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const exact=new Map(names.map(n=>[norm(n),n]));
+const number=n=>n.toLocaleString("en-US",{maximumFractionDigits:0});
+const when=t=>new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+$("names").replaceChildren(...names.map(n=>new Option(n,n)));
+function make(tag,text,parent,attributes={}){
+ const e=document.createElement(tag);if(text!=null)e.textContent=text;
+ for(const [k,v] of Object.entries(attributes))e.setAttribute(k,v);
+ if(parent)parent.append(e);return e;
+}
+function series(name){
+ let day=0;
+ return teams[name].days.map((gap,i)=>({t:start+(day+=gap)*DAY,elo:teams[name].elo[i]}));
+}
+let lines=[],scale=null,days=[],cursor=-1;
+// The last rating on or before a date.
+function at(points,t){
+ let lo=0,hi=points.length;
+ while(lo<hi){const mid=(lo+hi)>>1;if(points[mid].t<=t)lo=mid+1;else hi=mid}
+ return points[lo-1];
+}
+function draw(){
+ const svg=$("chart"),width=Math.max(300,svg.clientWidth),height=width<600?300:420;
+ const right=16,left=52,bottom=30,top=18;
+ svg.setAttribute("viewBox",`0 0 ${width} ${height}`);svg.style.height=height+"px";svg.replaceChildren();
+ const since=Date.parse($("since").value+"-01-01");
+ const shown=lines.map(l=>({...l,points:l.all.filter(p=>p.t>=since)}));
+ const every=shown.flatMap(l=>l.points);
+ const add=(tag,attributes,text)=>{
+  const e=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [k,v] of Object.entries(attributes))e.setAttribute(k,v);
+  if(text!=null)e.textContent=text;svg.append(e);return e;
+ };
+ days=[...new Set(every.map(p=>p.t))].sort((a,b)=>a-b);cursor=-1;$("tip").hidden=true;scale=null;
+ svg.setAttribute("aria-label","Elo rating through time for "+lines.map(l=>l.name).join(" and ")+". The table below has the same numbers.");
+ if(!days.length){add("text",{x:left,y:height/2},"No matches in this period.");return}
+ const from=days[0],to=Math.max(days.at(-1),from+DAY);
+ let low=Infinity,high=-Infinity;for(const p of every){low=Math.min(low,p.elo);high=Math.max(high,p.elo)}
+ const step=[20,50,100,200,500].find(s=>(high-low)/s<=6)||500;
+ low=Math.floor(low/step)*step;high=Math.max(low+step,Math.ceil(high/step)*step);
+ const x=t=>left+(t-from)/(to-from)*(width-left-right),y=v=>height-bottom-(v-low)/(high-low)*(height-bottom-top);
+ for(let v=low;v<=high;v+=step){
+  add("line",{x1:left,x2:width-right,y1:y(v),y2:y(v),class:"rule"});
+  add("text",{x:left-8,y:y(v)+5,"text-anchor":"end"},number(v));
+ }
+ const a=new Date(from).getUTCFullYear(),b=new Date(to).getUTCFullYear(),want=width<600?4:9;
+ const gap=[1,2,5,10,20,50].find(g=>(b-a)/g<=want)||50;
+ for(let year=Math.ceil(a/gap)*gap;year<=b;year+=gap){
+  const px=x(Date.UTC(year,0,1));
+  if(px>=left&&px<=width-right)add("text",{x:px,y:height-7,"text-anchor":px>width-40?"end":"middle"},year);
+ }
+ for(const l of shown){
+  if(!l.points.length)continue;
+  add("polyline",{points:l.points.map(p=>x(p.t).toFixed(1)+","+y(p.elo).toFixed(1)).join(" "),class:"line",stroke:l.colour});
+  const end=l.points.at(-1);add("circle",{cx:x(end.t),cy:y(end.elo),r:5,fill:l.colour,class:"dot"});
+ }
+ scale={x,y,from,to,left,right,width,height,top,bottom,shown,add};
+}
+function point(t){
+ if(!scale||!days.length)return;
+ cursor=days.reduce((best,d,i)=>Math.abs(d-t)<Math.abs(days[best]-t)?i:best,0);
+ const day=days[cursor],{x,y,add,top,height,bottom,width}=scale;
+ for(const e of [...$("chart").querySelectorAll(".now")])e.remove();
+ add("line",{x1:x(day),x2:x(day),y1:top,y2:height-bottom,class:"cross now"});
+ const tip=$("tip");tip.replaceChildren(make("strong",when(day)));
+ for(const l of scale.shown){
+  const p=at(l.all,day);if(!p)continue;
+  if(day<=l.all.at(-1).t)add("circle",{cx:x(day),cy:y(p.elo),r:5,fill:l.colour,class:"dot now"});
+  make("div",l.name+" "+number(p.elo),tip);
+ }
+ tip.hidden=false;
+ tip.style.left=Math.max(0,x(day)>width/2?x(day)-tip.offsetWidth-10:x(day)+10)+"px";
+}
+function clear(){$("tip").hidden=true;cursor=-1;for(const e of [...$("chart").querySelectorAll(".now")])e.remove()}
+$("chart").onpointermove=$("chart").onpointerdown=event=>{
+ if(!scale)return;
+ const px=event.clientX-$("chart").getBoundingClientRect().left;
+ point(scale.from+(px-scale.left)/(scale.width-scale.left-scale.right)*(scale.to-scale.from));
+};
+$("chart").onpointerleave=clear;$("chart").onblur=clear;
+$("chart").onkeydown=event=>{
+ const move={ArrowLeft:-1,ArrowRight:1,Home:-1e9,End:1e9}[event.key];
+ if(!move||!days.length)return;
+ event.preventDefault();
+ const next=cursor<0?days.length-1:cursor+move;
+ point(days[Math.max(0,Math.min(days.length-1,next))]);
+};
+function table(){
+ const box=$("years"),since=Number($("since").value);box.replaceChildren();
+ const head=make("tr",null,make("thead",null,box));make("th","End of",head);
+ for(const l of lines)make("th",l.name,head);
+ const body=make("tbody",null,box);
+ const year=t=>new Date(t).getUTCFullYear();
+ const begin=Math.max(since,Math.min(...lines.map(l=>year(l.all[0].t)))),end=Math.max(...lines.map(l=>year(l.all.at(-1).t)));
+ for(let y=end;y>=begin;y--){
+  const tr=make("tr",null,body);make("td",y,tr);
+  for(const l of lines){const p=at(l.all,Date.UTC(y,11,31));make("td",p?number(p.elo):"–",tr)}
+ }
+}
+function games(title,list,box){
+ make("h3",title,box);
+ if(!list.length){make("p","None.",box,{class:"note"});return}
+ const t=make("table",null,box),tr=make("tr",null,make("thead",null,t));
+ for(const h of ["Date","Match","Winner’s chance"])make("th",h,tr);
+ const body=make("tbody",null,t);
+ for(const [day,home,hg,ag,away,chance] of list){
+  const row=make("tr",null,body);make("td",day,row);make("td",`${home} ${hg}–${ag} ${away}`,row);make("td",(100*chance).toFixed(1)+"%",row);
+ }
+}
+function profile(l){
+ const box=make("section",null,$("teams"),{style:"--c:"+l.colour}),team=teams[l.name],last=l.all.at(-1);
+ const peak=l.all.reduce((a,b)=>b.elo>a.elo?b:a),[w,d,lost]=team.record;
+ make("h2",l.name,box);
+ const facts=make("dl",null,box,{class:"facts"});
+ for(const [label,value,more] of [["Last rating",number(last.elo),when(last.t)],["Highest",number(peak.elo),when(peak.t)],["Won",(100*w/(w+d+lost)).toFixed(0)+"%",`${w} won, ${d} drew, ${lost} lost`]]){
+  const f=make("div",null,facts);make("dt",label,f);make("small",more,make("dd",value,f));
+ }
+ games("Won against the odds",team.won,box);games("Lost as the favourite",team.lost,box);
+}
+function update(save=true){
+ const typed=[$("team").value,$("other").value].map(v=>v.trim());
+ const wrong=typed.filter(v=>v&&!exact.has(norm(v)));
+ const chosen=[...new Set(typed.map(v=>exact.get(norm(v))).filter(Boolean))];
+ const ok=!wrong.length&&chosen.length>0;
+ $("message").hidden=ok;$("result").hidden=!ok;
+ if(!ok){$("message").textContent=wrong.length?"No team is called “"+wrong[0]+"”. Choose one from the list.":"Choose a team to start.";return}
+ lines=chosen.map((name,i)=>({name,colour:COLOURS[i],all:series(name)}));
+ $("key").replaceChildren(...lines.map(l=>make("span",l.name,null,{style:"--c:"+l.colour})));
+ $("teams").replaceChildren();lines.forEach(profile);draw();table();
+ if(save){
+  const search=new URLSearchParams({team:chosen[0]});
+  if(chosen[1])search.set("other",chosen[1]);
+  if($("since").value!=="1872")search.set("since",$("since").value);
+  history.replaceState(null,"","#"+search);
+ }
+}
+function open(){
+ const search=new URLSearchParams(location.hash.slice(1));
+ $("team").value=search.get("team")||"Norway";$("other").value=search.get("other")||"";
+ $("since").value=search.get("since")||"1872";if(!$("since").value)$("since").value="1872";
+ update(false);
+}
+$("team").oninput=$("other").oninput=$("since").oninput=()=>update();
+let waiting;window.addEventListener("resize",()=>{clearTimeout(waiting);waiting=setTimeout(()=>{if(lines.length&&!$("result").hidden)draw()},100)});
+window.addEventListener("hashchange",open);open();
+</script>
+</html>

@@ -82,6 +82,7 @@ def test_same_day():
     [
         ("home_score", "-1"),
         ("away_score", None),
+        ("home_score", ""),
         ("date", "2022-02-30"),
         ("neutral", "X"),
         ("home_team", "B"),

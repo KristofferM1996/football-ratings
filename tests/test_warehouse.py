@@ -25,7 +25,7 @@ def test_upload_rejects_modified_input(monkeypatch, tmp_path):
     )
     (tmp_path / "raw/results.csv").write_bytes(b"Modified snapshot")
     monkeypatch.setattr(warehouse, "ROOT", tmp_path)
-    with pytest.raises(ValueError, match="Unexpected snapshot"):
+    with pytest.raises(warehouse.LocalError, match="Unexpected snapshot"):
         warehouse.verified_files()
 
 

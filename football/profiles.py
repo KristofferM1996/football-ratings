@@ -4,6 +4,7 @@ from datetime import date
 from math import ceil, floor
 
 from football.report import BLUE, GOLD, INK, MUTED, PAPER, RULE, RUST, Figure
+from ratings import TEST
 
 
 def team_sheet(db, team):
@@ -99,7 +100,7 @@ def team_sheet(db, team):
             700,
         )
     r(0, 887, 1200, 353, INK)
-    t(54, 942, "03    /    LEAST LIKELY RESULTS SINCE 2020", 18, GOLD, 700)
+    t(54, 942, f"03    /    LEAST LIKELY RESULTS SINCE {TEST[:4]}", 18, GOLD, 700)
     t(1145, 942, "ELO PROBABILITY", 18, GOLD, 700, "end")
     tests = sorted(
         [row for row in rows if row[-1] is not None], key=lambda row: row[-1]
@@ -140,7 +141,7 @@ def draw_sheet(db):
     t(
         54,
         52,
-        "FOOTBALL RATINGS     /     MODEL REVIEW     /     2020–2026",
+        f"FOOTBALL RATINGS     /     MODEL REVIEW     /     {points[0][0]}–{points[-1][0]}",
         18,
         GOLD,
         700,
@@ -156,7 +157,7 @@ def draw_sheet(db):
     fig.label(54, 294, "01    /    CHANGE IN LOG LOSS BY YEAR")
     t(1145, 294, "Positive values favour the adjustment", 19, MUTED, 400, "end")
     for i, (year, delta) in enumerate(points):
-        x = 138 + 153 * i
+        x = 138 + 918 // max(1, len(points) - 1) * i
         # Round only the SVG geometry to avoid platform-specific float noise.
         dy = round(delta * 18200, 2)
         r(x - 43, 472 - max(0, dy), 86, abs(dy), BLUE if dy >= 0 else RUST)

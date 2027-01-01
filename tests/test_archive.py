@@ -1,11 +1,12 @@
 import itertools
 import json
-import math
+import re
+from datetime import date, timedelta
 
 import pytest
 from conftest import outside
 
-from football.archive import build_archive
+from football.archive import archive_page
 
 
 def test_archive_covers_all_matches(db):
@@ -55,22 +56,37 @@ def test_earlier_experience(db):
         assert all(n == prior for (n,) in rows)
 
 
-def test_offline_report(db):
-    from io import StringIO
+def page_matches(html):
+    """Read the matches back the way the page does."""
+    data = json.loads(html.split('type="application/json">')[1].split("</script>")[0])
+    keys = data["columns"]
+    for values in zip(*keys.values(), strict=True):
+        m = dict(zip(keys, values, strict=True))
+        m["date"] = (
+            date.fromisoformat(data["first"]) + timedelta(days=m["day"])
+        ).isoformat()
+        m["home"], m["away"] = data["teams"][m["home"]], data["teams"][m["away"]]
+        m["cup"], m["place"] = data["cups"][m["cup"]], data["places"][m["place"]]
+        m["ph"], m["pa"] = m["ph"] / data["scale"], m["pa"] / data["scale"]
+        m["pd"] = 1 - m["ph"] - m["pa"]
+        hg, ag = m["hg"], m["ag"]
+        upset = m["ph"] < m["pa"] if hg > ag else m["pa"] < m["ph"]
+        m["kind"] = "Draw" if hg == ag else "Upset" if upset else "Other win"
+        yield m
 
-    class Target(StringIO):
-        def write_text(self, value, **kwargs):
-            self.write(value)
 
-    path = Target()
-    try:
-        build_archive(db, path)
-        html = path.getvalue()
-        payload = html.split('type="application/json">')[1].split("</script>")[0]
-        cols, rows = json.loads(payload)
-        assert len(rows) == 50091
-        assert rows[0][cols.index("away")] == "Luxembourg"
-        assert math.isclose(rows[0][cols.index("pa")], 0.00447, abs_tol=0.000005)
-        assert outside(html) == [] and "/*DATA*/" not in html
-    finally:
-        path.close()
+def test_page_has_every_match(db):
+    html = archive_page(db)
+    assert outside(html) == []
+    assert not re.search(r"/\*[A-Z]+\*/|<!--[A-Z]+-->|\{\{", html)
+    expected = db.execute("""SELECT line,date,home,away,hg,ag,tournament,city,country,
+        neutral,home_prior,away_prior,kind,p_home,p_draw,p_away
+        FROM archive ORDER BY observed_p,date,line""").fetchall()
+    for m, row in zip(page_matches(html), expected, strict=True):
+        assert row[:13] == (
+            *(m[k] for k in ("line", "date", "home", "away", "hg", "ag", "cup")),
+            *m["place"],
+            *(m[k] for k in ("neutral", "nh", "na", "kind")),
+        )
+        for shown, exact in zip((m["ph"], m["pd"], m["pa"]), row[13:], strict=True):
+            assert abs(shown - exact) < 1.1e-7

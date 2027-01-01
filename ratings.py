@@ -5,10 +5,14 @@ import sqlite3
 from collections import defaultdict, deque
 from itertools import groupby, product
 from shutil import copyfile
-from urllib.error import URLError
 
-VALID = "2010-01-01"
-TEST = "2020-01-01"
+# The model's settings in one place. Databricks runs this same file.
+VALID = "2010-01-01"  # settings are chosen from here
+TEST = "2020-01-01"  # and measured from here
+START = 1500.0
+GRID = tuple(product((16, 32, 48), (40, 80, 120), (0.5, 0.7)))  # K, home bonus, draw
+PRIOR_GAMES = 5  # made-up games that steady the last-ten model
+MATCHES = 50091  # accepted rows in the pinned source
 
 
 def probabilities(gap, draw):
@@ -21,7 +25,7 @@ def probabilities(gap, draw):
 
 def replay(days, settings, db=None):
     k, bonus, draw = settings
-    rating = defaultdict(lambda: 1500.0)
+    rating = defaultdict(lambda: START)
     form = defaultdict(lambda: deque(maxlen=10))
     counts = [[1, 1, 1], [1, 1, 1]]
     losses = []
@@ -44,8 +48,8 @@ def replay(days, settings, db=None):
                 c = counts[neutral]
                 base = [v / sum(c) for v in c]
                 recent = [
-                    (form[h].count(i) + form[a].count(2 - i) + 5 * base[i])
-                    / (len(form[h]) + len(form[a]) + 5)
+                    (form[h].count(i) + form[a].count(2 - i) + PRIOR_GAMES * base[i])
+                    / (len(form[h]) + len(form[a]) + PRIOR_GAMES)
                     for i in range(3)
                 ]
                 db.executemany(
@@ -81,8 +85,7 @@ def select_and_replay(db):
     days = [
         (date, [r[1:] for r in games]) for date, games in groupby(rows, lambda r: r[0])
     ]
-    grid = product((16, 32, 48), (40, 80, 120), (0.5, 0.7))
-    trials = sorted((replay(days, s), s) for s in grid)
+    trials = sorted((replay(days, s), s) for s in GRID)
     db.execute("CREATE TABLE validation(loss REAL,k INTEGER,bonus INTEGER,draw REAL)")
     db.executemany(
         "INSERT INTO validation VALUES (?,?,?,?)", [(v, *s) for v, s in trials]
@@ -114,12 +117,13 @@ def export(rows, path):
 
 
 def main():
-    from football.archive import build_archive
+    from football.archive import archive_page
     from football.comparison import comparison
     from football.data import ROOT, load
     from football.profiles import draw_sheet, team_sheet
     from football.report import render
     from football.showcase import showcase
+    from football.teams import teams_page
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--download", action="store_true")
@@ -127,13 +131,18 @@ def main():
         "--team",
         help="Export one team's history to output/team.csv and output/team.svg",
     )
+    parser.add_argument(
+        "--publish",
+        action="store_true",
+        help="Also update the files in Git: docs/, explore/, report.svg and draws.svg",
+    )
     args = parser.parse_args()
     out = ROOT / "output"
     out.mkdir(exist_ok=True)
     db = sqlite3.connect(":memory:")
     try:
         counts = load(db, args.download)
-    except (FileNotFoundError, URLError, TimeoutError, ValueError) as error:
+    except (OSError, ValueError, csv.Error) as error:
         parser.error(str(error))
     team = None
     if args.team:
@@ -172,25 +181,29 @@ def main():
         (out / "team.svg").write_text(
             team_sheet(db, team), encoding="utf-8", newline="\n"
         )
-    (ROOT / "draws.svg").write_text(draw_sheet(db), encoding="utf-8", newline="\n")
-
-    (ROOT / "report.svg").write_text(render(db), encoding="utf-8", newline="\n")
-    showcase(db, ROOT / "explore")
-    build_archive(db, ROOT / "Upsets.html")
-    # The static bundle includes the public catalogue when available.
-    pages = out / "pages"
-    pages.mkdir(exist_ok=True)
-    demo = ROOT / "docs"
-    demo.mkdir(exist_ok=True)
-    if (demo / "dbt/index.html").is_file():
-        (pages / "dbt").mkdir(exist_ok=True)
-        copyfile(demo / "dbt/index.html", pages / "dbt/index.html")
-    report = comparison(db)
-    for folder in (pages, demo):
-        (folder / "results.html").write_text(report, encoding="utf8", newline="\n")
-        copyfile(ROOT / "Upsets.html", folder / "index.html")
-    print("Open Upsets.html for the all-time match archive.")
-    print("Reports: report.svg, draws.svg   |   Data: output/")
+    pages = {
+        "index.html": archive_page(db),
+        "results.html": comparison(db),
+        "teams.html": teams_page(db),
+    }
+    figures = {"report.svg": render(db), "draws.svg": draw_sheet(db)}
+    # Only --publish touches files that are in Git.
+    targets = [(out / "pages", out, out / "explore")]
+    if args.publish:
+        targets.append((ROOT / "docs", ROOT, ROOT / "explore"))
+    for site, root, tables in targets:
+        site.mkdir(exist_ok=True)
+        for name, html in pages.items():
+            (site / name).write_text(html, encoding="utf-8", newline="\n")
+        for name, svg in figures.items():
+            (root / name).write_text(svg, encoding="utf-8", newline="\n")
+        showcase(db, tables)
+    catalogue = ROOT / "docs/dbt/index.html"
+    if catalogue.is_file():
+        (out / "pages/dbt").mkdir(exist_ok=True)
+        copyfile(catalogue, out / "pages/dbt/index.html")
+    print("Open output/pages/index.html to see the pages.")
+    print("Figures and tables are in output/.")
     db.commit()
     with sqlite3.connect(out / "football.sqlite") as dest:
         db.backup(dest)
@@ -216,6 +229,7 @@ def main():
         ("validation", "loss,k,bonus,draw"),
         ("matches", "date,line"),
         ("multiple_games", "date,team"),
+        ("possible_repeats", "date,line"),
     ]:
         export(
             db.execute(f"SELECT * FROM {name} ORDER BY {order}"), out / f"{name}.csv"

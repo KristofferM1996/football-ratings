@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 def compute(spark, schema):
-    from ratings import select_and_replay
+    from ratings import MATCHES, select_and_replay
 
     tables = {
         "history": "line INT, team STRING, before DOUBLE, change DOUBLE, day_end DOUBLE",
@@ -20,8 +20,8 @@ def compute(spark, schema):
     rows = spark.sql(
         f"select cast(date as string),line,home,away,neutral,hg,ag from {schema}.int_matches"
     ).collect()
-    if len(rows) != 50091:
-        raise ValueError("Unexpected fixture count")
+    if len(rows) != MATCHES:
+        raise ValueError(f"Expected {MATCHES} matches, got {len(rows)}")
     db.executemany("insert into matches values (?,?,?,?,?,?,?)", rows)
     for table in ("history", "forecasts"):
         db.execute(f"create table {table} ({tables[table]})")

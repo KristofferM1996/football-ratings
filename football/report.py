@@ -2,6 +2,8 @@
 
 from html import escape
 
+from ratings import TEST
+
 INK = "#121e47"
 PAPER = "#faf4e4"
 BLUE = "#2043ae"
@@ -73,7 +75,7 @@ def render(db):
     text(
         54,
         187,
-        f"{games:,} matches    /    {start[:4]}–{end[:4]}    /    Tested on {n:,} matches since 2020",
+        f"{games:,} matches    /    {start[:4]}–{end[:4]}    /    Tested on {n:,} matches since {TEST[:4]}",
         22,
         PAPER,
     )
@@ -87,11 +89,12 @@ def render(db):
         y = 570 - (tick - 80) * 7.5
         text(54, y + 6, f"{tick / 100:.2f}", 17, MUTED)
         rect(112, y, 606, 1, RULE)
+    step = 600 // max(1, len(years) - 1)
     for i, year in enumerate(years):
-        text(115 + i * 100, 608, year, 17, MUTED, 600, "middle")
+        text(115 + i * step, 608, year, 17, MUTED, 600, "middle")
     for i, model in enumerate(models):
         points = [
-            (115 + j * 100, 570 - (data[year, model][3] - 0.8) * 750)
+            (115 + j * step, 570 - (data[year, model][3] - 0.8) * 750)
             for j, year in enumerate(years)
         ]
         line(points, colors[i], 5 if i == 0 else 3)
@@ -108,14 +111,19 @@ def render(db):
     rect(54, 650, 1090, 1, RULE)
 
     label(54, 696, "02    /    NORWAY     ·     END-OF-DAY ELO")
-    norway = db.execute("""SELECT date, day_end FROM team_history WHERE team='Norway'
-      AND date>='2020-01-01' GROUP BY date ORDER BY date""").fetchall()
+    norway = db.execute(
+        """SELECT DISTINCT date, day_end FROM team_history
+      WHERE team='Norway' AND date>=? ORDER BY date""",
+        (TEST,),
+    ).fetchall()
     from datetime import date
 
-    origin = date(2020, 1, 1)
+    origin = date.fromisoformat(TEST)
 
     def xpos(d):
-        return 117 + 602 * (d - origin).days / (date(2027, 1, 1) - origin).days
+        return (
+            117 + 602 * (d - origin).days / (date(int(end[:4]) + 1, 1, 1) - origin).days
+        )
 
     floor = int(min(r for _, r in norway) // 100) * 100
     ceiling = int(max(r for _, r in norway) // 100 + 1) * 100
@@ -126,7 +134,7 @@ def render(db):
     for r in range(floor, ceiling + 1, 100):
         text(54, ypos(r) + 6, r, 17, MUTED)
         rect(117, ypos(r), 602, 1, RULE)
-    for year in (2020, 2022, 2024, 2026):
+    for year in range(origin.year, int(end[:4]) + 1, 2):
         text(xpos(date(year, 1, 1)), 933, year, 17, MUTED, 600, "middle")
     points = [(xpos(date.fromisoformat(d)), ypos(r)) for d, r in norway]
     line(points, BLUE, 4)
@@ -141,7 +149,7 @@ def render(db):
         text(797, y, name, 19)
         text(1144, y, f"{v:.1%}", 21, INK, 700, "end")
         rect(797, y + 14, 347, 11, RULE)
-        rect(797, y + 14, 347 * v / 0.30, 11, [BLUE, RUST][i])
+        rect(797, y + 14, 347 * min(v, 0.30) / 0.30, 11, [BLUE, RUST][i])
     text(797, 903, f"Draws ranked first in {chosen:,} matches.", 19, INK, 600)
     text(797, 933, "Bars use a 0–30% scale.", 17, MUTED)
 

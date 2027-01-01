@@ -11,25 +11,31 @@ jobs:
   replay:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.14"]
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
       - run: python -m pip install -r requirements-dev.txt
       - run: ruff check .
       - run: ruff format --check .
       - name: Fetch the pinned data without overwriting the saved reports
         run: python -c "import sqlite3; from football.data import load; load(sqlite3.connect(':memory:'), download=True)"
       - run: python -m pytest -q
-      - run: python ratings.py --team Norway
-      - run: cmp Upsets.html docs/index.html
-      - run: cmp output/pages/results.html docs/results.html
-
-      - name: Verify the public favourite list
-        run: git diff --exit-code -- explore/favourites.csv
+      - name: Build every page and figure again
+        run: |
+          python ratings.py --team Norway --publish
+          python -m football.robustness
+      - name: Fail if anything differs from the files in Git
+        run: |
+          git add --intent-to-add .
+          git diff --exit-code --stat
 
   dbt-parse:
     runs-on: ubuntu-latest
