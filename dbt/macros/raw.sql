@@ -8,14 +8,21 @@
   } %}
   {% for name, columns in files.items() %}
     {% set fields = columns.split() %}
+    {# Drop a byte order mark and Windows line endings before splitting. #}
+    {% set content %}replace(replace(decode(content,'UTF-8'), '\uFEFF', ''), chr(13), ''){% endset %}
+    {% set source %}read_files('/Volumes/{{ target.database }}/{{ target.schema }}/snapshot/{{ name }}.csv',
+                        format => 'binaryFile'){% endset %}
+    {% set header = run_query("select split(" ~ content ~ ", chr(10))[0] as header from " ~ source) %}
+    {% if execute and header.columns[0].values() | list != [fields | join(',')] %}
+      {{ exceptions.raise_compiler_error("Unexpected header: " ~ name) }}
+    {% endif %}
     {% set stmt %}
       create or replace table {{ target.database }}.{{ target.schema }}.raw_{{ name }}
       using delta as
       with numbered as (
         select pos + 1 as line, record
-        from read_files('/Volumes/{{ target.database }}/{{ target.schema }}/snapshot/{{ name }}.csv',
-                        format => 'binaryFile')
-        lateral view posexplode(split(decode(content,'UTF-8'), chr(10))) as pos, record
+        from {{ source }}
+        lateral view posexplode(split({{ content }}, chr(10))) as pos, record
         where pos > 0 and length(trim(record)) > 0
       ), parsed as (
         select line, from_csv(record,

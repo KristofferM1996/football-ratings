@@ -8,8 +8,6 @@ notes/
 .env*
 .databrickscfg
 
-Upsets.html
-
 # Local tooling, OAuth state and dbt artifacts
 .private/
 .venv-dbt/

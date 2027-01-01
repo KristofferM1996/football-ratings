@@ -12,7 +12,7 @@ The ratings are built from 50,091 matches since 1872, in Python and SQL. I then 
 
 Norway had won nine of their last ten games, and recent form gave them a 53% chance in Milan. Elo gave them 15%. Italy led by 131 rating points, and got another 120 for playing at home. On the page you can [remove the home advantage](https://kristofferm1996.github.io/football-ratings/results.html#neutral) and see what changes.
 
-You can also [explore 9,678 upsets](https://kristofferm1996.github.io/football-ratings/), or [follow the match through SQL and dbt](https://kristofferm1996.github.io/football-ratings/dbt/#milan).
+You can also [explore 9,678 upsets](https://kristofferm1996.github.io/football-ratings/), [see how strong your own team has been](https://kristofferm1996.github.io/football-ratings/teams.html), or [follow the match through SQL and dbt](https://kristofferm1996.github.io/football-ratings/dbt/#milan).
 
 `Python` · `SQL` · `SQLite` · `Databricks` · `Delta Lake` · `dbt` · `GitHub Actions`
 
@@ -27,6 +27,7 @@ You can also [explore 9,678 upsets](https://kristofferm1996.github.io/football-r
 - **Elo gave better forecasts in all seven test years,** measured by log loss. I also [drew the months again at random](football/uncertainty.py) 5,000 times, to check that a few lucky months did not decide it.
 - **A 90% favourite is not certain.** Elo gave the favourite at least 90% in 248 games. 239 won, eight drew and one lost: [Bahrain, 1–2 against Somalia](https://kristofferm1996.github.io/football-ratings/results.html#match-48976).
 - **Elo never picks a draw.** It missed all 1,530 of them. [I tried to fix it](METHOD.md#can-we-improve-the-draw-forecast), gained two correct results, and kept the original.
+- **Other settings would not have changed the answer.** The chosen settings were the highest I had tried, so I [tried higher ones](METHOD.md#would-other-settings-change-the-answer) afterwards. Log loss went from 0.8713 to 0.8707, with five fewer correct results. Giving friendlies less weight, or pulling inactive teams back towards the average, did not help on the older matches either.
 - **Recent form is sometimes right when Elo is not.** That happened in [399 games](https://kristofferm1996.github.io/football-ratings/results.html#misses), against 905 the other way.
 
 [![Switzerland 1–2 Luxembourg, the least likely win in the archive](explore/cover.svg)](https://kristofferm1996.github.io/football-ratings/)
@@ -48,9 +49,11 @@ flowchart LR
 1. **Check** the source files against known checksums, and set aside rows that contradict each other.
 2. **Calculate** the ratings in date order, so a forecast never uses a result from the same day or later.
 3. **Compare** the models on the same matches.
-4. **Repeat** it in Databricks, with 18 dbt models and 26 tests, and [compare all 100,182 team ratings](reconcile.py).
+4. **Repeat** it in Databricks, with 18 dbt models and 27 tests, and [compare all 100,182 team ratings and 20,151 forecasts](reconcile.py).
 
-![Three successful job tasks](docs/dbt/run.png)
+![The job in Databricks. The steps clean and elo have succeeded, and so has the whole run.](docs/dbt/databricks.png)
+
+The job in Databricks on 1 January 2027. The job numbers are covered. [See the time for each step](https://kristofferm1996.github.io/football-ratings/dbt/#run).
 
 [Browse the dbt models](https://kristofferm1996.github.io/football-ratings/dbt/) · [How to run it in Databricks](DATABRICKS.md) · [The method in detail](METHOD.md)
 
@@ -66,12 +69,12 @@ cd football-ratings
 python ratings.py --download --team Norway
 ```
 
-Then open `Upsets.html`. Leave out `--download` the next time.
+Then open `output/pages/index.html`. Leave out `--download` the next time. Your own run only writes to `output/`. Add `--publish` to update the pages in `docs/` too.
 
 ## Choices worth explaining
 
 - **Two winners for one game.** The source has opposite scores for Tahiti against New Caledonia on 17 February 1974. The program uses neither, and keeps both in a list of problems. Picking the first row would let the order of the file decide.
-- **Two games on one day.** Saint Kitts and Nevis appears twice on 25 May 2025. Both forecasts use the rating from that morning. [A test](dbt/tests/no_leakage.sql) checks that no forecast knows a later result.
+- **Two games on one day.** Saint Kitts and Nevis appears twice on 25 May 2025. Both forecasts use the rating from that morning. [A test](tests/test_confidence.py) turns one result around, and checks that no forecast from any of the three models changes before the next day. In dbt, [one test](dbt/tests/no_leakage.sql) checks the ratings and [another](dbt/tests/forecasts_match_ratings.sql) that the Elo forecasts come from them.
 - **Settings from old matches, test on new ones.** The settings were chosen on 2010–19, and the models were compared on 2020–26.
 - **SQLite is enough for 50,000 games.** I used Databricks to learn how to run and check the same work there.
 
@@ -82,12 +85,13 @@ python -m pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-They need the downloaded data, but no accounts. GitHub Actions also builds the pages from scratch, and fails if they differ from the published ones.
+They need the downloaded data, but no accounts. GitHub Actions also builds every page, figure and table from scratch, and fails if one differs from the file in Git. The page about dbt is the exception, because it needs Databricks. There, a test checks that the SQL shown is the SQL in the project. The website is only published when all of this passes on `main`.
 
 ## Limits
 
 - Elo never picks a draw as the most likely result, so it missed all 1,530 of them.
-- The model does not adjust for tournament importance, or for teams that have not played for a long time.
+- The model does not adjust for tournament importance, or for teams that have not played for a long time. I [tested both](METHOD.md#would-other-settings-change-the-answer), and left them out.
+- Twelve pairs of matches have the same teams, score and city on two days in a row. Some may be one match entered twice. I kept them, and [list them](METHOD.md#account-for-excluded-records).
 - The settings were chosen on matches from 2010–19. Estimates for earlier matches, such as the one for Luxembourg, are historical reconstructions.
 - The data covers 337 teams from 1872 to November 2026. Scores include extra time, but not shootout goals.
 

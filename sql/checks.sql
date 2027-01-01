@@ -5,7 +5,7 @@ SELECT *, CASE
    OR city IS NULL OR country IS NULL THEN 'Missing field'
  WHEN home_team=away_team THEN 'Same team'
  WHEN neutral IS NULL OR neutral NOT IN ('TRUE','FALSE') THEN 'Invalid venue'
- WHEN home_score IS NULL OR away_score IS NULL
+ WHEN home_score IS NULL OR away_score IS NULL OR home_score='' OR away_score=''
    OR home_score GLOB '*[^0-9]*' OR away_score GLOB '*[^0-9]*' THEN 'Invalid score'
  WHEN count(*) OVER (PARTITION BY date,home_team,away_team)>1 THEN 'Repeated match key'
  END AS reason
@@ -44,13 +44,21 @@ INSERT INTO issues
 SELECT 'goalscorers',g.line,'Missing match or invalid goal field' FROM goalscorers g
 LEFT JOIN matches m ON (g.date,g.home_team,g.away_team)=(m.date,m.home,m.away)
 WHERE m.line IS NULL OR team IS NULL OR team NOT IN (home,away)
- OR minute GLOB '*[^0-9]*' OR own_goal IS NULL OR penalty IS NULL
+ OR minute='' OR minute GLOB '*[^0-9]*' OR own_goal IS NULL OR penalty IS NULL
  OR own_goal NOT IN ('TRUE','FALSE') OR penalty NOT IN ('TRUE','FALSE');
 
 CREATE VIEW multiple_games AS
 SELECT date,team,count(*) games FROM (
  SELECT date,home team FROM matches UNION ALL SELECT date,away FROM matches
 ) GROUP BY date,team HAVING count(*)>1;
+
+-- The same teams, score and city on two days in a row. They may be one game entered
+-- twice, or two real games. Kept in the ratings, and listed for a manual check.
+CREATE VIEW possible_repeats AS
+SELECT a.line,b.line AS later_line,a.date,b.date AS later_date,a.home,a.hg,a.ag,a.away,
+ a.tournament,a.city
+FROM matches a JOIN matches b USING(home,away,hg,ag,city)
+WHERE b.date=date(a.date,'+1 day');
 
 CREATE TABLE history(line INTEGER REFERENCES matches, team TEXT REFERENCES teams(team),
  before REAL, change REAL, day_end REAL, PRIMARY KEY(line,team));

@@ -20,6 +20,17 @@ if SCHEMA not in ("football_ratings", "football_rebuild"):
     raise ValueError("Unexpected schema")
 
 
+class LocalError(RuntimeError):
+    """A message written in this project, with nothing private in it."""
+
+
+def program(name):
+    path = shutil.which(name)
+    if not path:
+        raise LocalError(f"Cannot find {name}. See the install steps in DATABRICKS.md")
+    return path
+
+
 def environment():
     PRIVATE.mkdir(exist_ok=True)
     os.environ.update(
@@ -45,11 +56,13 @@ def verified_files():
     files = {}
     for name, header in HEADERS.items():
         path = ROOT / "raw" / f"{name}.csv"
+        if not path.exists():
+            raise LocalError("Missing source data. Run ratings.py --download first")
         content = path.read_bytes()
         if hashlib.sha256(content).hexdigest() != checksums[path.name]:
-            raise ValueError("Unexpected snapshot")
+            raise LocalError(f"Unexpected snapshot: {path.name}")
         if content.splitlines()[0].decode("utf-8").split(",") != header.split():
-            raise ValueError("Unexpected fields")
+            raise LocalError(f"Unexpected fields: {path.name}")
         files[path.name] = content
     return files
 
@@ -85,7 +98,7 @@ def select_warehouse(client):
         or warehouses[0].cluster_size.lower() != "2x-small"
         or not warehouses[0].enable_serverless_compute
     ):
-        raise RuntimeError("Expected a single 2X-Small serverless warehouse")
+        raise LocalError("Expected a single 2X-Small serverless warehouse")
     return warehouses[0]
 
 
@@ -103,7 +116,7 @@ def upload(client):
     except NotFound:
         schema = client.schemas.create(SCHEMA, catalog, comment=marker)
     if schema.comment != marker:
-        raise RuntimeError("Unmanaged schema")
+        raise LocalError("The schema exists, but this project did not make it")
     try:
         volume = client.volumes.read(f"{name}.snapshot")
     except NotFound:
@@ -111,17 +124,24 @@ def upload(client):
             catalog, SCHEMA, "snapshot", VolumeType.MANAGED, comment=marker
         )
     if volume.comment != marker:
-        raise RuntimeError("Unmanaged volume")
+        raise LocalError("The volume exists, but this project did not make it")
     for filename, content in files.items():
         path = f"/Volumes/{catalog}/{SCHEMA}/snapshot/{filename}"
         client.files.upload(path, io.BytesIO(content), overwrite=True)
         with client.files.download(path).contents as remote:
             if remote.read() != content:
-                raise ValueError("Volume verification failed")
+                raise LocalError(f"The uploaded {filename} differs from the local file")
         print(filename, "verified in Unity Catalog")
 
 
+def dbt_command(args):
+    """The first known command. Global flags may come before it."""
+    known = ("build", "test", "run", "parse", "compile", "run-operation", "debug", "ls")
+    return next((arg for arg in args if arg in known), args[0])
+
+
 def run_dbt(client, args):
+    command = dbt_command(args)
     wh = select_warehouse(client)
     # Resolve a short-lived OAuth credential at invocation. Never write it to YAML.
     env = os.environ.copy()
@@ -141,17 +161,17 @@ def run_dbt(client, args):
     previous = results.stat().st_mtime_ns if results.exists() else None
     with (PRIVATE / "dbt-console.log").open("wb") as log:
         result = subprocess.run(
-            [shutil.which("dbt"), *args],
+            [program("dbt"), *args],
             cwd=ROOT / "dbt",
             env=env,
             stdout=log,
             stderr=subprocess.STDOUT,
         )
-    print("dbt", args[0], "exit", result.returncode)
+    print("dbt", command, "exit", result.returncode)
     if (
         results.exists()
         and results.stat().st_mtime_ns != previous
-        and args[0] in ("build", "test")
+        and command in ("build", "test")
     ):
         rows = json.loads(results.read_bytes())["results"]
         print(
@@ -189,21 +209,21 @@ def main():
         return
     environment()
     if args.command == "login":
+        # The first login asks for the workspace address, so its output must be visible.
         result = subprocess.run(
             [
-                shutil.which("databricks"),
+                program("databricks"),
                 "auth",
                 "login",
                 "--profile",
                 PROFILE,
                 "--timeout",
                 "20m",
+                *args.args,
             ],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
         )
         if result.returncode:
-            raise RuntimeError("OAuth login failed")
+            raise LocalError("OAuth login failed")
     client = workspace()
     if args.command in ("inspect", "login"):
         inspect_workspace(client)
@@ -229,9 +249,14 @@ def main():
 
 
 if __name__ == "__main__":
+    # Other files import this one by name. Let them share the same LocalError.
+    sys.modules["warehouse"] = sys.modules["__main__"]
     logging.disable(logging.CRITICAL)
     try:
         main()
+    except LocalError as exc:
+        print("Operation failed:", exc)
+        raise SystemExit(1) from None
     except Exception as exc:
         # Workspace errors can contain private URLs and account details.
         print("Operation failed:", type(exc).__name__)

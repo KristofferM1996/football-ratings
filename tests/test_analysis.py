@@ -77,6 +77,16 @@ def test_audit(db):
     ).fetchone() == (254,)
 
 
+def test_possible_repeats_stay_in_the_ratings(db):
+    rows = db.execute("SELECT line,later_line FROM possible_repeats").fetchall()
+    assert len(rows) == 12 and (49768, 49783) in rows
+    assert (
+        db.execute("""SELECT count(*) FROM possible_repeats r
+        JOIN matches a ON a.line=r.line JOIN matches b ON b.line=r.later_line""").fetchone()
+        == (12,)
+    )
+
+
 def test_three_outcomes(db):
     assert db.execute(
         "SELECT count(*),sum(hit) FROM scores WHERE model='Elo' AND actual=1"

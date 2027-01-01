@@ -1,5 +1,8 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Football Ratings | Pipeline and dbt catalogue</title><style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
+<title>Football Ratings | Pipeline and dbt catalogue</title>
+<meta name="description" content="How 18 dbt models and 27 tests turn match results into ratings and upsets in Databricks.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121e47'/%3E%3Cpath d='M7 23h5v-7H7zm7 0h5V9h-5zm7 0h5V5h-5z' fill='%23ffdb57'/%3E%3C/svg%3E"><style>
 *{box-sizing:border-box}body{margin:0;background:#faf4e4;color:#121e47;font:18px/1.45 Arial,sans-serif}
 main{margin:auto;max-width:1100px;padding:34px 24px}
 h1,h2{font-family:Georgia,serif;letter-spacing:-.035em;margin:10px 0}h1{font-size:clamp(36px,6vw,64px)}
@@ -24,7 +27,7 @@ header{margin-bottom:28px}summary{cursor:pointer} .flow a{padding:6px 10px;backg
 </style>
 <main><header><small>Football Ratings &nbsp; / &nbsp; Databricks Free Edition</small>
 <h1>From scores to upsets</h1>
-<a href="../index.html">Match archive</a> &nbsp; · &nbsp; <a href="../results.html">Model comparison</a> &nbsp; · &nbsp; <a href="#lineage">Lineage</a> &nbsp; · &nbsp; <a href="#models">Model directory</a></header>
+<a href="../index.html">Match archive</a> &nbsp; · &nbsp; <a href="../results.html">Model comparison</a> &nbsp; · &nbsp; <a href="../teams.html">Team histories</a> &nbsp; · &nbsp; <a href="#lineage">Lineage</a> &nbsp; · &nbsp; <a href="#models">Model directory</a></header>
 <section id="milan">
     <small>Worked example &nbsp; / &nbsp; Italy 1–4 Norway</small>
     <h2>One match, three forecasts</h2>
@@ -52,158 +55,87 @@ JOIN strength a ON a.line = r.line AND a.team = r.away_team
 WHERE r.line = 48968
 ORDER BY p.model
 </pre><p>Each row has one model’s prediction. The rating columns repeat for every model. Sum changes only at team and match level.</p></details></section>
-<section id="run"><small>Databricks Jobs API &nbsp; / &nbsp; 31 Dec 2026 · 12:42 UTC</small><h2>Successful run</h2><div class="row"><code>01</code><strong>Load Delta tables and check fixtures</strong>88 s <span class="pass">SUCCESS</span></div><div class="row"><code>02</code><strong>Replay daily Elo in Python</strong>30 s <span class="pass">SUCCESS</span></div><div class="row"><code>03</code><strong>Build and test analysis tables</strong>55 s <span class="pass">SUCCESS</span></div><p>Independent dbt build &nbsp; · &nbsp; 18 models &nbsp; · &nbsp; 26 tests passed</p></section>
-    <section id="lineage"><small>dbt manifest &nbsp; / &nbsp; selected dependencies</small><h2>How a match becomes an upset</h2><div class="flow"><a href="#raw_results"><code>raw_results</code></a> → <a href="#stg_results"><code>stg_results</code></a></div><div class="flow"><a href="#stg_results"><code>stg_results</code></a> → <a href="#int_matches"><code>int_matches</code></a></div><div class="flow"><a href="#int_matches"><code>int_matches</code></a> → Python replay → <a href="#elo_history"><code>elo_history</code></a> <a href="#elo_validation"><code>elo_validation</code></a> <a href="#elo_forecasts"><code>elo_forecasts</code></a></div><div class="flow"><a href="#elo_history"><code>elo_history</code></a> <a href="#elo_forecasts"><code>elo_forecasts</code></a> <a href="#int_matches"><code>int_matches</code></a> → <a href="#strength"><code>strength</code></a></div><div class="flow"><a href="#elo_validation"><code>elo_validation</code></a> <a href="#strength"><code>strength</code></a> <a href="#int_matches"><code>int_matches</code></a> → <a href="#matches"><code>matches</code></a></div><div class="flow"><a href="#matches"><code>matches</code></a> → <a href="#upsets"><code>upsets</code></a></div><div class="flow"><a href="#elo_forecasts"><code>elo_forecasts</code></a> <a href="#int_matches"><code>int_matches</code></a> → <a href="#predictions"><code>predictions</code></a></div><div class="flow"><a href="#predictions"><code>predictions</code></a> → <a href="#evaluation"><code>evaluation</code></a></div><p>Each row shows inputs and output. Python connects the two dbt builds.</p></section><section id='models'><h2>Model directory</h2><article id="audit"><h3>audit</h3><p>Excluded results and auxiliary warnings with source values.</p><p>Inputs &nbsp; <a href="#raw_shootouts"><code>raw_shootouts</code></a> <a href="#raw_results"><code>raw_results</code></a> <a href="#raw_goalscorers"><code>raw_goalscorers</code></a> <a href="#raw_former_names"><code>raw_former_names</code></a> <a href="#int_issues"><code>int_issues</code></a> <a href="#int_matches"><code>int_matches</code></a></p><details><summary>View dbt SQL</summary><pre>WITH records AS (
-
+<section id="run"><small>Databricks Jobs API &nbsp; / &nbsp; 01 Jan 2027 · 22:58 UTC</small><h2>Successful run</h2><div class="row"><code>01</code><strong>Load Delta tables and check fixtures</strong>90 s <span class="pass">SUCCESS</span></div><div class="row"><code>02</code><strong>Replay daily Elo in Python</strong>27 s <span class="pass">SUCCESS</span></div><div class="row"><code>03</code><strong>Build and test analysis tables</strong>49 s <span class="pass">SUCCESS</span></div><p>Independent dbt build &nbsp; · &nbsp; 18 models &nbsp; · &nbsp; 27 tests passed</p></section>
+    <section id="lineage"><small>dbt manifest &nbsp; / &nbsp; selected dependencies</small><h2>How a match becomes an upset</h2><div class="flow"><a href="#raw_results"><code>raw_results</code></a> → <a href="#stg_results"><code>stg_results</code></a></div><div class="flow"><a href="#stg_results"><code>stg_results</code></a> → <a href="#int_matches"><code>int_matches</code></a></div><div class="flow"><a href="#int_matches"><code>int_matches</code></a> → Python replay → <a href="#elo_history"><code>elo_history</code></a> <a href="#elo_validation"><code>elo_validation</code></a> <a href="#elo_forecasts"><code>elo_forecasts</code></a></div><div class="flow"><a href="#elo_forecasts"><code>elo_forecasts</code></a> <a href="#elo_history"><code>elo_history</code></a> <a href="#int_matches"><code>int_matches</code></a> → <a href="#strength"><code>strength</code></a></div><div class="flow"><a href="#elo_validation"><code>elo_validation</code></a> <a href="#strength"><code>strength</code></a> <a href="#int_matches"><code>int_matches</code></a> → <a href="#matches"><code>matches</code></a></div><div class="flow"><a href="#matches"><code>matches</code></a> → <a href="#upsets"><code>upsets</code></a></div><div class="flow"><a href="#elo_forecasts"><code>elo_forecasts</code></a> <a href="#int_matches"><code>int_matches</code></a> → <a href="#predictions"><code>predictions</code></a></div><div class="flow"><a href="#predictions"><code>predictions</code></a> → <a href="#evaluation"><code>evaluation</code></a></div><p>Each row shows inputs and output. Python connects the two dbt builds.</p></section><section id='models'><h2>Model directory</h2><article id="audit"><h3>audit</h3><p>Excluded results and auxiliary warnings with source values.</p><p>Inputs &nbsp; <a href="#raw_goalscorers"><code>raw_goalscorers</code></a> <a href="#raw_former_names"><code>raw_former_names</code></a> <a href="#raw_shootouts"><code>raw_shootouts</code></a> <a href="#raw_results"><code>raw_results</code></a> <a href="#int_issues"><code>int_issues</code></a> <a href="#int_matches"><code>int_matches</code></a></p><details><summary>View dbt SQL</summary><pre>WITH records AS (
     SELECT &#x27;results&#x27; source,line,date,home_team,away_team,home_score,away_score FROM {{ source(&#x27;landing&#x27;,&#x27;raw_results&#x27;) }}
-
     UNION ALL SELECT &#x27;shootouts&#x27;,line,date,home_team,away_team,NULL,NULL FROM {{ source(&#x27;landing&#x27;,&#x27;raw_shootouts&#x27;) }}
-
     UNION ALL SELECT &#x27;goalscorers&#x27;,line,date,home_team,away_team,NULL,NULL FROM {{ source(&#x27;landing&#x27;,&#x27;raw_goalscorers&#x27;) }}
-
     UNION ALL SELECT &#x27;former_names&#x27;,line,start_date,current,former,NULL,NULL FROM {{ source(&#x27;landing&#x27;,&#x27;raw_former_names&#x27;) }}
-
 )
-
 SELECT i.source,i.line,i.reason,r.date,r.home_team,r.away_team,
-
        coalesce(r.home_score,cast(m.hg as string)) hg,coalesce(r.away_score,cast(m.ag as string)) ag,
-
        CASE i.source WHEN &#x27;results&#x27; THEN &#x27;Excluded&#x27; ELSE &#x27;Auxiliary only&#x27; END action
-
 FROM {{ ref(&#x27;int_issues&#x27;) }} i JOIN records r USING(source,line)
-
 LEFT JOIN {{ ref(&#x27;int_matches&#x27;) }} m ON cast(m.date as string)=r.date and m.home=r.home_team and m.away=r.away_team</pre></details></article><article id="calibration"><h3>calibration</h3><p>Predicted versus observed frequency by outcome and probability bin.</p><p>Inputs &nbsp; <a href="#elo_forecasts"><code>elo_forecasts</code></a></p><details><summary>View dbt SQL</summary><pre>WITH outcomes AS (
-
     SELECT model, &#x27;Home&#x27; outcome, p_home p, actual=0 happened FROM {{ source(&#x27;python&#x27;,&#x27;elo_forecasts&#x27;) }}
-
     UNION ALL SELECT model, &#x27;Draw&#x27;, p_draw, actual=1 FROM {{ source(&#x27;python&#x27;,&#x27;elo_forecasts&#x27;) }}
-
     UNION ALL SELECT model, &#x27;Away&#x27;, p_away, actual=2 FROM {{ source(&#x27;python&#x27;,&#x27;elo_forecasts&#x27;) }}
-
 )
-
 SELECT model, outcome, least(9,cast(p*10 AS INTEGER))*10 lower_pct,
-
        count(*) games, avg(p) predicted, avg(cast(happened as double)) observed,
-
        avg(p)-avg(cast(happened as double)) bias
-
-FROM outcomes GROUP BY model, outcome, lower_pct</pre></details></article><article id="completeness"><h3>completeness</h3><p>Missing fields in the auxiliary files.</p><p>Inputs &nbsp; <a href="#raw_shootouts"><code>raw_shootouts</code></a> <a href="#raw_goalscorers"><code>raw_goalscorers</code></a></p><details><summary>View dbt SQL</summary><pre>SELECT &#x27;goalscorers&#x27; source, &#x27;scorer&#x27; field,count(*) records,count(*)-count(scorer) missing FROM {{ source(&#x27;landing&#x27;,&#x27;raw_goalscorers&#x27;) }}
-
+FROM outcomes GROUP BY model, outcome, lower_pct</pre></details></article><article id="completeness"><h3>completeness</h3><p>Missing fields in the auxiliary files.</p><p>Inputs &nbsp; <a href="#raw_goalscorers"><code>raw_goalscorers</code></a> <a href="#raw_shootouts"><code>raw_shootouts</code></a></p><details><summary>View dbt SQL</summary><pre>SELECT &#x27;goalscorers&#x27; source, &#x27;scorer&#x27; field,count(*) records,count(*)-count(scorer) missing FROM {{ source(&#x27;landing&#x27;,&#x27;raw_goalscorers&#x27;) }}
 UNION ALL SELECT &#x27;goalscorers&#x27;,&#x27;minute&#x27;,count(*),count(*)-count(minute) FROM {{ source(&#x27;landing&#x27;,&#x27;raw_goalscorers&#x27;) }}
-
 UNION ALL SELECT &#x27;goalscorers&#x27;,&#x27;assist&#x27;,count(*),count(*)-count(assist) FROM {{ source(&#x27;landing&#x27;,&#x27;raw_goalscorers&#x27;) }}
-
 UNION ALL SELECT &#x27;shootouts&#x27;,&#x27;first_shooter&#x27;,count(*),count(*)-count(first_shooter) FROM {{ source(&#x27;landing&#x27;,&#x27;raw_shootouts&#x27;) }}</pre></details></article><article id="evaluation"><h3>evaluation</h3><p>Accuracy, mean log loss and three-class Brier score by model and segment.</p><p>Inputs &nbsp; <a href="#predictions"><code>predictions</code></a></p><details><summary>View dbt SQL</summary><pre>WITH slices AS (
-
     SELECT &#x27;Overall&#x27; segment, * FROM {{ ref(&#x27;predictions&#x27;) }}
-
     UNION ALL SELECT cast(year(date) as string), * FROM {{ ref(&#x27;predictions&#x27;) }}
-
     UNION ALL SELECT CASE neutral WHEN 1 THEN &#x27;Neutral&#x27; ELSE &#x27;Home ground&#x27; END, *
-
               FROM {{ ref(&#x27;predictions&#x27;) }}
-
     UNION ALL SELECT &#x27;World Cup 2026&#x27;, * FROM {{ ref(&#x27;predictions&#x27;) }}
-
               WHERE tournament=&#x27;FIFA World Cup&#x27; AND year(date)=2026
-
 )
-
 SELECT segment, model, count(*) games, sum(hit) correct,
-
        avg(hit) accuracy, avg(loss) log_loss, avg(brier) brier_score
-
-FROM slices GROUP BY segment, model</pre></details></article><article id="int_issues"><h3>int_issues</h3><p>All exclusions and auxiliary warnings. Join back to the raw row by source and line.</p><p>Inputs &nbsp; <a href="#stg_results"><code>stg_results</code></a> <a href="#stg_former_names"><code>stg_former_names</code></a> <a href="#stg_shootouts"><code>stg_shootouts</code></a> <a href="#stg_goalscorers"><code>stg_goalscorers</code></a></p><p>Tests &nbsp; reconcile_exclusions · not_null_int_issues_reason</p><details><summary>View dbt SQL</summary><pre>{{ config(materialized=&#x27;table&#x27;) }}
+FROM slices GROUP BY segment, model</pre></details></article><article id="int_issues"><h3>int_issues</h3><p>All exclusions and auxiliary warnings. Join back to the raw row by source and line.</p><p>Inputs &nbsp; <a href="#stg_results"><code>stg_results</code></a> <a href="#stg_former_names"><code>stg_former_names</code></a> <a href="#stg_shootouts"><code>stg_shootouts</code></a> <a href="#stg_goalscorers"><code>stg_goalscorers</code></a></p><p>Tests &nbsp; reconcile exclusions · reason is not null</p><details><summary>View dbt SQL</summary><pre>{{ config(materialized=&#x27;table&#x27;) }}
 {% for dataset in [&#x27;results&#x27;, &#x27;former_names&#x27;, &#x27;shootouts&#x27;, &#x27;goalscorers&#x27;] %}
 select &#x27;{{ dataset }}&#x27; as source, line, reason
 from {{ ref(&#x27;stg_&#x27; ~ dataset) }}
 where reason is not null
 {% if not loop.last %}union all{% endif %}
-{% endfor %}</pre></details></article><article id="int_matches"><h3>int_matches</h3><p>Accepted fixtures. All Elo inputs come from this relation in date and line order.</p><p>Inputs &nbsp; <a href="#stg_results"><code>stg_results</code></a></p><p>Tests &nbsp; check_match_rules · reconcile_exclusions · unique_match_key · unique_int_matches_line · not_null_int_matches_line · accepted_values_int_matches_neutral__False__0__1</p><details><summary>View dbt SQL</summary><pre>select line, date, home, away, hg, ag, neutral, tournament, city, country
+{% endfor %}</pre></details></article><article id="int_matches"><h3>int_matches</h3><p>Accepted fixtures. All Elo inputs come from this relation in date and line order.</p><p>Inputs &nbsp; <a href="#stg_results"><code>stg_results</code></a></p><p>Tests &nbsp; check match rules · reconcile exclusions · unique match key · line is unique · line is not null · neutral is one of 0, 1</p><details><summary>View dbt SQL</summary><pre>select line, date, home, away, hg, ag, neutral, tournament, city, country
 from {{ ref(&#x27;stg_results&#x27;) }}
-where reason is null</pre></details></article><article id="matches"><h3>matches</h3><p>Retrospective archive, including training data. Use predictions for evaluation.</p><p><code>home_prior</code> · Fixtures strictly before this date, excluding all same-day results.</p><p>Inputs &nbsp; <a href="#elo_validation"><code>elo_validation</code></a> <a href="#strength"><code>strength</code></a> <a href="#int_matches"><code>int_matches</code></a></p><p>Tests &nbsp; coverage · probabilities · unique_matches_line · not_null_matches_line · relationships_matches_tournament__tournament__ref_tournaments_ · accepted_values_matches_kind__Draw__Upset__Other_win</p><details><summary>View dbt SQL</summary><pre>WITH experience AS (
-
+where reason is null</pre></details></article><article id="matches"><h3>matches</h3><p>Retrospective archive, including training data. Use predictions for evaluation.</p><p><code>home_prior</code> · Fixtures strictly before this date, excluding all same-day results.</p><p>Inputs &nbsp; <a href="#elo_validation"><code>elo_validation</code></a> <a href="#strength"><code>strength</code></a> <a href="#int_matches"><code>int_matches</code></a></p><p>Tests &nbsp; coverage · forecasts match ratings · probabilities · line is unique · line is not null · tournament exists in tournaments · kind is one of Draw, Upset, Other win</p><details><summary>View dbt SQL</summary><pre>WITH experience AS (
     SELECT team,line,before,
-
            rank() OVER (PARTITION BY team ORDER BY date) - 1 AS prior
-
     FROM {{ ref(&#x27;strength&#x27;) }}
-
 ), settings AS (
-
     SELECT bonus,draw FROM {{ source(&#x27;python&#x27;,&#x27;elo_validation&#x27;) }} ORDER BY loss,k,bonus,draw LIMIT 1
-
 ), gaps AS (
-
     SELECT m.*,h.before home_elo,a.before away_elo,h.prior home_prior,a.prior away_prior,
-
            bonus*(1-neutral) home_bonus,draw,
-
            pow(10,(h.before-a.before+bonus*(1-neutral))/400.0) strength
-
     FROM {{ ref(&#x27;int_matches&#x27;) }} m
-
     JOIN experience h ON h.line=m.line AND h.team=m.home
-
     JOIN experience a ON a.line=m.line AND a.team=m.away
-
     CROSS JOIN settings
-
 ), probabilities AS (
-
     SELECT *,1+strength+draw*sqrt(strength) AS denominator FROM gaps
-
 ), outcomes AS (
-
     SELECT line,date,tournament,home,hg,ag,away,city,country,neutral,
-
            home_elo,away_elo,home_bonus,home_prior,away_prior,
-
            strength/denominator p_home,draw*sqrt(strength)/denominator p_draw,
-
            1/denominator p_away FROM probabilities
-
 )
-
 SELECT *, CASE WHEN hg&gt;ag THEN p_home WHEN hg&lt;ag THEN p_away ELSE p_draw END observed_p,
-
        CASE WHEN hg=ag THEN &#x27;Draw&#x27;
-
             WHEN (hg&gt;ag AND p_home&lt;p_away) OR (ag&gt;hg AND p_away&lt;p_home) THEN &#x27;Upset&#x27;
-
             ELSE &#x27;Other win&#x27; END kind,
-
        CASE WHEN hg&gt;ag THEN home WHEN hg&lt;ag THEN away END winner
-
 FROM outcomes</pre></details></article><article id="paired"><h3>paired</h3><p>Shared and exclusive correct predictions against each baseline.</p><p>Inputs &nbsp; <a href="#predictions"><code>predictions</code></a></p><details><summary>View dbt SQL</summary><pre>SELECT b.model baseline, count(*) games,
-
        count_if(cast(e.hit as boolean) AND NOT cast(b.hit as boolean)) elo_only, count_if(cast(b.hit as boolean) AND NOT cast(e.hit as boolean)) baseline_only,
-
        count_if(cast(e.hit as boolean) AND cast(b.hit as boolean)) both_correct, count_if(NOT cast(e.hit as boolean) AND NOT cast(b.hit as boolean)) both_wrong,
-
        avg(b.loss-e.loss) loss_reduction
-
 FROM {{ ref(&#x27;predictions&#x27;) }} e JOIN {{ ref(&#x27;predictions&#x27;) }} b USING(line)
-
-WHERE e.model=&#x27;Elo&#x27; AND b.model&lt;&gt;&#x27;Elo&#x27; GROUP BY b.model</pre></details></article><article id="predictions"><h3>predictions</h3><p>Elo, Venue and Last ten scored against identical held-out matches.</p><p><code>actual</code> · Home win 0, draw 1, away win 2.</p><p>Inputs &nbsp; <a href="#elo_forecasts"><code>elo_forecasts</code></a> <a href="#int_matches"><code>int_matches</code></a></p><p>Tests &nbsp; coverage · probabilities · accepted_values_predictions_actual__False__0__1__2</p><details><summary>View dbt SQL</summary><pre>SELECT m.line, m.date, tournament, home, away, hg, ag, neutral,
-
+WHERE e.model=&#x27;Elo&#x27; AND b.model&lt;&gt;&#x27;Elo&#x27; GROUP BY b.model</pre></details></article><article id="predictions"><h3>predictions</h3><p>Elo, Venue and Last ten scored against identical held-out matches.</p><p><code>actual</code> · Home win 0, draw 1, away win 2.</p><p>Inputs &nbsp; <a href="#elo_forecasts"><code>elo_forecasts</code></a> <a href="#int_matches"><code>int_matches</code></a></p><p>Tests &nbsp; coverage · forecasts match ratings · probabilities · actual is one of 0, 1, 2</p><details><summary>View dbt SQL</summary><pre>SELECT m.line, m.date, tournament, home, away, hg, ag, neutral,
        model, actual, p_home, p_draw, p_away,
-
        CASE actual WHEN 0 THEN p_home WHEN 1 THEN p_draw ELSE p_away END AS observed_p,
-
        -ln(observed_p) loss,
-
        cast(actual=case greatest(p_home,p_draw,p_away) when p_home then 0 when p_draw then 1 else 2 end as int) hit,
-
        (p_home-cast(actual=0 as int))*(p_home-cast(actual=0 as int))
-
        + (p_draw-cast(actual=1 as int))*(p_draw-cast(actual=1 as int))
-
        + (p_away-cast(actual=2 as int))*(p_away-cast(actual=2 as int)) AS brier
-
-FROM {{ ref(&#x27;int_matches&#x27;) }} m JOIN {{ source(&#x27;python&#x27;,&#x27;elo_forecasts&#x27;) }} USING(line)</pre></details></article><article id="stg_former_names"><h3>stg_former_names</h3><p>Historical aliases checked against teams and valid date intervals.</p><p>Inputs &nbsp; <a href="#raw_former_names"><code>raw_former_names</code></a> <a href="#int_matches"><code>int_matches</code></a></p><p>Tests &nbsp; check_source_counts</p><details><summary>View dbt SQL</summary><pre>with teams as (
+FROM {{ ref(&#x27;int_matches&#x27;) }} m JOIN {{ source(&#x27;python&#x27;,&#x27;elo_forecasts&#x27;) }} USING(line)</pre></details></article><article id="stg_former_names"><h3>stg_former_names</h3><p>Historical aliases checked against teams and valid date intervals.</p><p>Inputs &nbsp; <a href="#raw_former_names"><code>raw_former_names</code></a> <a href="#int_matches"><code>int_matches</code></a></p><p>Tests &nbsp; check source counts</p><details><summary>View dbt SQL</summary><pre>with teams as (
     select home as team from {{ ref(&#x27;int_matches&#x27;) }}
     union
     select away as team from {{ ref(&#x27;int_matches&#x27;) }}
@@ -216,7 +148,7 @@ select f.line, f.current as team, f.former, try_cast(f.start_date as date) as st
         or cast(try_cast(f.end_date as date) as string) &lt;&gt; f.end_date
         or f.start_date &gt; f.end_date then &#x27;Invalid name or interval&#x27; end as reason
 from {{ source(&#x27;landing&#x27;,&#x27;raw_former_names&#x27;) }} f
-left join teams t on t.team = f.current</pre></details></article><article id="stg_goalscorers"><h3>stg_goalscorers</h3><p>Linked goal events. Missing scorers or minutes do not affect Elo.</p><p><code>match_line</code> · Accepted result record, if present.</p><p>Inputs &nbsp; <a href="#raw_goalscorers"><code>raw_goalscorers</code></a> <a href="#int_matches"><code>int_matches</code></a></p><p>Tests &nbsp; check_source_counts</p><details><summary>View dbt SQL</summary><pre>select g.line, m.line as match_line, g.team, g.scorer, try_cast(g.minute as int) as minute,
+left join teams t on t.team = f.current</pre></details></article><article id="stg_goalscorers"><h3>stg_goalscorers</h3><p>Linked goal events. Missing scorers or minutes do not affect Elo.</p><p><code>match_line</code> · Accepted result record, if present.</p><p>Inputs &nbsp; <a href="#raw_goalscorers"><code>raw_goalscorers</code></a> <a href="#int_matches"><code>int_matches</code></a></p><p>Tests &nbsp; check source counts</p><details><summary>View dbt SQL</summary><pre>select g.line, m.line as match_line, g.team, g.scorer, try_cast(g.minute as int) as minute,
     g.own_goal, g.penalty, g.assist,
     case when m.line is null or g.team is null or g.team not in (m.home,m.away)
        or not (g.minute rlike &#x27;^[0-9]+$&#x27;) or g.own_goal is null or g.penalty is null
@@ -224,7 +156,7 @@ left join teams t on t.team = f.current</pre></details></article><article id="st
        then &#x27;Missing match or invalid goal field&#x27; end as reason
 from {{ source(&#x27;landing&#x27;,&#x27;raw_goalscorers&#x27;) }} g
 left join {{ ref(&#x27;int_matches&#x27;) }} m on g.date = cast(m.date as string)
-    and g.home_team = m.home and g.away_team = m.away</pre></details></article><article id="stg_results"><h3>stg_results</h3><p>All input scores, including conflicting fixtures. A reason marks rows excluded from Elo.</p><p><code>line</code> · Record number in the checksum-verified source, header counted as 1.</p><p><code>neutral</code> · 1 for neutral grounds, 0 for a home venue.</p><p><code>reason</code> · First applicable failure in the same order as the SQLite checks.</p><p>Inputs &nbsp; <a href="#raw_results"><code>raw_results</code></a></p><p>Tests &nbsp; check_source_counts · unique_stg_results_line · not_null_stg_results_line</p><details><summary>View dbt SQL</summary><pre>with checked as (
+    and g.home_team = m.home and g.away_team = m.away</pre></details></article><article id="stg_results"><h3>stg_results</h3><p>All input scores, including conflicting fixtures. A reason marks rows excluded from Elo.</p><p><code>line</code> · Record number in the checksum-verified source, header counted as 1.</p><p><code>neutral</code> · 1 for neutral grounds, 0 for a home venue.</p><p><code>reason</code> · First applicable failure in the same order as the SQLite checks.</p><p>Inputs &nbsp; <a href="#raw_results"><code>raw_results</code></a></p><p>Tests &nbsp; check source counts · line is unique · line is not null</p><details><summary>View dbt SQL</summary><pre>with checked as (
     select *,
         try_cast(date as date) as played_on,
         count(*) over (partition by date, home_team, away_team) as key_count
@@ -246,7 +178,7 @@ select
           then &#x27;Invalid score&#x27;
         when key_count &gt; 1 then &#x27;Repeated match key&#x27;
     end as reason
-from checked</pre></details></article><article id="stg_shootouts"><h3>stg_shootouts</h3><p>Shootout anomalies are independent of the score after extra time.</p><p>Inputs &nbsp; <a href="#raw_shootouts"><code>raw_shootouts</code></a> <a href="#int_matches"><code>int_matches</code></a></p><p>Tests &nbsp; check_source_counts</p><details><summary>View dbt SQL</summary><pre>select s.line, m.line as match_line, s.winner, s.first_shooter,
+from checked</pre></details></article><article id="stg_shootouts"><h3>stg_shootouts</h3><p>Shootout anomalies are independent of the score after extra time.</p><p>Inputs &nbsp; <a href="#raw_shootouts"><code>raw_shootouts</code></a> <a href="#int_matches"><code>int_matches</code></a></p><p>Tests &nbsp; check source counts</p><details><summary>View dbt SQL</summary><pre>select s.line, m.line as match_line, s.winner, s.first_shooter,
     case when m.line is null then &#x27;No matching fixture&#x27;
          when m.hg &lt;&gt; m.ag then &#x27;Shootout with non-draw&#x27;
          when s.winner is null or s.winner not in (m.home,m.away)
@@ -254,37 +186,22 @@ from checked</pre></details></article><article id="stg_shootouts"><h3>stg_shooto
     end as reason
 from {{ source(&#x27;landing&#x27;,&#x27;raw_shootouts&#x27;) }} s
 left join {{ ref(&#x27;int_matches&#x27;) }} m on s.date = cast(m.date as string)
-    and s.home_team = m.home and s.away_team = m.away</pre></details></article><article id="strength"><h3>strength</h3><p>Two rows per fixture with ratings and optional holdout probabilities.</p><p><code>before</code> · Rating at the start of the match date.</p><p><code>day_end</code> · Closing rating after all games on the same date.</p><p>Inputs &nbsp; <a href="#elo_history"><code>elo_history</code></a> <a href="#elo_forecasts"><code>elo_forecasts</code></a> <a href="#int_matches"><code>int_matches</code></a></p><p>Tests &nbsp; coverage · no_leakage · zero_sum · not_null_strength_before · not_null_strength_day_end · relationships_strength_team__team__ref_teams_</p><details><summary>View dbt SQL</summary><pre>SELECT h.team, m.date, m.line, m.tournament,
-
+    and s.home_team = m.home and s.away_team = m.away</pre></details></article><article id="strength"><h3>strength</h3><p>Two rows per fixture with ratings and optional holdout probabilities.</p><p><code>before</code> · Rating at the start of the match date.</p><p><code>day_end</code> · Closing rating after all games on the same date.</p><p>Inputs &nbsp; <a href="#elo_forecasts"><code>elo_forecasts</code></a> <a href="#elo_history"><code>elo_history</code></a> <a href="#int_matches"><code>int_matches</code></a></p><p>Tests &nbsp; coverage · no leakage · zero sum · before is not null · day_end is not null · team exists in teams</p><details><summary>View dbt SQL</summary><pre>SELECT h.team, m.date, m.line, m.tournament,
        CASE WHEN team=home THEN away ELSE home END opponent,
-
        CASE WHEN neutral=1 THEN &#x27;Neutral&#x27; WHEN team=home THEN &#x27;Home&#x27; ELSE &#x27;Away&#x27; END venue,
-
        CASE WHEN team=home THEN hg ELSE ag END goals_for,
-
        CASE WHEN team=home THEN ag ELSE hg END goals_against,
-
        h.before, h.change, h.day_end,
-
        CASE WHEN team=home THEN p_home ELSE p_away END p_win,
-
        p_draw, CASE WHEN team=home THEN p_away ELSE p_home END p_loss
-
 FROM {{ source(&#x27;python&#x27;,&#x27;elo_history&#x27;) }} h JOIN {{ ref(&#x27;int_matches&#x27;) }} m USING(line)
-
 LEFT JOIN {{ source(&#x27;python&#x27;,&#x27;elo_forecasts&#x27;) }} f ON f.line=m.line AND f.model=&#x27;Elo&#x27;</pre></details></article><article id="surprises"><h3>surprises</h3><p>Held-out Elo predictions with changes in home rating.</p><p>Inputs &nbsp; <a href="#elo_history"><code>elo_history</code></a> <a href="#predictions"><code>predictions</code></a></p><details><summary>View dbt SQL</summary><pre>SELECT p.line, p.date, p.tournament, p.home, p.hg, p.ag, p.away, p.neutral,
-
        h.before home_elo, a.before away_elo, p.p_home, p.p_draw, p.p_away,
-
        p.observed_p, h.change home_change
-
 FROM {{ ref(&#x27;predictions&#x27;) }} p
-
 JOIN {{ source(&#x27;python&#x27;,&#x27;elo_history&#x27;) }} h ON h.line=p.line AND h.team=p.home
-
 JOIN {{ source(&#x27;python&#x27;,&#x27;elo_history&#x27;) }} a ON a.line=p.line AND a.team=p.away
-
-WHERE model=&#x27;Elo&#x27;</pre></details></article><article id="teams"><h3>teams</h3><p>Last known rating and activity by historical team name.</p><p>Inputs &nbsp; <a href="#strength"><code>strength</code></a></p><p>Tests &nbsp; unique_teams_team · not_null_teams_team · relationships_strength_team__team__ref_teams_</p><details><summary>View dbt SQL</summary><pre>select team, count(*) as games, max(date) as last_played, max_by(day_end,date) as elo
-from {{ ref(&#x27;strength&#x27;) }} group by team</pre></details></article><article id="tournaments"><h3>tournaments</h3><p>One row per competition name across editions.</p><p>Inputs &nbsp; <a href="#int_matches"><code>int_matches</code></a></p><p>Tests &nbsp; relationships_matches_tournament__tournament__ref_tournaments_ · unique_tournaments_tournament · not_null_tournaments_tournament</p><details><summary>View dbt SQL</summary><pre>select tournament, min(date) as first_played, max(date) as last_played, count(*) as games
+WHERE model=&#x27;Elo&#x27;</pre></details></article><article id="teams"><h3>teams</h3><p>Last known rating and activity per team, under the name it has today. Older names are in stg_former_names.</p><p>Inputs &nbsp; <a href="#strength"><code>strength</code></a></p><p>Tests &nbsp; team is unique · team is not null · team exists in teams</p><details><summary>View dbt SQL</summary><pre>select team, count(*) as games, max(date) as last_played, max_by(day_end,date) as elo
+from {{ ref(&#x27;strength&#x27;) }} group by team</pre></details></article><article id="tournaments"><h3>tournaments</h3><p>One row per competition name across editions.</p><p>Inputs &nbsp; <a href="#int_matches"><code>int_matches</code></a></p><p>Tests &nbsp; tournament exists in tournaments · tournament is unique · tournament is not null</p><details><summary>View dbt SQL</summary><pre>select tournament, min(date) as first_played, max(date) as last_played, count(*) as games
 from {{ ref(&#x27;int_matches&#x27;) }} group by tournament</pre></details></article><article id="upsets"><h3>upsets</h3><p>Wins by the less likely side, ordered by observed probability, date and source line.</p><p><code>observed_p</code> · Pre-game probability of the winning outcome.</p><p>Inputs &nbsp; <a href="#matches"><code>matches</code></a></p><p>Tests &nbsp; coverage</p><details><summary>View dbt SQL</summary><pre>select row_number() over (order by observed_p,date,line) as rank, *
 from {{ ref(&#x27;matches&#x27;) }} where kind=&#x27;Upset&#x27;</pre></details></article><article id="raw_former_names"><h3>raw_former_names</h3><p>Historical names and their date ranges.</p></article><article id="raw_goalscorers"><h3>raw_goalscorers</h3><p>Individual goal events, with incomplete player and assist coverage.</p></article><article id="raw_results"><h3>raw_results</h3><p>Match scores after extra time and before shootouts.</p></article><article id="raw_shootouts"><h3>raw_shootouts</h3><p>Shootout winners, stored separately from match scores.</p></article><article id="elo_forecasts"><h3>elo_forecasts</h3><p>Three out-of-sample model distributions per match from 2020.</p></article><article id="elo_history"><h3>elo_history</h3><p>One pre-match rating, signed change and shared closing rating per team and fixture.</p></article><article id="elo_validation"><h3>elo_validation</h3><p>Log loss on 2010–2019 for each of 18 settings.</p></article></section></main></html>

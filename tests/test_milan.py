@@ -40,7 +40,7 @@ def test_sql_walkthrough(db):
         ("Venue", 26.44),
     ]
     assert all(r[7:] == (2072.02, 1941.47, 35.62, 1977.09) for r in rows)
-    assert match_trace() in (ROOT / "docs/dbt/index.html").read_text(encoding="utf8")
+    assert match_trace(db) in (ROOT / "docs/dbt/index.html").read_text(encoding="utf8")
 
 
 def test_form_and_venue_example(db):

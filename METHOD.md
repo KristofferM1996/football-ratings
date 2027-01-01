@@ -2,7 +2,7 @@
 
 [Back to Football Ratings](README.md)
 
-**Open `docs/index.html` locally** to browse all 50,091 matches from 1872 to 2026. The checked-in demo works offline. A fresh build also produces `Upsets.html` and an identical `output/pages/index.html`. No server is required. Choose **World Cup**, **EURO**, **Norway upsets**, **Shock draws** or **Biggest wins**. To explore a rivalry, choose **All matches** and enter two teams in either order. Open a row for the venue, ratings, prior appearances and all three probabilities.
+**Open `docs/index.html` locally** to browse all 50,091 matches from 1872 to 2026. The checked-in demo works offline. A fresh build writes the same pages to `output/pages/`. No server is required. Choose **World Cup**, **EURO**, **Norway upsets**, **Shock draws** or **Biggest wins**. To explore a rivalry, choose **All matches** and enter two teams in either order. Open a row for the venue, ratings, prior appearances and all three probabilities. Your search is kept in the address, so you can share it. `docs/teams.html` shows one or two teams through time.
 
 | Rank | All-time underdog wins | Date | Estimated win probability |
 | ---: | --- | --- | ---: |
@@ -51,6 +51,10 @@ After the first download, work offline. Replace Norway with any team in `output/
 Open [the one-page report](report.svg) and look up **16 November 2025** in `output/team.csv`. Italy hosted Norway. The pre-match probabilities were 63.42% for Italy, 21.58% for a draw and **14.99% for Norway**. Norway won 4–1 and gained 35.62 points, moving from 1,941.47 to 1,977.09. A 1–0 away win would have produced the same update. The model predicts outcomes, not exact scores.
 
 The main report always features Norway. Open `output/team.svg` for your selected team's full history, peak rating, record and three most surprising test results. The optional team argument replaces the team export and prints that team's five least likely test outcomes. Runs without the argument leave any previous team export in place.
+
+A normal run only writes to `output/`. `--publish` also updates the files in Git: the pages in `docs/`, the tables and figures in `explore/`, `report.svg` and `draws.svg`. GitHub Actions runs it and fails if Git sees a difference.
+
+The ready-made tables open directly on GitHub: [all upsets](explore/all.csv), [World Cup](explore/world-cup.csv), [World Cup 2026](explore/world-cup-2026.csv), [EURO](explore/euro.csv) and [Norway](explore/norway.csv), with [Norway’s history as a figure](explore/norway.svg).
 
 ## Choices worth explaining
 
@@ -106,7 +110,40 @@ LIMIT 3;
 
 ### Account for excluded records
 
-Of 50,093 source results, 50,091 passed. Records 9650 and 9651 disagree on Tahiti vs New Caledonia on 17 February 1974. Both remain in the audit trail. The shootout file contains one unmatched fixture and 37 non-draw scores, possibly due to aggregate ties. Auxiliary records never affect forecasts. Scores include extra time and exclude shootout goals.
+Of 50,093 source results, 50,091 passed. Records 9650 and 9651 disagree on Tahiti vs New Caledonia on 17 February 1974. Both remain in the audit trail. The shootout file contains one unmatched fixture and 37 non-draw scores, possibly due to aggregate ties. Auxiliary records never affect forecasts.
+
+Twelve pairs of accepted matches have the same teams, score and city on two consecutive days, such as Argentina 4–0 Bolivia on 30 September and 1 October 2026. They could be one match entered twice, or two real matches. The source does not say, so they stay in the ratings. `output/possible_repeats.csv` lists them.
+
+Scores include extra time and exclude shootout goals.
+
+## Would other settings change the answer?
+
+All three chosen settings were the highest in the grid, so better ones could lie outside it. [robustness.py](football/robustness.py) tries 180 combinations, up to K 80, home bonus 180 and draw weight 1.0. It always chooses on one decade and measures on the years after.
+
+| Chosen on | Measured on | Published settings, log loss | Best from the wider grid | Its log loss | Correct, published / wider |
+| --- | --- | ---: | --- | ---: | ---: |
+| 1980–89 | 1990–99 | 0.9205 | K 64, home 160, draw 0.9 | 0.9160 | 3,985 / 3,987 |
+| 1990–99 | 2000–09 | 0.9055 | K 64, home 160, draw 0.8 | 0.9028 | 5,539 / 5,537 |
+| 2000–09 | 2010–19 | 0.9025 | K 56, home 140, draw 0.8 | 0.9010 | 5,710 / 5,703 |
+| 2010–19 | 2020–26 | 0.8713 | K 56, home 140, draw 0.8 | 0.8707 | 4,069 / 4,064 |
+
+The wider grid gives slightly better probabilities in every period, and about the same number of correct results. The last row is small next to the lead of 0.1373 over Last ten. I kept the published settings, because I had already seen the results from 2020–26. The published settings were themselves chosen on 2010–19, so only the last row is a fair test of them.
+
+Two other rules were tried with the published settings, and chosen on 2010–19:
+
+| Rule | Log loss 2010–19 | Log loss 2020–26 | Correct 2020–26 |
+| --- | ---: | ---: | ---: |
+| **No change** | **0.9025** | 0.8713 | 4,069 |
+| Friendlies count 75% | 0.9029 | 0.8714 | 4,073 |
+| Friendlies count 50% | 0.9047 | 0.8726 | 4,076 |
+| Inactive teams move 5% a year towards 1,500 | 0.9040 | 0.8738 | 4,060 |
+| Inactive teams move 10% a year towards 1,500 | 0.9055 | 0.8760 | 4,054 |
+
+Neither rule improved the years used to choose, so neither was adopted. Inactivity counts from one year after the last match. All results are in [robustness.csv](explore/robustness.csv).
+
+~~~powershell
+.\.venv\Scripts\python -m football.robustness
+~~~
 
 ## Can we improve the draw forecast?
 
@@ -136,7 +173,7 @@ Inspect `output/draw_trials.csv`, `draw_replay.csv`, `draw_summary.csv` and `unc
 
 ## Tests
 
-Install development dependencies after creating the environment. The tests need the pinned files in `raw/` and run offline. The browser check opens a temporary copy of the report in headless Chrome or Chromium with an isolated profile. It skips automatically when neither browser is available. It checks exact team names, annual results against SQL, empty searches and match links.
+Install development dependencies after creating the environment. The tests need the pinned files in `raw/` and run offline. The browser check opens a temporary copy of the report in headless Chrome or Chromium with an isolated profile. It skips when neither browser is available, except on GitHub, where that is an error. It checks the three pages on a wide and a narrow screen: filters, sorting, paging, shared addresses, annual results against SQL and match links.
 
 ~~~powershell
 .\.venv\Scripts\python -m pip install -r requirements-dev.txt
@@ -150,7 +187,7 @@ The suite checks malformed rows, reference integrity, conservation of rating poi
 ## Limitations
 
 - **Draws** accounted for 22.78% of matches against a mean forecast of 20.62%. The draw weight is 0.7 times the geometric mean of the win weights, so a draw can never outrank both wins. All 1,530 draws were missed by the top choice.
-- The selected settings sit on the grid boundary. The test period has already been examined. Any new tuning should use older validation windows and a fresh future evaluation.
-- This retrospective analysis uses one snapshot with current team identities. Later corrections may be present. Inactive teams keep their last rating. There is no adjustment for inactivity, tournament importance or margin of victory.
+- The selected settings sit on the grid boundary. A [wider search](#would-other-settings-change-the-answer) gave almost the same result. The test period has already been examined. Any new tuning should use older validation windows and a fresh future evaluation.
+- This retrospective analysis uses one snapshot with current team identities. Later corrections may be present. Inactive teams keep their last rating. There is no adjustment for inactivity or tournament importance, which were tested, or for margin of victory, which was not.
 
 The code was written with AI coding agents.

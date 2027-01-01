@@ -28,7 +28,7 @@ models:
           - accepted_values:
               arguments: {values: ['Draw', 'Upset', 'Other win']}
   - name: teams
-    description: "Last known rating and activity by historical team name."
+    description: "Last known rating and activity per team, under the name it has today. Older names are in stg_former_names."
     columns:
       - name: team
         data_tests: [unique, not_null]

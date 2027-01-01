@@ -16,8 +16,9 @@ def interval(months, repeats=5000):
 
 def compare(db):
     db.execute("""CREATE TABLE uncertainty(
-        reference TEXT PRIMARY KEY, candidate TEXT, months INTEGER, games INTEGER,
-        loss_reduction REAL, low REAL, high REAL)""")
+        reference TEXT, candidate TEXT, months INTEGER, games INTEGER,
+        loss_reduction REAL, low REAL, high REAL,
+        PRIMARY KEY(reference,candidate))""")
     for reference, candidate in [
         ("Venue", "Elo"),
         ("Last ten", "Elo"),

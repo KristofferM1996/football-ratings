@@ -4,9 +4,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>Football Ratings · Elo against recent form</title>
-<meta name="description" content="Elo ratings against recent form in 6,717 international football matches. See why Elo favoured Italy before Norway won 4–1.">
+<meta name="description" content="Elo ratings against recent form in {{games}} international football matches. See why Elo favoured Italy before Norway won 4–1.">
 <meta property="og:title" content="Football Ratings · Elo against recent form">
-<meta property="og:description" content="Elo ratings against recent form in 6,717 international football matches. See why Elo favoured Italy before Norway won 4–1.">
+<meta property="og:description" content="Elo ratings against recent form in {{games}} international football matches. See why Elo favoured Italy before Norway won 4–1.">
 <meta property="og:image" content="https://kristofferm1996.github.io/football-ratings/preview.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121e47'/%3E%3Cpath d='M7 23h5v-7H7zm7 0h5V9h-5zm7 0h5V5h-5z' fill='%23ffdb57'/%3E%3C/svg%3E">
 <style>
@@ -24,8 +24,6 @@ button,select{cursor:pointer}button:hover,a:hover{color:var(--blue);text-decorat
 small,.kicker,nav,th{font:bold 13px/1.4 'Courier New',monospace;letter-spacing:.05em;text-transform:uppercase}
 .kicker{margin:22px 0 6px}
 h1,h2,h3,p{margin:0}
-h1{font:normal clamp(53px,7.7vw,105px)/1 Impact,'Arial Narrow',sans-serif;letter-spacing:-.025em;text-transform:uppercase}
-h1 em{font:italic bold .77em Georgia;text-transform:lowercase}
 .intro{font:21px/1.35 Georgia;margin:12px 0 24px;max-width:860px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:4%;border-top:2px solid;padding:18px 0 25px}
 .grid>div{min-width:0}
@@ -58,7 +56,7 @@ article{border-top:2px solid;padding:22px 0}
 article p{margin:12px 0;max-width:69ch}
 details{margin-top:14px}summary{cursor:pointer;font-weight:bold}
 [hidden]{display:none!important}
-@media(max-width:800px){.grid{grid-template-columns:1fr;gap:22px}.box{padding:14px 10px}nav{font-size:12px}.intro{font-size:18px}#game{font-size:19px}body{font-size:15px}h1{font-size:clamp(44px,10vw,72px)}th{font-size:11px}.graph{padding:6px 2px}.tabs button{font-size:12px}.tabs strong{font-size:20px}input{width:40%}.box .line{gap:5px}h2{font-size:25px}h1{font-size:10vw}.kicker{letter-spacing:0;font-size:11px}.tabs button{font-size:11px}#position{letter-spacing:0;font-size:11px}td,th{padding:7px 2px}#audit table{font-size:13px}#audit th{font-size:10px}}
+@media(max-width:800px){.grid{grid-template-columns:1fr;gap:22px}.box{padding:14px 10px}nav{font-size:12px}.intro{font-size:18px}#game{font-size:19px}body{font-size:15px}th{font-size:11px}.graph{padding:6px 2px}.tabs strong{font-size:20px}input{width:40%}.box .line{gap:5px}h2{font-size:25px}.kicker{letter-spacing:0;font-size:11px}.tabs button{font-size:11px}#position{letter-spacing:0;font-size:11px}td,th{padding:7px 2px}#audit table{font-size:13px}#audit th{font-size:10px}}
 #confidence{border-top:5px double;padding:24px 0 34px}
 #confidence h2{font:normal clamp(38px,5vw,68px)/1.1 Impact,'Arial Narrow',sans-serif;letter-spacing:-.01em;text-transform:uppercase;margin:14px 0}
 .lead{font:21px/1.35 Georgia;max-width:790px;margin-bottom:23px}
@@ -76,6 +74,7 @@ h3{font:bold 25px Georgia;letter-spacing:-.03em}
 #exceptions a:first-child{color:var(--red);font-weight:bold}
 #exceptions span:first-child,#exceptions span:last-child{text-align:right}
 #exceptions b{text-align:center}
+.lower>table{align-self:start}
 .lower{border-top:1px solid;margin-top:24px;padding-top:20px}.lower td,.lower th{padding:5px 2px}.lower tbody tr:last-child{background:#e1e6f2;font-weight:bold}
 caption{caption-side:bottom;font-size:13px;text-align:left;padding-top:8px}
 #permalink{display:block;font-size:14px;margin-top:6px}
@@ -83,7 +82,7 @@ caption{caption-side:bottom;font-size:13px;text-align:left;padding-top:8px}
 .milan{margin:16px 0 32px;border-bottom:4px double;padding-bottom:18px}
 .feature-art svg{display:block;width:100%;height:auto}
 .story,.history{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin-top:22px}
-.story h1{font:bold clamp(28px,3.1vw,43px)/1.08 Georgia;letter-spacing:-.045em;text-transform:none;margin:6px 0 12px}
+.story h1{font:bold clamp(28px,3.1vw,43px)/1.08 Georgia;letter-spacing:-.045em;margin:6px 0 12px}
 .story p,.prior p{max-width:72ch;margin:8px 0}
 .keyline,.strip{display:flex;align-items:center;gap:7px;margin:8px 0}
 .keyline{margin-left:82px;font-size:14px;justify-content:space-between}
@@ -104,17 +103,18 @@ caption{caption-side:bottom;font-size:13px;text-align:left;padding-top:8px}
 .headline em{font:italic bold .77em Georgia;text-transform:lowercase}
 @media(max-width:840px){.story,.history{grid-template-columns:1fr;gap:8px;margin-top:14px}.strip div{font-size:clamp(10px,3vw,14px);line-height:34px}.strip strong{width:55px;font-size:13px}.keyline{margin-left:62px}.milan{margin-top:10px}.headline{font-size:10vw}.story h1{font-size:30px}.story p{font-size:16px}.keyline{font-size:13px}.forecast summary,.prior summary{font-size:15px}}
 @media(max-width:390px){.strip div{font-size:10px}.strip strong{width:49px}.keyline{margin-left:56px}}
+#calibration{display:block;width:100%;max-width:480px;margin-top:10px}#calibration text{font:13px Arial;fill:var(--ink)}#calibration .rule{stroke:var(--rule)}#calibration .ideal{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 4}#calibration .dot{fill:var(--blue);stroke:var(--paper);stroke-width:2;pointer-events:none}#calibration .hit{fill:transparent;cursor:pointer}
 .trace{display:inline-block;color:var(--blue);font-weight:bold;margin-top:10px;font-size:16px}
 .keyline{justify-content:flex-start;gap:16px}.keyline b:before{content:'';display:inline-block;width:.8em;height:.8em;background:var(--blue);margin-right:5px}
 .keyline b:nth-child(2):before{background:#ffdb56}.keyline b:last-child:before{background:var(--red)}
 @media(max-width:560px){nav{display:grid;grid-template-columns:1fr 1fr;gap:10px}nav a:first-child{grid-column:1/-1}nav a:nth-child(even){text-align:left}nav a:nth-child(odd):not(:first-child){text-align:right}.strip strong{white-space:nowrap;font-size:12px}.keyline{font-size:12px;gap:12px}.trace{font-size:15px}.story h1{font-size:27px}}
 </style>
-<nav><a href="index.html">← Football Ratings</a><a href="#compare">All forecasts</a><a href="#confidence">90% favourites</a><a href="#audit">Data checks</a><a href="dbt/index.html">Databricks &amp; dbt ↗</a></nav>
+<nav><a href="index.html">← Football Ratings</a><a href="#compare">All forecasts</a><a href="#confidence">90% favourites</a><a href="#audit">Data checks</a><a href="teams.html">Team histories</a><a href="dbt/index.html">Databricks &amp; dbt ↗</a></nav>
 <main>
 <!--MILAN-->
-<p class="kicker" id="compare">Men’s internationals &nbsp; / &nbsp; 2020–26 &nbsp; / &nbsp; 6,717 matches</p>
+<p class="kicker" id="compare">Men’s internationals &nbsp; / &nbsp; {{span}} &nbsp; / &nbsp; {{games}} matches</p>
 <h2 class="headline"><span class="blue">Elo</span> <em>vs.</em> <span class="red">recent form</span></h2>
-<p class="intro">Norway’s win was one of 399 matches where only recent form picked the winner or draw. Elo got 905 right when recent form missed, a net lead of 506.</p>
+<p class="intro">Norway’s win was one of {{form_only}} matches where only recent form got the result right. Elo got {{elo_only}} right when recent form missed, a net lead of {{net}}.</p>
 <div class="grid">
 <div>
 <h2>Correct calls by year</h2>
@@ -138,27 +138,29 @@ caption{caption-side:bottom;font-size:13px;text-align:left;padding-top:8px}
 </div>
 </div>
 <section id="confidence">
-<div class="line"><small>Forecast check &nbsp; / &nbsp; 2020–26</small><a href="#inspect">Compare models ↑</a></div>
+<div class="line"><small>Forecast check &nbsp; / &nbsp; {{span}}</small><a href="#inspect">Compare models ↑</a></div>
 <h2>How safe is a 90% favourite?</h2>
-<p class="lead">Of 248 heavy favourites, 239 won and eight drew. Bahrain was the only one to lose. Elo gave Somalia a 1.26% chance of winning that game.</p>
+<p class="lead">Of {{strong}} heavy favourites, {{strong_wins}} won and {{strong_draws_word}} drew. {{defeat}}</p>
 <div class="split">
 <div>
 <div class="board">
-<div class="line"><strong>248 matches</strong><small>Favourite at 90% or above</small></div>
+<div class="line"><strong>{{strong}} matches</strong><small>Favourite at 90% or above</small></div>
 <div id="dots" aria-hidden="true"></div>
-<div class="line key"><span>● 239 wins</span><span>◆ 8 draws</span><span>✕ 1 loss</span></div>
+<div class="line key"><span>● {{strong_wins}} won</span><span>◆ {{strong_draws}} drew</span><span>✕ {{strong_losses}} lost</span></div>
 </div>
-<p class="note">One mark per game, in date order. Adding up the forecasts gives 231.1 expected wins. They won 239.</p>
+<p class="note">One mark per game, in date order. Adding up the forecasts gives {{expected}} expected wins. They won {{strong_wins}}.</p>
 </div>
 <div>
-<h3>All nine misses</h3>
+<h3>All {{misses_word}} misses</h3>
 <p class="note">Open a score to check both forecasts. Percentages show the chance of the result that actually happened.</p>
 <div id="exceptions"></div>
 </div></div>
 <div class="split lower">
 <div><h3>Did confidence match results?</h3>
-<p class="note">The strongest favourites won more often than predicted. In the five bands below 80%, the model leaned the other way.</p>
-<p class="note">These groups describe this sample. The highest band contains just 248 matches. There’s too little evidence here to change the model for future games.</p>
+<p class="note">Each dot is a group of matches. On the line, favourites won exactly as often as Elo said. They won more often than that in {{over}} of the {{bands}} groups, and less often in {{under}}.</p>
+<svg id="calibration" viewBox="0 0 440 320" role="img" aria-label="Forecast against actual win rate for each group. The table has the same numbers."></svg>
+<p class="note" id="reading" aria-live="polite">Point at a dot, or move to it with Tab, to see its numbers.</p>
+<p class="note">The highest group has just {{strong}} matches. That is too little to change the model for future games.</p>
 <a href="dbt/index.html#predictions">Inspect the prediction data model →</a>
 </div>
 <table aria-label="Elo confidence compared with observed win rates"><thead><tr><th>Band</th><th>Games</th><th>Forecast</th><th>Won</th><th>Gap¹</th></tr></thead>
@@ -168,24 +170,25 @@ caption{caption-side:bottom;font-size:13px;text-align:left;padding-top:8px}
 </section>
 <article id="audit">
 <h2>Two fixtures, one starting rating</h2>
-<p>On 25 May 2025, the data records Saint Kitts and Nevis beating Anguilla 4–2 and losing 0–3 to Saint Vincent and the Grenadines. The file gives no kick-off times. Updating ratings in file order would let one result influence the other.</p>
+<p>On 25 May 2025, Saint Kitts and Nevis has two matches in the data: {{day_games}}. The file gives no kick-off times. Updating ratings in file order would let one result influence the other.</p>
 <table><thead><tr><th>Opponent</th><th>Opening Elo</th><th>Change</th><th>Day end</th></tr></thead>
-<tbody><tr><td>Anguilla</td><td>1,264.27</td><td>+11.28</td><td>1,260.85</td></tr>
-<tr><td>Saint Vincent and the Grenadines</td><td>1,264.27</td><td>−14.70</td><td>1,260.85</td></tr></tbody></table>
+<tbody>{{day_rows}}</tbody></table>
 <p>Python computes every forecast from the opening ratings, then applies both changes together. The dbt test checks each team’s opening rating against its previous closing rating. <a href="dbt/index.html#strength">Inspect the strength model</a>.</p>
 <h2>The model’s blind spot</h2>
-<p>Of 6,717 games, 1,530 ended level. Elo never picked a draw. Its draw weight was 0.7 times the geometric mean of the two win weights, so a draw could never outrank both. That limits its usefulness for picking a single result.</p>
+<p>Of {{games}} games, {{draws}} ended level. Elo never picked a draw. Its draw weight was {{draw_weight}} times the geometric mean of the two win weights, so a draw could never outrank both. That limits its usefulness for picking a single result.</p>
 <details><summary>How the comparison works</summary>
-<p>Settings were selected on 2010–19. During 2020–26 both methods learned only from earlier dates. Last ten combines each side’s ten most recent results with five games of prior weight from historical home or neutral frequencies. Scores include extra time and exclude shootouts.</p>
-<p>Log loss penalises confident mistakes. Elo reduced average loss by 0.1373. Resampling 74 whole months 5,000 times gave a central 95% interval of 0.1218 to 0.1511 for this reduction. Months stay intact to keep fixtures together. Future tournaments could differ.</p>
+<p>Settings were selected on 2010–19. During {{span}} both methods learned only from earlier dates. Last ten combines each side’s ten most recent results with five games of prior weight from historical home or neutral frequencies. Scores include extra time and exclude shootouts.</p>
+<p>Log loss penalises confident mistakes. Elo reduced average loss by {{reduction}}. Resampling {{months}} whole months 5,000 times gave a central 95% interval of {{low}} to {{high}} for this reduction. Months stay intact to keep fixtures together. Future tournaments could differ.</p>
 </details></article>
-<footer class="line"><a href="https://github.com/KristofferM1996/football-ratings">See the code on GitHub</a><a href="index.html">Explore 50,091 matches</a><a href="dbt/index.html#lineage">Follow the data through dbt</a></footer>
+<footer class="line"><a href="https://github.com/KristofferM1996/football-ratings">See the code on GitHub</a><a href="index.html">Explore {{all_games}} matches</a><a href="dbt/index.html#lineage">Follow the data through dbt</a></footer>
 </main>
 <script id="bandData" type="application/json">/*BANDS*/</script>
 <script id="fixtures" type="application/json">/*FIXTURES*/</script>
 <script>
 const $=id=>document.getElementById(id), data=JSON.parse($('fixtures').textContent);
 const labels=['Elo only','Last ten only','Both right','Both wrong'];
+// Change the address without adding a step to the browser history.
+const address=hash=>history.replaceState(null,'',hash||location.pathname+location.search);
 let year='',group=location.hash==='#misses'?1:0,at=0,rows=[],pool=[];
 const count=(arr,i)=>arr.filter(r=>r[13]===i).length;
 const actual=r=>r[3]>r[4]?0:r[3]===r[4]?1:2;
@@ -241,7 +244,7 @@ function filter(){
  });
  pool=year?selection.filter(r=>r[0].startsWith(year)):selection;
  const loss=k=>(pool.reduce((s,r)=>s-Math.log(r[k+actual(r)]),0)/pool.length).toFixed(4);
- $('loss').textContent=pool.length?(year||'2020–26')+' · '+pool.length.toLocaleString('en-US')+(pool.length===1?' game':' games')+' · Log loss (lower is better) · Elo '+loss(7)+' / Last ten '+loss(10):'No games match this search.';
+ $('loss').textContent=pool.length?(year||'{{span}}')+' · '+pool.length.toLocaleString('en-US')+(pool.length===1?' game':' games')+' · Log loss (lower is better) · Elo '+loss(7)+' / Last ten '+loss(10):'No games match this search.';
  const counts=labels.map((_,i)=>count(pool,i));
  [...$('tabs').children].forEach((b,i)=>{
    b.querySelector('strong').textContent=counts[i].toLocaleString('en-US');
@@ -260,15 +263,20 @@ function choose(y){
 }
 labels.forEach((label,i)=>{
  const b=document.createElement('button');b.className=['blue','red','',''][i];
- b.innerHTML=label+'<strong></strong>';b.onclick=()=>{group=i;filter()};$('tabs').append(b);
+ b.innerHTML=label+'<strong></strong>';b.onclick=()=>{address('');group=i;filter()};$('tabs').append(b);
 });
 for(const y of years){
  const btn=document.createElement('button');btn.className='graph';btn.dataset.year=y;
- btn.onclick=()=>choose(year===y?'':y);$('years').append(btn);
+ btn.onclick=()=>{address('');choose(year===y?'':y)};$('years').append(btn);
 }
-$('all').onclick=()=>choose('');$('team').oninput=filter;
-$('prev').onclick=()=>{at=(at+rows.length-1)%rows.length;show()};
-$('next').onclick=()=>{at=(at+1)%rows.length;show()};
+$('all').onclick=()=>{address('');choose('')};$('team').oninput=()=>{address('');filter()};
+function step(by){
+ at=(at+rows.length+by)%rows.length;show();
+ address('#match-'+rows[at][6]);
+}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+// Keep the team and year you chose when you take the link.
+$('permalink').onclick=event=>{event.preventDefault();event.stopPropagation();address($('permalink').hash)};
 choose('');
 // Confidence is defined before looking at the actual outcome.
 const confidence=r=>Math.max(...r.slice(7,10));
@@ -294,6 +302,30 @@ for(const [lower,n,p,w] of JSON.parse($('bandData').textContent)){
  const tr=$('bands').insertRow();
  for(const v of [lower+'–'+(lower+10)+'%',n.toLocaleString('en-US'),(100*p).toFixed(1)+'%',(100*w).toFixed(1)+'%',(w>p?'+':'')+(100*(w-p)).toFixed(1)])tr.insertCell().textContent=v;
 }
+// Calibration: forecast across, actual share of wins up.
+{
+ const svg=$('calibration'),left=46,top=12,size=[380,262],low=.3;
+ const x=v=>left+(v-low)/(1-low)*size[0],y=v=>top+size[1]-(v-low)/(1-low)*size[1];
+ const add=(tag,attributes,text)=>{
+  const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [k,v] of Object.entries(attributes))e.setAttribute(k,v);
+  if(text)e.textContent=text;svg.append(e);return e;
+ };
+ for(let v=40;v<=100;v+=20){
+  add('line',{x1:left,x2:left+size[0],y1:y(v/100),y2:y(v/100),class:'rule'});
+  add('text',{x:left-7,y:y(v/100)+5,'text-anchor':'end'},v+'%');
+  add('text',{x:x(v/100),y:top+size[1]+19,'text-anchor':v===100?'end':'middle'},v+'%');
+ }
+ add('line',{x1:x(low),y1:y(low),x2:x(1),y2:y(1),class:'ideal'});
+ add('text',{x:left+6,y:top+12},'Won ↑');
+ add('text',{x:left+size[0],y:top+size[1]+38,'text-anchor':'end'},'Forecast →');
+ for(const [lower,n,p,w] of JSON.parse($('bandData').textContent)){
+  const say='Elo said '+(100*p).toFixed(1)+'%. The favourite won '+(100*w).toFixed(1)+'% of '+n.toLocaleString('en-US')+' matches.';
+  const hit=add('circle',{cx:x(p),cy:y(w),r:15,class:'hit',tabindex:0,role:'img','aria-label':say});
+  add('circle',{cx:x(p),cy:y(w),r:6,class:'dot'});
+  hit.onpointerenter=hit.onfocus=()=>{$('reading').textContent=say};
+ }
+}
 function openMatch(){
  if(location.hash==='#neutral'){
   $('neutral').open=true;
@@ -311,8 +343,9 @@ function openMatch(){
  $('inspect').scrollIntoView({block:'center'});
  $('inspect').focus({preventScroll:true});
 }
-$('exceptions').addEventListener('click',event=>{
- const link=event.target.closest('a');
+// The browser does nothing when a link points to the address it already has.
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a[href^="#"]');
  if(link && link.hash===location.hash)openMatch();
 });
 window.addEventListener('hashchange',openMatch);

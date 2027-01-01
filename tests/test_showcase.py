@@ -2,25 +2,41 @@ import csv
 import re
 import xml.etree.ElementTree as ET
 
+import pytest
+
 from football.data import ROOT
 from football.showcase import TABLES, cover
 
+DEMO = "https://kristofferm1996.github.io/football-ratings/"
 
-def test_readme_links():
-    excluded = {"raw", "output", "notes", ".venv", "Upsets.html"}
-    for name in ["README.md", "METHOD.md"]:
-        text = (ROOT / name).read_text(encoding="utf8")
-        for url in re.findall(r"\]\(([^)]+)\)", text):
-            if url.startswith("https://"):
-                continue
-            target = url.split("#")[0]
-            assert target.split("/")[0] not in excluded
-            assert (ROOT / target).exists(), url
-    readme = (ROOT / "README.md").read_text(encoding="utf8")
-    assert "](explore/all.csv)" in readme
-    demo = "https://kristofferm1996.github.io/football-ratings/"
-    assert f"[explore 9,678 upsets]({demo})" in readme
-    assert f"](explore/cover.svg)]({demo})" in readme
+
+def anchors(path):
+    text = path.read_text(encoding="utf8")
+    if path.suffix == ".html":
+        return set(re.findall(r'id=["\']([^"\']+)', text))
+    titles = re.findall(r"^#+ (.+)$", text, re.M)
+    # GitHub's rule: small letters, no punctuation, and a hyphen for each space.
+    return {re.sub(r"[^\w\- ]", "", t.lower()).replace(" ", "-") for t in titles}
+
+
+@pytest.mark.parametrize("name", ["README.md", "METHOD.md", "DATABRICKS.md"])
+def test_links(name):
+    excluded = {"raw", "output", "notes", ".venv"}
+    text = (ROOT / name).read_text(encoding="utf8")
+    for url in re.findall(r"\]\(([^)]+)\)", text):
+        if url.startswith(DEMO):
+            page, _, anchor = url.removeprefix(DEMO).partition("#")
+            page = "docs/" + (page + "index.html" if page in ("", "dbt/") else page)
+        elif url.startswith("https://"):
+            continue
+        else:
+            page, _, anchor = url.partition("#")
+        path = ROOT / (page or name)
+        assert page.split("/")[0] not in excluded
+        assert path.exists(), url
+        # Links to matches and lists are read by the page's own script.
+        if anchor and not re.match(r"match-\d+$|misses$|team=", anchor):
+            assert anchor in anchors(path), url
 
 
 def test_searchable_rankings(db):

@@ -25,11 +25,13 @@ def test_offline_forecasts(db):
     assert min(r[0] for r in rows) >= "2020-01-01"
     assert Counter(r[-1] for r in rows) == {0: 905, 1: 399, 2: 3164, 3: 2249}
     assert sum(r[3] == r[4] for r in rows) == 1530
+    # Rounding must not move a match across the 90% line.
+    assert sum(max(r[7:10]) >= 0.9 for r in rows) == 248
     for row in rows:
         actual = (row[3] <= row[4]) + (row[3] < row[4])
         picks = []
         for probs in (row[7:10], row[10:13]):
-            assert abs(sum(probs) - 1) < 1e-12
+            assert abs(sum(probs) - 1) < 2e-7
             picks.append(probs.index(max(probs)) == actual)
         assert (
             tuple(picks)

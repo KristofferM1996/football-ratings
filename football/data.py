@@ -49,12 +49,14 @@ def load(db, download=False):
         db.execute(f"CREATE TABLE {name}(line INTEGER PRIMARY KEY,{','.join(fields)})")
         with path.open(encoding="utf-8-sig", newline="") as f:
             reader = csv.reader(f, strict=True)
-            if next(reader) != fields:
+            if next(reader, None) != fields:
                 raise ValueError(f"Unexpected header: {name}")
-            rows = [
-                (i, *(None if x.strip() in ("", "NA") else x.strip() for x in row))
-                for i, row in enumerate(reader, 2)
-            ]
+            rows = []
+            for i, row in enumerate(reader, 2):
+                if len(row) != len(fields):
+                    raise ValueError(f"Unexpected number of fields: {name}, line {i}")
+                values = (x.strip() for x in row)
+                rows.append((i, *(None if x in ("", "NA") else x for x in values)))
         db.executemany(
             f"INSERT INTO {name} VALUES ({','.join('?' * (len(fields) + 1))})", rows
         )

@@ -4,12 +4,13 @@ import math
 import sqlite3
 from contextlib import closing
 
-from warehouse import ROOT, SCHEMA, select_warehouse
+from ratings import MATCHES
+from warehouse import ROOT, SCHEMA, LocalError, select_warehouse
 
 TOLERANCE = 1e-9
 CHECKS = [
     ("raw results", "select count(*) from results", 50093),
-    ("matches", "select count(*) from matches", 50091),
+    ("matches", "select count(*) from matches", MATCHES),
     ("excluded", "select count(*) from issues where source='results'", 2),
     ("upsets", "select count(*) from upsets", 9678),
     (
@@ -40,7 +41,7 @@ CHECKS = [
 ]
 
 
-def differences(local, remote):
+def differences(local, remote, label="rating"):
     expected = {(line, team): values for line, team, *values in local}
     errors = 0
     maximum = 0.0
@@ -48,14 +49,16 @@ def differences(local, remote):
     for line, team, *values in remote:
         total += 1
         target = expected.pop((line, team), None)
-        if target is None or any(x is None or not math.isfinite(x) for x in values):
+        if target is None or any(
+            x is None or not math.isfinite(x) for x in (*target, *values)
+        ):
             errors += 1
             continue
         delta = max(abs(a - b) for a, b in zip(target, values, strict=True))
         maximum = max(delta, maximum)
         if delta > TOLERANCE:
             if errors < 5:
-                print("Different rating at source line", line, team, delta)
+                print(f"Different {label} at source line", line, team, delta)
             errors += 1
     return total, errors + len(expected), maximum
 
@@ -66,7 +69,7 @@ def compare(client):
     wh = select_warehouse(client)
     path = ROOT / "output/football.sqlite"
     if not path.exists():
-        raise FileNotFoundError("Run ratings.py first")
+        raise LocalError("Run ratings.py first")
     with (
         closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db,
         sql.connect(
@@ -103,5 +106,12 @@ def compare(client):
         print(
             "Team rows", total, "differences", errors, "maximum absolute error", maximum
         )
-        if total != 100182 or failures or errors:
-            raise ValueError("Reconciliation failed")
+        # Key each forecast by match and model. The actual result must agree too.
+        query = "select line,model,actual,p_home,p_draw,p_away from forecasts"
+        cursor.execute(query.replace("from forecasts", "from predictions"))
+        forecasts, wrong, maximum = differences(
+            db.execute(query), cursor.fetchall(), "forecast"
+        )
+        print("Forecasts", forecasts, "differences", wrong, "maximum error", maximum)
+        if (total, forecasts) != (100182, 20151) or failures or errors or wrong:
+            raise LocalError("The two systems do not agree. See the lines above")

@@ -1,10 +1,15 @@
 """Build a public, offline catalogue from a complete dbt build and successful job."""
 
 import json
+import sqlite3
+from contextlib import closing
 from datetime import UTC, datetime
 from html import escape
 
-from warehouse import PRIVATE, ROOT, SCHEMA
+from football.milan import LINE
+from warehouse import PRIVATE, ROOT, SCHEMA, LocalError
+
+ICON = """<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121e47'/%3E%3Cpath d='M7 23h5v-7H7zm7 0h5V9h-5zm7 0h5V5h-5z' fill='%23ffdb57'/%3E%3C/svg%3E">"""
 
 STYLE = """
 *{box-sizing:border-box}body{margin:0;background:#faf4e4;color:#121e47;font:18px/1.45 Arial,sans-serif}
@@ -31,25 +36,53 @@ header{margin-bottom:28px}summary{cursor:pointer} .flow a{padding:6px 10px;backg
 """
 
 
-def match_trace():
+def match_trace(db):
+    before, change, after = db.execute(
+        "select before,change,day_end from team_history where line=? and team='Norway'",
+        (LINE,),
+    ).fetchone()
+    chance = dict(
+        db.execute("select model,p_away from forecasts where line=?", (LINE,))
+    )
     query = escape((ROOT / "sql/milan.sql").read_text(encoding="utf8"))
     return f"""<section id="milan">
     <small>Worked example &nbsp; / &nbsp; Italy 1–4 Norway</small>
     <h2>One match, three forecasts</h2>
     <div class="trace">
-    <div><a href="#raw_results">01 · Raw record</a><b>Line 48968</b>
+    <div><a href="#raw_results">01 · Raw record</a><b>Line {LINE}</b>
     <p>The fixture passes the date, score and duplicate checks. Its source line joins the input to both teams’ ratings.</p></div>
-    <div><a href="#strength">02 · Daily ratings</a><b>1,941.47 → 1,977.09</b>
-    <p>Norway gained 35.62 points. Elo uses the opening ratings for every game that day. The gain affects forecasts from the next day onward.</p></div>
-    <div><a href="#predictions">03 · Norway win</a><b>14.99% vs 53.29%</b>
-    <p>Elo favoured Italy. Last ten favoured Norway. The venue baseline gave Norway 26.44%. All three scored the same match.</p></div>
+    <div><a href="#strength">02 · Daily ratings</a><b>{before:,.2f} → {after:,.2f}</b>
+    <p>Norway gained {change:.2f} points. Elo uses the opening ratings for every game that day. The gain affects forecasts from the next day onward.</p></div>
+    <div><a href="#predictions">03 · Norway win</a><b>{chance["Elo"]:.2%} vs {chance["Last ten"]:.2%}</b>
+    <p>Elo favoured Italy. Last ten favoured Norway. The venue baseline gave Norway {chance["Venue"]:.2%}. All three scored the same match.</p></div>
     </div>
     <a href="../results.html#milan">See the match and previous form →</a>
     <details><summary>View the SQL joining all three tables</summary>
     <pre>{query}</pre><p>Each row has one model’s prediction. The rating columns repeat for every model. Sum changes only at team and match level.</p></details></section>"""
 
 
+def test_label(test):
+    """Say what a dbt test checks. Its generated name is hard to read."""
+    meta = test.get("test_metadata")
+    if not meta:
+        return test["name"].replace("_", " ")
+    given = meta["kwargs"]
+    column, rule = given.get("column_name"), meta["name"]
+    details = given.get("arguments") or given
+    if rule == "accepted_values":
+        return f"{column} is one of {', '.join(map(str, details['values']))}"
+    if rule == "relationships":
+        target = details["to"].split("'")[1]
+        return f"{column} exists in {target}"
+    return f"{column} is {rule.replace('_', ' ')}"
+
+
 def render(client):
+    database = ROOT / "output/football.sqlite"
+    if not database.exists():
+        raise LocalError("Run ratings.py first")
+    with closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True)) as db:
+        trace = match_trace(db)
     target = PRIVATE / "target"
     manifest = json.loads((target / "manifest.json").read_bytes())
     results = json.loads((target / "run_results.json").read_bytes())["results"]
@@ -60,11 +93,11 @@ def render(client):
     if {r["unique_id"] for r in results if r["status"] in ("pass", "success")} != set(
         models
     ) | set(tests):
-        raise ValueError("A full passing dbt build is required")
+        raise LocalError("Run a full dbt build first. Every test must pass")
     job = next(iter(client.jobs.list(name="Football Ratings | " + SCHEMA)))
     run = next(iter(client.jobs.list_runs(job_id=job.job_id, expand_tasks=True)))
-    if run.state.result_state.value != "SUCCESS":
-        raise ValueError("Check the latest job")
+    if not run.state.result_state or run.state.result_state.value != "SUCCESS":
+        raise LocalError("The latest job did not succeed")
     tasks = {
         t.task_key: t
         for t in run.tasks
@@ -74,11 +107,14 @@ def render(client):
         "%d %b %Y · %H:%M UTC"
     )
     html = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Football Ratings | Pipeline and dbt catalogue</title><style>{STYLE}</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
+<title>Football Ratings | Pipeline and dbt catalogue</title>
+<meta name="description" content="How {len(models)} dbt models and {len(tests)} tests turn match results into ratings and upsets in Databricks.">
+{ICON}<style>{STYLE}</style>
 <main><header><small>Football Ratings &nbsp; / &nbsp; Databricks Free Edition</small>
 <h1>From scores to upsets</h1>
-<a href="../index.html">Match archive</a> &nbsp; · &nbsp; <a href="../results.html">Model comparison</a> &nbsp; · &nbsp; <a href="#lineage">Lineage</a> &nbsp; · &nbsp; <a href="#models">Model directory</a></header>
-{match_trace()}
+<a href="../index.html">Match archive</a> &nbsp; · &nbsp; <a href="../results.html">Model comparison</a> &nbsp; · &nbsp; <a href="../teams.html">Team histories</a> &nbsp; · &nbsp; <a href="#lineage">Lineage</a> &nbsp; · &nbsp; <a href="#models">Model directory</a></header>
+{trace}
 <section id="run"><small>Databricks Jobs API &nbsp; / &nbsp; {day}</small><h2>Successful run</h2>"""
     for i, (name, label) in enumerate(
         [
@@ -143,7 +179,7 @@ def render(client):
             )
             html += f"<p>Inputs &nbsp; {parents}</p>"
             checks = [
-                escape(t["name"])
+                escape(test_label(t))
                 for t in tests.values()
                 if key in t["depends_on"]["nodes"]
             ]
@@ -151,13 +187,13 @@ def render(client):
                 html += "<p>Tests &nbsp; " + " · ".join(checks) + "</p>"
             html += (
                 "<details><summary>View dbt SQL</summary><pre>"
-                + escape(node["raw_code"])
+                + escape("\n".join(node["raw_code"].splitlines()))
                 + "</pre></details>"
             )
         html += "</article>"
     folder = ROOT / "docs/dbt"
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(
-        html + "</section></main></html>", encoding="utf8"
+        html + "</section></main></html>\n", encoding="utf8", newline="\n"
     )
     print(len(models), "models", len(tests), "passing tests")
