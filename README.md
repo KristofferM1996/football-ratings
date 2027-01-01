@@ -51,9 +51,11 @@ flowchart LR
 3. **Compare** the models on the same matches.
 4. **Repeat** it in Databricks, with 18 dbt models and 27 tests, and [compare all 100,182 team ratings and 20,151 forecasts](reconcile.py).
 
-![The job in Databricks. The steps clean and elo have succeeded, and so has the whole run.](docs/dbt/databricks.png)
+![Details of the job run in Databricks. Status: Succeeded. Duration: 2 minutes and 46 seconds.](docs/dbt/databricks.png)
 
-The job in Databricks on 1 January 2027. The job numbers are covered. [See the time for each step](https://kristofferm1996.github.io/football-ratings/dbt/#run).
+The job run in Databricks on 1 January 2027, with the job numbers covered. These are its three steps, from the [page about dbt](https://kristofferm1996.github.io/football-ratings/dbt/#run):
+
+![Three successful job tasks](docs/dbt/run.png)
 
 [Browse the dbt models](https://kristofferm1996.github.io/football-ratings/dbt/) · [How to run it in Databricks](DATABRICKS.md) · [The method in detail](METHOD.md)
 
@@ -76,6 +78,7 @@ Then open `output/pages/index.html`. Leave out `--download` the next time. Your 
 - **Two winners for one game.** The source has opposite scores for Tahiti against New Caledonia on 17 February 1974. The program uses neither, and keeps both in a list of problems. Picking the first row would let the order of the file decide.
 - **Two games on one day.** Saint Kitts and Nevis appears twice on 25 May 2025. Both forecasts use the rating from that morning. [A test](tests/test_confidence.py) turns one result around, and checks that no forecast from any of the three models changes before the next day. In dbt, [one test](dbt/tests/no_leakage.sql) checks the ratings and [another](dbt/tests/forecasts_match_ratings.sql) that the Elo forecasts come from them.
 - **Settings from old matches, test on new ones.** The settings were chosen on 2010–19, and the models were compared on 2020–26.
+- **A new test, locked in advance.** I have already seen the results from 2020–26. The rules for the [next test](METHOD.md#the-next-test) were therefore saved before the matches are played. [GitHub counts the new matches](https://github.com/KristofferM1996/football-ratings/actions/workflows/new-matches.yml) every month.
 - **SQLite is enough for 50,000 games.** I used Databricks to learn how to run and check the same work there.
 
 ## Tests
