@@ -145,6 +145,20 @@ Neither rule improved the years used to choose, so neither was adopted. Inactivi
 .\.venv\Scripts\python -m football.robustness
 ~~~
 
+## The next test
+
+The results from 2020–26 are known, so they can no longer be used to choose between models. These rules were saved on 2 January 2027, before the matches they are measured on:
+
+- Matches from 3 January 2027 count. Matches between the pinned data and that date only update the ratings.
+- Three models are compared, and none of them is adjusted along the way: Elo with the published settings, Elo with the best settings from the wider grid (K 56, home 140, draw 0.8), and Last ten.
+- Lowest log loss is best. There is no conclusion before 1,000 matches.
+
+[new_matches.py](football/new_matches.py) fetches the newest source file and measures them. GitHub Actions runs it on the first day of every month and shows the answer in [the run](https://github.com/KristofferM1996/football-ratings/actions/workflows/new-matches.yml). It does not change the published ratings.
+
+~~~powershell
+.\.venv\Scripts\python -m football.new_matches
+~~~
+
 ## Can we improve the draw forecast?
 
 ![Comparison of the original model and adaptive draw probabilities, with a Finland–Wales example](draws.svg)
