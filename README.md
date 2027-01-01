@@ -85,7 +85,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-They need the downloaded data, but no accounts. GitHub Actions also builds every page, figure and table from scratch, and fails if one differs from the file in Git. The page about dbt is the exception, because it needs Databricks. There, a test checks that the SQL shown is the SQL in the project.
+They need the downloaded data, but no accounts. GitHub Actions also builds every page, figure and table from scratch, and fails if one differs from the file in Git. The page about dbt is the exception, because it needs Databricks. There, a test checks that the SQL shown is the SQL in the project. The website is only published when all of this passes on `main`.
 
 ## Limits
 
