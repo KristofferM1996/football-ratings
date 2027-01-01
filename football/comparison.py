@@ -110,9 +110,12 @@ def comparison(db):
     template = Path(__file__).with_suffix(".template").read_text(encoding="utf8")
     template = fill(template, figures(db))
     template = template.replace("<!--MILAN-->", feature(db))
+    # Windows and Linux can differ in the last decimals. Seven are plenty here.
+    rows = [(*r[:7], *(round(p, 7) for p in r[7:13]), r[13]) for r in rows]
     payload = json.dumps(rows, ensure_ascii=False, separators=(",", ":"))
     bands = db.execute(
         "SELECT lower_pct,games,predicted,observed FROM confidence_bands ORDER BY lower_pct"
     ).fetchall()
+    bands = [(lower, n, round(p, 7), round(won, 7)) for lower, n, p, won in bands]
     template = template.replace("/*BANDS*/", json.dumps(bands))
     return template.replace("/*FIXTURES*/", payload.replace("<", "\\u003c"))

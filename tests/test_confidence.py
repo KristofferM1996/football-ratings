@@ -32,10 +32,10 @@ def test_published_bands(db):
         assert len(rows) == n
         assert all(max(h, a) > d for h, d, a, _, _ in rows)
         assert sum(max(h, a) for h, _, a, _, _ in rows) / n == pytest.approx(
-            forecast, abs=1e-12
+            forecast, abs=1e-7
         )
         hits = sum(hg > ag if h >= a else ag > hg for h, _, a, hg, ag in rows)
-        assert hits / n == won
+        assert hits / n == pytest.approx(won, abs=1e-7)
         assert (won > forecast) == (lower >= 80)
 
 

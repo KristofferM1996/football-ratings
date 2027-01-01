@@ -20,7 +20,18 @@ from football.teams import histories, teams_page
     [("index", archive_page), ("results", comparison), ("teams", teams_page)],
 )
 def test_published_page_is_up_to_date(db, name, build):
-    assert (ROOT / f"docs/{name}.html").read_text(encoding="utf-8") == build(db)
+    saved = (ROOT / f"docs/{name}.html").read_text(encoding="utf-8")
+    fresh = build(db)
+    if saved != fresh:
+        # Show one spot. A full comparison of files this large takes many minutes.
+        at = next(
+            (i for i, (a, b) in enumerate(zip(saved, fresh, strict=False)) if a != b),
+            min(len(saved), len(fresh)),
+        )
+        pytest.fail(
+            f"docs/{name}.html is out of date. Run ratings.py --publish. "
+            f"Saved: {saved[at - 40 : at + 40]!r} New: {fresh[at - 40 : at + 40]!r}"
+        )
 
 
 def test_preview_picture():
