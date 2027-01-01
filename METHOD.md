@@ -52,7 +52,7 @@ Open [the one-page report](report.svg) and look up **16 November 2025** in `outp
 
 The main report always features Norway. Open `output/team.svg` for your selected team's full history, peak rating, record and three most surprising test results. The optional team argument replaces the team export and prints that team's five least likely test outcomes. Runs without the argument leave any previous team export in place.
 
-## Decisions worth explaining
+## Choices worth explaining
 
 ### Simulate the information available before kickoff
 
@@ -153,4 +153,4 @@ The suite checks malformed rows, reference integrity, conservation of rating poi
 - The selected settings sit on the grid boundary. The test period has already been examined. Any new tuning should use older validation windows and a fresh future evaluation.
 - This retrospective analysis uses one snapshot with current team identities. Later corrections may be present. Inactive teams keep their last rating. There is no adjustment for inactivity, tournament importance or margin of victory.
 
-The code was created with AI agents.
+The code was written with AI coding agents.

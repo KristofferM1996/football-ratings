@@ -3,6 +3,7 @@ import json
 import math
 
 import pytest
+from conftest import outside
 
 from football.archive import build_archive
 
@@ -70,6 +71,6 @@ def test_offline_report(db):
         assert len(rows) == 50091
         assert rows[0][cols.index("away")] == "Luxembourg"
         assert math.isclose(rows[0][cols.index("pa")], 0.00447, abs_tol=0.000005)
-        assert "https://" not in html and "/*DATA*/" not in html
+        assert outside(html) == [] and "/*DATA*/" not in html
     finally:
         path.close()

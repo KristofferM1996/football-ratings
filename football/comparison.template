@@ -2,8 +2,13 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>Football Ratings · Elo against recent form</title>
+<meta name="description" content="Elo ratings against recent form in 6,717 international football matches. See why Elo favoured Italy before Norway won 4–1.">
+<meta property="og:title" content="Football Ratings · Elo against recent form">
+<meta property="og:description" content="Elo ratings against recent form in 6,717 international football matches. See why Elo favoured Italy before Norway won 4–1.">
+<meta property="og:image" content="https://kristofferm1996.github.io/football-ratings/preview.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121e47'/%3E%3Cpath d='M7 23h5v-7H7zm7 0h5V9h-5zm7 0h5V5h-5z' fill='%23ffdb57'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#121e47;--paper:#faf4e4;--blue:#2043ae;--red:#ba301b;--rule:#c9c6b8}
@@ -174,7 +179,7 @@ caption{caption-side:bottom;font-size:13px;text-align:left;padding-top:8px}
 <p>Settings were selected on 2010–19. During 2020–26 both methods learned only from earlier dates. Last ten combines each side’s ten most recent results with five games of prior weight from historical home or neutral frequencies. Scores include extra time and exclude shootouts.</p>
 <p>Log loss penalises confident mistakes. Elo reduced average loss by 0.1373. Resampling 74 whole months 5,000 times gave a central 95% interval of 0.1218 to 0.1511 for this reduction. Months stay intact to keep fixtures together. Future tournaments could differ.</p>
 </details></article>
-<footer class="line"><a href="index.html">Explore 50,091 matches</a><a href="dbt/index.html#lineage">Follow the data through dbt</a></footer>
+<footer class="line"><a href="https://github.com/KristofferM1996/football-ratings">See the code on GitHub</a><a href="index.html">Explore 50,091 matches</a><a href="dbt/index.html#lineage">Follow the data through dbt</a></footer>
 </main>
 <script id="bandData" type="application/json">/*BANDS*/</script>
 <script id="fixtures" type="application/json">/*FIXTURES*/</script>

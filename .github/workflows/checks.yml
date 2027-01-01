@@ -1,4 +1,4 @@
-name: Football Ratings checks
+name: Tests
 on:
   push:
   pull_request:

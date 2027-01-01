@@ -2,8 +2,13 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>Football Ratings · The upset archive</title>
+<meta name="description" content="Explore 9,678 upsets in international football since 1872, and how unlikely each one was.">
+<meta property="og:title" content="Football Ratings · The upset archive">
+<meta property="og:description" content="Explore 9,678 upsets in international football since 1872, and how unlikely each one was.">
+<meta property="og:image" content="https://kristofferm1996.github.io/football-ratings/preview.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121e47'/%3E%3Cpath d='M7 23h5v-7H7zm7 0h5V9h-5zm7 0h5V5h-5z' fill='%23ffdb57'/%3E%3C/svg%3E">
 <style>/*STYLE*/</style>
 <header>
 <div class="mast"><div class="brand"><i class="mark"></i>Football Ratings</div><span id="total"></span><button id="guide" aria-haspopup="dialog">Model results ↗</button></div>
@@ -45,7 +50,7 @@
 <p>Historical reconstruction using ratings at the start of each match day. Both teams start at 1,500. The home bonus is 120 points outside neutral venues. Settings were selected on 2010–19, so earlier estimates are retrospective. Only 2020 onward belongs to the original test period. Early ratings, team identities and long gaps between games can affect rankings.</p>
 </dialog>
 <footer><button id="explain" aria-haspopup="dialog">How do the ratings work?</button>
-<p>Source · martj42/international_results · CC0 &nbsp; / &nbsp; Calculated locally with Football Ratings</p></footer>
+<p>Source · martj42/international_results · CC0 &nbsp; / &nbsp; <a href="https://github.com/KristofferM1996/football-ratings">See the code on GitHub</a></p></footer>
 </main>
 <script id="data" type="application/json">/*DATA*/</script>
 <script>

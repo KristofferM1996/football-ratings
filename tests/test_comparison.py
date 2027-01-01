@@ -4,6 +4,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from conftest import outside
+
 from football.comparison import comparison
 
 
@@ -17,7 +19,7 @@ def fixtures(html):
 
 def test_offline_forecasts(db):
     html = comparison(db)
-    assert "https://" not in html
+    assert outside(html) == []
     rows = fixtures(html)
     assert len(rows) == len({r[6] for r in rows}) == 6717
     assert min(r[0] for r in rows) >= "2020-01-01"

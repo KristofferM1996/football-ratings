@@ -19,7 +19,7 @@ def test_readme_links():
     readme = (ROOT / "README.md").read_text(encoding="utf8")
     assert "](explore/all.csv)" in readme
     demo = "https://kristofferm1996.github.io/football-ratings/"
-    assert f"[Launch interactive demo →]({demo})" in readme
+    assert f"[explore 9,678 upsets]({demo})" in readme
     assert f"](explore/cover.svg)]({demo})" in readme
 
 
