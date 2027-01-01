@@ -1,6 +1,9 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+# Show where a test is stuck, and stop, instead of waiting for the job limit.
+faulthandler_timeout = 90
+faulthandler_exit_on_timeout = true
 
 [tool.ruff]
 target-version = "py312"
